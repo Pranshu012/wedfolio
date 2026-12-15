@@ -21,7 +21,7 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <header className="relative min-h-[96vh] sm:min-h-screen flex flex-col items-center justify-start text-center pt-8 sm:pt-14 pb-20 sm:pb-32 overflow-hidden bg-[#FFF9F2]">
+    <header className="relative min-h-[96vh] sm:min-h-screen flex flex-col items-center justify-start text-center pt-12 sm:pt-14 pb-24 sm:pb-32 overflow-hidden bg-[#FFF9F2]">
       {/* 1. Continuous Editorial Rajasthani Palace Courtyard Background */}
       <PalaceHeroIllustration />
 
@@ -34,15 +34,15 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
       />
 
       {/* 4. Central Content Area (Sunlit Alabaster, Royal Rani Crimson, Emerald & Gold) */}
-      <div className="relative z-20 px-4 max-w-2xl mx-auto flex flex-col items-center mt-2 sm:mt-4">
+      <div className="relative z-20 px-4 max-w-2xl mx-auto flex flex-col items-center mt-2 sm:mt-4 [text-shadow:0_1px_10px_rgba(255,249,242,0.92)] md:[text-shadow:none]">
         {/* Sacred Traditional Invocation in Antique Gold */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: MOTION_EASINGS.ceremonial }}
-          className="mb-2.5 sm:mb-3"
+          className="mb-2 sm:mb-3 px-4 sm:px-0"
         >
-          <span className="text-[#B88322] text-xs sm:text-sm font-serif tracking-[0.3em] uppercase font-semibold">
+          <span className="text-[#9E6D16] sm:text-[#B88322] text-[11px] sm:text-sm font-serif tracking-[0.2em] sm:tracking-[0.3em] uppercase font-semibold">
             || Shree Vitaragaya Namah ||
           </span>
         </motion.div>
@@ -66,7 +66,7 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: MOTION_EASINGS.ceremonial }}
-          className="text-[#0E4D45] text-xs sm:text-sm uppercase tracking-[0.25em] font-serif mt-2 font-semibold"
+          className="text-[#0E4D45] text-[11px] sm:text-sm uppercase tracking-[0.2em] sm:tracking-[0.25em] font-serif mt-2 font-semibold"
         >
           Together with their families
         </motion.p>

@@ -34,8 +34,8 @@ export function PalaceHeroIllustration() {
 
       {/* 2. MOBILE PORTRAIT COMPOSITION (9:16 Rajasthani Arches & Courtyard) */}
       <motion.div
-        initial={shouldReduceMotion ? { opacity: 0.58 } : { opacity: 0 }}
-        animate={{ opacity: 0.58 }}
+        initial={shouldReduceMotion ? { opacity: 0.42 } : { opacity: 0 }}
+        animate={{ opacity: 0.42 }}
         transition={{ duration: 1.25, ease: MOTION_EASINGS.ceremonial }}
         className="block md:hidden absolute inset-0 w-full h-full"
       >
@@ -43,7 +43,7 @@ export function PalaceHeroIllustration() {
           src={assetUrl('/themes/palace-garden/palace-courtyard-mobile.jpg')}
           alt=""
           aria-hidden="true"
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-bottom"
         />
       </motion.div>
 
@@ -60,20 +60,20 @@ export function PalaceHeroIllustration() {
         className="block md:hidden absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse 70% 42% at 50% 26%, rgba(255, 246, 233, 0.84) 0%, rgba(255, 249, 242, 0.48) 58%, transparent 100%), radial-gradient(ellipse 56% 34% at 50% 56%, rgba(255, 246, 233, 0.58) 0%, transparent 100%)',
+            'radial-gradient(ellipse 78% 58% at 50% 40%, rgba(255, 249, 242, 0.9) 0%, rgba(255, 249, 242, 0.68) 62%, rgba(255, 249, 242, 0.18) 100%), linear-gradient(180deg, rgba(255, 249, 242, 0.62) 0%, rgba(255, 249, 242, 0.15) 26%, transparent 65%)',
         }}
         aria-hidden="true"
       />
 
       {/* 4. Whisper Top Edge Vignette */}
       <div
-        className="absolute inset-x-0 top-0 h-10 sm:h-14 bg-gradient-to-b from-[#FFF9F2]/45 to-transparent pointer-events-none"
+        className="absolute inset-x-0 top-0 h-14 sm:h-14 bg-gradient-to-b from-[#FFF9F2]/65 md:from-[#FFF9F2]/45 to-transparent pointer-events-none"
         aria-hidden="true"
       />
 
       {/* 5. Gentle Seamless Bottom Dissolve into Countdown Band */}
       <div
-        className="absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-t from-[#FFF9F2] via-[#FFF9F2]/60 to-transparent pointer-events-none"
+        className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#FFF9F2] via-[#FFF9F2]/75 sm:via-[#FFF9F2]/60 to-transparent pointer-events-none"
         aria-hidden="true"
       />
     </div>
