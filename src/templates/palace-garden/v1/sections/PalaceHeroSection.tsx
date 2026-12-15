@@ -47,7 +47,7 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
           </span>
         </motion.div>
 
-        {/* Sacred Gold Jain Ahimsa Hand Line-art Emblem */}
+        {/* Sacred Antique-Gold Jain Symbol */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -55,8 +55,8 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
           className="my-1.5 flex items-center justify-center"
         >
           <img
-            src={assetUrl('/themes/palace-garden/ahimsa-hand-gold.svg')}
-            alt="Sacred Ahimsa Hand Emblem"
+            src={assetUrl('/themes/palace-garden/jain-symbol-gold.svg')}
+            alt="Sacred Jain Symbol"
             className="w-12 h-14 sm:w-14 sm:h-16 object-contain"
           />
         </motion.div>
