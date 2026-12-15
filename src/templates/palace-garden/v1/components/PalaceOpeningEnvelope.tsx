@@ -614,18 +614,13 @@ export function PalaceOpeningEnvelope({
                   <CoupleMonogram
                     tone="burgundy"
                     decorative
-                    className="w-8 h-8 sm:w-10 sm:h-10 mb-1"
+                    className="w-12 h-12 min-[390px]:w-14 min-[390px]:h-14 sm:w-16 sm:h-16 mb-1.5"
                   />
-
-                  {/* 2. Jain Invocation (Cinzel, #A17C43) */}
-                  <p className="font-cinzel text-[6.5px] min-[390px]:text-[7px] sm:text-[7.5px] tracking-[0.12em] uppercase font-semibold text-[#A17C43] leading-snug">
-                    || SHREE VITARAGAYA NAMAH ||
-                  </p>
 
                   {/* Delicate Antique-Gold Lotus Ornament Divider */}
                   <div
                     aria-hidden="true"
-                    className="flex items-center justify-center gap-1.5 w-full max-w-[115px] sm:max-w-[135px] my-1"
+                    className="flex items-center justify-center gap-1.5 w-full max-w-[115px] sm:max-w-[135px] my-1.5 sm:my-2"
                   >
                     <span className="flex-1 h-px bg-gradient-to-r from-transparent to-[#C5A052]/80" />
                     <svg viewBox="0 0 30 18" className="w-6 h-3.5 text-[#C5A052] flex-shrink-0" fill="none">
