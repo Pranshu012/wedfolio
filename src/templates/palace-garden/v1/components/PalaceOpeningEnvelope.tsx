@@ -19,7 +19,7 @@ type CurtainState = 'closed' | 'parting-green' | 'parting-silk' | 'dismissed';
 
 /**
  * Repeatable botanical sage-leaf & vine artwork overlaid onto each green curtain door,
- * giving the embossed foliage texture seen in the opening gate ceremony.
+ * giving the embossed foliage texture seen in the opening gate ceremony across all viewports.
  */
 function BotanicalCurtainPanelArtwork({
   side,
@@ -31,8 +31,9 @@ function BotanicalCurtainPanelArtwork({
   return (
     <svg
       aria-hidden="true"
+      width="100%"
+      height="100%"
       className="absolute inset-0 w-full h-full pointer-events-none select-none"
-      preserveAspectRatio="none"
     >
       <defs>
         <pattern
@@ -165,11 +166,11 @@ function BotanicalCurtainPanelArtwork({
 }
 
 /**
- * PalaceOpeningEnvelope — Two-Stage Slow Ceremonial Curtain Reveal.
- * Stage 1 (0s–2.6s): Textured Sage-Olive Botanical Doors with antique-gold cord
- * and scalloped parchment crest ("TAP TO OPEN") smoothly part outward.
- * Stage 2 (2.2s–5.1s): Opulent Champagne Satin Swag Valance & Tied-Back Drapes
- * part gracefully from the center to unveil the sunlit Palace Garden invitation.
+ * PalaceOpeningEnvelope — Responsive Two-Stage Slow Ceremonial Curtain Reveal.
+ * Adapts seamlessly from 360px portrait mobile to 1920px+ landscape desktop:
+ * - Portrait viewports use 2:3 silk tieback drapes + transparent fringed crown valance.
+ * - Landscape PC/laptop viewports use native 16:9 widescreen silk stage curtains
+ *   so tiebacks, pleats, and scalloped swags remain completely uncropped.
  */
 export function PalaceOpeningEnvelope({
   sealText = 'S & P',
@@ -266,8 +267,8 @@ export function PalaceOpeningEnvelope({
           aria-label="Wedding Invitation Grand Curtain Entrance"
         >
           {/* ==============================================================
-              STAGE 2 (Inner Layer): Royal Champagne Satin Draped Curtain +
-              Scalloped Fringe Swag Valance (Revealed behind green curtains)
+              STAGE 2 (Inner Layer): Royal Champagne Satin Draped Curtain
+              Responsive Portrait (<1:1) & Landscape (>=1:1 PC) Pairing
              ============================================================== */}
           <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
             {/* Soft warm cream inner backdrop veil during initial reveal */}
@@ -280,7 +281,7 @@ export function PalaceOpeningEnvelope({
                 ease: MOTION_EASINGS.ceremonial,
               }}
               aria-hidden="true"
-              className="absolute inset-0 bg-[#FFF9F2]/45"
+              className="absolute inset-0 bg-[#FFF9F2]/40"
             />
 
             {/* Left Half of Champagne Satin Tieback Curtain */}
@@ -296,12 +297,21 @@ export function PalaceOpeningEnvelope({
                 ease: MOTION_EASINGS.ceremonial,
               }}
               aria-hidden="true"
-              className="absolute left-0 top-0 bottom-0 w-1/2 overflow-hidden shadow-[14px_0_42px_rgba(58,35,41,0.16)]"
+              className="absolute left-0 top-0 bottom-0 w-1/2 overflow-hidden shadow-[14px_0_42px_rgba(58,35,41,0.16)] will-change-transform"
             >
+              {/* Portrait mobile image (2:3) */}
               <img
                 src={assetUrl('/themes/palace-garden/champagne-curtain.jpg')}
                 alt=""
-                className="absolute top-0 left-0 h-full w-[200%] max-w-none object-cover object-center"
+                style={{ width: '200%', height: '100%', maxWidth: 'none' }}
+                className="curtain-portrait-only absolute top-0 left-0 object-cover object-center"
+              />
+              {/* Widescreen PC/laptop image (16:9) */}
+              <img
+                src={assetUrl('/themes/palace-garden/champagne-curtain-desktop.jpg')}
+                alt=""
+                style={{ width: '200%', height: '100%', maxWidth: 'none' }}
+                className="curtain-landscape-only absolute top-0 left-0 object-cover object-center"
               />
               {/* Soft warm gold sheen along parting seam */}
               <div className="absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-[#FFF9F2]/25 to-transparent" />
@@ -320,18 +330,27 @@ export function PalaceOpeningEnvelope({
                 ease: MOTION_EASINGS.ceremonial,
               }}
               aria-hidden="true"
-              className="absolute right-0 top-0 bottom-0 w-1/2 overflow-hidden shadow-[-14px_0_42px_rgba(58,35,41,0.16)]"
+              className="absolute right-0 top-0 bottom-0 w-1/2 overflow-hidden shadow-[-14px_0_42px_rgba(58,35,41,0.16)] will-change-transform"
             >
+              {/* Portrait mobile image (2:3) */}
               <img
                 src={assetUrl('/themes/palace-garden/champagne-curtain.jpg')}
                 alt=""
-                className="absolute top-0 right-0 h-full w-[200%] max-w-none object-cover object-center"
+                style={{ width: '200%', height: '100%', maxWidth: 'none' }}
+                className="curtain-portrait-only absolute top-0 right-0 object-cover object-center"
+              />
+              {/* Widescreen PC/laptop image (16:9) */}
+              <img
+                src={assetUrl('/themes/palace-garden/champagne-curtain-desktop.jpg')}
+                alt=""
+                style={{ width: '200%', height: '100%', maxWidth: 'none' }}
+                className="curtain-landscape-only absolute top-0 right-0 object-cover object-center"
               />
               {/* Soft warm gold sheen along parting seam */}
               <div className="absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-[#FFF9F2]/25 to-transparent" />
             </motion.div>
 
-            {/* Top Crown Pelmet: Scalloped Champagne Satin Swag Valance with Fringe */}
+            {/* Portrait Top Crown Pelmet (matches 2:3 mobile curtain seamlessly without cropping) */}
             <motion.div
               initial={{ y: '0%', opacity: 1 }}
               animate={
@@ -345,12 +364,12 @@ export function PalaceOpeningEnvelope({
                 ease: MOTION_EASINGS.ceremonial,
               }}
               aria-hidden="true"
-              className="absolute top-0 inset-x-0 z-10 flex justify-center pointer-events-none"
+              className="curtain-portrait-only absolute top-0 inset-x-0 z-10 pointer-events-none"
             >
               <img
                 src={assetUrl('/themes/palace-garden/champagne-valance.png')}
                 alt=""
-                className="w-full h-[145px] sm:h-[185px] md:h-[220px] lg:h-[245px] object-cover object-top drop-shadow-[0_12px_26px_rgba(58,35,41,0.22)]"
+                className="w-full h-auto max-h-[28dvh] object-cover object-top drop-shadow-[0_12px_26px_rgba(58,35,41,0.22)]"
               />
             </motion.div>
           </div>
@@ -367,10 +386,10 @@ export function PalaceOpeningEnvelope({
               delay: isGreenParting ? 0.25 : 0,
               ease: MOTION_EASINGS.ceremonial,
             }}
-            className="absolute left-0 top-0 bottom-0 w-1/2 overflow-hidden z-20 shadow-[10px_0_38px_rgba(24,33,19,0.34)]"
+            className="absolute left-0 top-0 bottom-0 w-[calc(50%+1px)] overflow-hidden z-20 shadow-[10px_0_38px_rgba(24,33,19,0.34)] will-change-transform"
             style={{
               background:
-                'repeating-linear-gradient(90deg, #526344 0%, #637552 9%, #70835F 16%, #576948 25%, #687A57 34%)',
+                'repeating-linear-gradient(90deg, #526344 0px, #637552 24px, #70835F 44px, #576948 68px, #687A57 92px)',
             }}
           >
             {/* Subtle vertical sheen overlay for silk depth */}
@@ -384,7 +403,7 @@ export function PalaceOpeningEnvelope({
             <BotanicalCurtainPanelArtwork side="left" patternId={`leaf-left-${uid}`} />
 
             {/* Subtle inset antique-gold architectural border */}
-            <div className="absolute inset-y-4 left-4 right-2 border-t border-b border-l border-[#D49E32]/25 pointer-events-none" />
+            <div className="absolute inset-y-4 sm:inset-y-6 left-4 sm:left-8 right-2 border-t border-b border-l border-[#D49E32]/28 pointer-events-none" />
             {/* Center seam antique-gold piping */}
             <div className="absolute right-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#C8922A] via-[#F3D37A] to-[#A9781D]" />
           </motion.div>
@@ -398,10 +417,10 @@ export function PalaceOpeningEnvelope({
               delay: isGreenParting ? 0.25 : 0,
               ease: MOTION_EASINGS.ceremonial,
             }}
-            className="absolute right-0 top-0 bottom-0 w-1/2 overflow-hidden z-20 shadow-[-10px_0_38px_rgba(24,33,19,0.34)]"
+            className="absolute right-0 top-0 bottom-0 w-[calc(50%+1px)] overflow-hidden z-20 shadow-[-10px_0_38px_rgba(24,33,19,0.34)] will-change-transform"
             style={{
               background:
-                'repeating-linear-gradient(90deg, #687A57 0%, #576948 9%, #70835F 16%, #637552 25%, #526344 34%)',
+                'repeating-linear-gradient(90deg, #687A57 0px, #576948 24px, #70835F 44px, #637552 68px, #526344 92px)',
             }}
           >
             {/* Subtle vertical sheen overlay for silk depth */}
@@ -415,7 +434,7 @@ export function PalaceOpeningEnvelope({
             <BotanicalCurtainPanelArtwork side="right" patternId={`leaf-right-${uid}`} />
 
             {/* Subtle inset antique-gold architectural border */}
-            <div className="absolute inset-y-4 right-4 left-2 border-t border-b border-r border-[#D49E32]/25 pointer-events-none" />
+            <div className="absolute inset-y-4 sm:inset-y-6 right-4 sm:right-8 left-2 border-t border-b border-r border-[#D49E32]/28 pointer-events-none" />
             {/* Center seam antique-gold piping */}
             <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#C8922A] via-[#F3D37A] to-[#A9781D]" />
           </motion.div>
@@ -435,10 +454,10 @@ export function PalaceOpeningEnvelope({
               transition={{ duration: 0.65, ease: MOTION_EASINGS.ceremonial }}
               className="relative w-full h-full flex items-center justify-center pointer-events-none"
             >
-              {/* Braided Vertical Antique-Gold Hanging Cord from Top Seam to Crest Crown */}
+              {/* Continuous Braided Gold Cord from Viewport Top behind Crest Crown (Zero Gap on Any Screen Height) */}
               <div
                 aria-hidden="true"
-                className="absolute top-0 left-1/2 -translate-x-1/2 h-[calc(50%-105px)] sm:h-[calc(50%-126px)] w-[3px] flex flex-col items-center z-0 pointer-events-none"
+                className="absolute top-0 left-1/2 -translate-x-1/2 h-1/2 w-[3px] z-0 pointer-events-none"
               >
                 <div
                   className="w-full h-full rounded-full shadow-[0_0_8px_rgba(0,0,0,0.35)]"
@@ -447,11 +466,9 @@ export function PalaceOpeningEnvelope({
                       'repeating-linear-gradient(180deg, #EED07C 0px, #B88322 4px, #8F6314 8px)',
                   }}
                 />
-                {/* Small gold eyelet bead joining cord cleanly to crest crown */}
-                <div className="w-2.5 h-2.5 -mt-1.5 rounded-full bg-gradient-to-br from-[#F3D37A] to-[#9E6E15] border border-[#FFF9F2]/60 shadow-sm flex-shrink-0" />
               </div>
 
-              {/* Interactive Scalloped Parchment Medallion Button */}
+              {/* Interactive Scalloped Parchment Medallion Button (Fluid Responsive Clamp Geometry) */}
               <motion.button
                 type="button"
                 onClick={handleOpen}
@@ -460,8 +477,14 @@ export function PalaceOpeningEnvelope({
                 whileHover={{ scale: 1.035 }}
                 whileTap={{ scale: 0.97 }}
                 aria-label={`Open ${coupleNames} wedding invitation (${sealText})`}
-                className="pointer-events-auto relative z-10 w-[176px] h-[226px] sm:w-[210px] sm:h-[270px] flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D37A] focus-visible:ring-offset-4 focus-visible:ring-offset-[#576948] rounded-full group"
+                className="pointer-events-auto relative z-10 w-[clamp(160px,24vmin,220px)] aspect-[220/280] flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D37A] focus-visible:ring-offset-4 focus-visible:ring-offset-[#576948] rounded-full group"
               >
+                {/* Small Gold Eyelet Bead Anchored Directly on Top Crown Finial */}
+                <span
+                  aria-hidden="true"
+                  className="absolute top-[1.5%] left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#F3D37A] to-[#9E6E15] border border-[#FFF9F2]/70 shadow-sm z-20"
+                />
+
                 {/* Subtle Radial Halo Behind Crest */}
                 <span
                   aria-hidden="true"
@@ -572,7 +595,7 @@ export function PalaceOpeningEnvelope({
               type="button"
               onClick={handleSkip}
               style={{
-                bottom: 'max(1.75rem, env(safe-area-inset-bottom, 1.75rem))',
+                bottom: 'max(1.25rem, env(safe-area-inset-bottom, 1.25rem))',
               }}
               className="pointer-events-auto absolute left-1/2 -translate-x-1/2 bg-[#FFF9F2]/92 hover:bg-[#FFFFFF] text-[#3A2329] border border-[#D49E32]/70 text-[11px] sm:text-xs font-serif uppercase tracking-[0.2em] font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D37A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#576948] px-5 py-2 rounded-full cursor-pointer flex items-center gap-1.5 shadow-[0_8px_22px_rgba(20,30,15,0.28)] active:scale-95 whitespace-nowrap"
             >

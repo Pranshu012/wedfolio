@@ -43,3 +43,19 @@ h1, h2, h3, h4, .font-heading {
 ::-webkit-scrollbar-thumb:hover {
   background: #B82358;
 }
+
+/* Orientation-aware silk curtain helpers so portrait phones and landscape PCs each use matched framing */
+.curtain-landscape-only {
+  display: none;
+}
+.curtain-portrait-only {
+  display: block;
+}
+@media (orientation: landscape) {
+  .curtain-landscape-only {
+    display: block;
+  }
+  .curtain-portrait-only {
+    display: none;
+  }
+}
