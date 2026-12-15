@@ -33,7 +33,7 @@ export function PalaceMandalaScratchReveal({
   const [hasScratched, setHasScratched] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
-  // Subtle restrained antique gold & dusty rose celebratory sparkles
+  // Subtle restrained festive sparkles (Marigold, Coral, Raspberry, Warm Ivory)
   const triggerRestrainedCelebration = useCallback(() => {
     if (shouldReduceMotion) return;
     confetti({
@@ -43,7 +43,7 @@ export function PalaceMandalaScratchReveal({
       ticks: 60,
       gravity: 0.95,
       origin: { y: 0.52 },
-      colors: ['#D4AF37', '#E8CE84', '#D98894', '#FAF4E8'],
+      colors: ['#E8AC36', '#EF654A', '#C83252', '#FFF4E8'],
       shapes: ['circle'],
       scalar: 0.8,
     });
@@ -86,25 +86,25 @@ export function PalaceMandalaScratchReveal({
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
     ctx.clip();
 
-    // Luxurious champagne-gold metallic foil gradient
+    // Warm marigold-champagne metallic foil gradient
     const gradient = ctx.createLinearGradient(0, 0, width, height);
-    gradient.addColorStop(0, '#FAF0DA');
-    gradient.addColorStop(0.25, '#F3E1B8');
-    gradient.addColorStop(0.5, '#E5CB95');
-    gradient.addColorStop(0.75, '#D5B77B');
-    gradient.addColorStop(1, '#C5A059');
+    gradient.addColorStop(0, '#FFF8E7');
+    gradient.addColorStop(0.28, '#FCE8BC');
+    gradient.addColorStop(0.58, '#F2CF82');
+    gradient.addColorStop(0.85, '#E8AC36');
+    gradient.addColorStop(1, '#D89B26');
 
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, width, height);
 
     // Subtle embossed watermark concentric rings
-    ctx.strokeStyle = 'rgba(197, 160, 89, 0.45)';
+    ctx.strokeStyle = 'rgba(200, 50, 82, 0.25)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.arc(cx, cy, r - 12, 0, Math.PI * 2);
     ctx.stroke();
 
-    ctx.strokeStyle = 'rgba(140, 106, 41, 0.3)';
+    ctx.strokeStyle = 'rgba(232, 172, 54, 0.45)';
     ctx.lineWidth = 0.8;
     ctx.setLineDash([3, 5]);
     ctx.beginPath();
@@ -218,7 +218,7 @@ export function PalaceMandalaScratchReveal({
             '--mandala-inner-inset': '19.6%',
           } as React.CSSProperties
         }
-        className="relative w-full aspect-square filter drop-shadow-[0_12px_32px_rgba(140,106,41,0.22)]"
+        className="relative w-full aspect-square filter drop-shadow-[0_12px_32px_rgba(232,172,54,0.2)]"
       >
         {/* Unified Shared Inner Circular Stage (Revealed, Canvas, and Unrevealed Share Exact Center & Geometry) */}
         <div
@@ -231,42 +231,42 @@ export function PalaceMandalaScratchReveal({
           className="absolute rounded-full overflow-hidden z-10"
         >
           {/* Layer 1: Underlying Revealed Wedding Date (Z-0) */}
-          <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-[#FAF6EE] via-[#FAF2E4] to-[#F5EBDD] flex flex-col items-center justify-center text-center z-0 select-none shadow-inner p-1">
+          <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-[#FFFBF5] via-[#FFF4E8] to-[#FFF4E8] flex flex-col items-center justify-center text-center z-0 select-none shadow-inner p-1">
             <div className="w-full max-w-[74%] flex flex-col items-center justify-center text-center">
               {/* Header: "OUR WEDDING DAY" */}
-              <div className="flex items-center justify-center gap-1 text-[#C5A059] mb-1">
-                <Sparkles className="w-2.5 h-2.5 text-[#C5A059] flex-shrink-0" />
-                <span className="text-[clamp(8px,1.8vw,9.5px)] font-serif uppercase tracking-[0.16em] font-medium">
+              <div className="flex items-center justify-center gap-1 text-[#C83252] mb-1">
+                <Sparkles className="w-2.5 h-2.5 text-[#EF654A] flex-shrink-0" />
+                <span className="text-[clamp(8px,1.8vw,9.5px)] font-serif uppercase tracking-[0.16em] font-semibold">
                   OUR WEDDING DAY
                 </span>
-                <Sparkles className="w-2.5 h-2.5 text-[#C5A059] flex-shrink-0" />
+                <Sparkles className="w-2.5 h-2.5 text-[#EF654A] flex-shrink-0" />
               </div>
 
               {/* Two-Line Wedding Date: "31 January" on line 1, "2027" on line 2 */}
               <div className="flex flex-col items-center justify-center leading-none my-0.5 sm:my-1">
-                <span className="text-[clamp(16px,4vw,23px)] font-serif font-medium text-[#4A0E17] tracking-normal whitespace-nowrap">
+                <span className="text-[clamp(16px,4vw,23px)] font-serif font-semibold text-[#302A2A] tracking-normal whitespace-nowrap">
                   {dateLine1}
                 </span>
-                <span className="text-[clamp(16px,4vw,23px)] font-serif font-medium text-[#4A0E17] tracking-widest mt-0.5 sm:mt-1">
+                <span className="text-[clamp(16px,4vw,23px)] font-serif font-semibold text-[#302A2A] tracking-widest mt-0.5 sm:mt-1">
                   {dateLine2}
                 </span>
               </div>
 
-              {/* Small antique-gold floral ornament divider */}
-              <div className="flex items-center justify-center gap-1.5 my-1 opacity-75">
-                <div className="w-6 sm:w-8 h-px bg-[#C5A059]" />
-                <span className="text-[#C5A059] text-[8px]">✦</span>
-                <div className="w-6 sm:w-8 h-px bg-[#C5A059]" />
+              {/* Thin Marigold ornamental divider */}
+              <div className="flex items-center justify-center gap-1.5 my-1 opacity-85">
+                <div className="w-6 sm:w-8 h-px bg-[#E8AC36]" />
+                <span className="text-[#EF654A] text-[8px]">✦</span>
+                <div className="w-6 sm:w-8 h-px bg-[#E8AC36]" />
               </div>
 
-              {/* Supporting Romantic Sentence in Muted Sage */}
-              <p className="text-[clamp(9px,2.2vw,11.5px)] font-serif italic text-[#6B7C69] font-normal leading-tight max-w-[92%] mt-0.5">
+              {/* Supporting Romantic Sentence in Deep Teal */}
+              <p className="text-[clamp(9px,2.2vw,11.5px)] font-serif italic text-[#145E5B] font-normal leading-tight max-w-[92%] mt-0.5">
                 &ldquo;{supportingText}&rdquo;
               </p>
             </div>
           </div>
 
-          {/* Layer 2: Scratchable Gold Foil Canvas (Z-10) */}
+          {/* Layer 2: Scratchable Foil Canvas (Z-10) */}
           <canvas
             ref={canvasRef}
             width={320}
@@ -295,22 +295,22 @@ export function PalaceMandalaScratchReveal({
                 🌸
               </span>
 
-              {/* Tagline: A LITTLE SURPRISE AWAITS (refined, reduced letter spacing) */}
-              <span className="text-[clamp(7.5px,1.8vw,9.5px)] font-serif font-medium text-[#8C6A29] uppercase tracking-[0.14em] mb-1">
+              {/* Tagline: A LITTLE SURPRISE AWAITS */}
+              <span className="text-[clamp(7.5px,1.8vw,9.5px)] font-serif font-semibold text-[#C83252] uppercase tracking-[0.14em] mb-1">
                 {foilTagline}
               </span>
 
-              {/* Instruction in two balanced lines (un-bolded, elegant serif) */}
-              <div className="text-[clamp(11px,2.7vw,14px)] font-serif italic font-normal text-[#4A0E17] leading-tight my-0.5">
+              {/* Instruction in two balanced lines */}
+              <div className="text-[clamp(11px,2.7vw,14px)] font-serif italic font-normal text-[#302A2A] leading-tight my-0.5">
                 <span className="block whitespace-nowrap">{foilInstructionLine1}</span>
                 <span className="block whitespace-nowrap">{foilInstructionLine2}</span>
               </div>
 
-              {/* Thin Gold Divider with Center Ornament Below Instruction */}
-              <div className="flex items-center justify-center gap-1.5 mt-1 sm:mt-1.5 opacity-85">
-                <div className="w-6 sm:w-8 h-px bg-[#C5A059]" />
-                <span className="text-[#C5A059] text-[8px]">✦</span>
-                <div className="w-6 sm:w-8 h-px bg-[#C5A059]" />
+              {/* Thin Marigold & Coral Divider Below Instruction */}
+              <div className="flex items-center justify-center gap-1.5 mt-1 sm:mt-1.5 opacity-90">
+                <div className="w-6 sm:w-8 h-px bg-[#C83252]/60" />
+                <span className="text-[#EF654A] text-[8px]">✦</span>
+                <div className="w-6 sm:w-8 h-px bg-[#C83252]/60" />
               </div>
             </div>
           </div>
@@ -324,15 +324,15 @@ export function PalaceMandalaScratchReveal({
         />
       </div>
 
-      {/* Layer 3: Accessible Tap to Reveal Fallback */}
+      {/* Layer 3: Accessible Tap to Reveal Primary Action Button (Vibrant Raspberry) */}
       {!isRevealed && (
         <button
           type="button"
           onClick={handleRevealAll}
-          className="mt-3.5 inline-flex items-center gap-1.5 text-xs font-serif text-[#8C6A29] hover:text-[#4A0E17] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] px-3.5 py-1.5 rounded-full cursor-pointer transition-colors active:scale-95 bg-[#FAF6EE]/80 border border-[#C5A059]/30 shadow-xs"
+          className="mt-4 inline-flex items-center gap-1.5 text-xs font-serif font-semibold text-[#FFFBF5] bg-[#C83252] hover:bg-[#AE2744] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C83252] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF4E8] px-4 py-2 rounded-full cursor-pointer transition-all active:scale-95 shadow-md"
           aria-label={hasScratched ? 'Reveal remaining wedding date' : 'Tap to reveal wedding date'}
         >
-          <Eye className="w-3.5 h-3.5 text-[#8C6A29]" />
+          <Eye className="w-3.5 h-3.5 text-[#FFFBF5]" />
           <span>{hasScratched ? 'Reveal Remaining Date' : 'Tap to Reveal Wedding Date'}</span>
         </button>
       )}

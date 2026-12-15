@@ -14,12 +14,12 @@ interface PetalConfig {
 }
 
 const PETALS: PetalConfig[] = [
-  { id: 1, left: '8%', size: 14, duration: 14, delay: 0, color: '#D98894', rotate: 25 },
-  { id: 2, left: '22%', size: 18, duration: 16, delay: 3, color: '#EAB8C0', rotate: 45 },
-  { id: 3, left: '38%', size: 12, duration: 13, delay: 1, color: '#D98894', rotate: -30 },
-  { id: 4, left: '62%', size: 16, duration: 15, delay: 4, color: '#EAB8C0', rotate: 60 },
-  { id: 5, left: '78%', size: 13, duration: 17, delay: 2, color: '#8A9A86', rotate: -15 },
-  { id: 6, left: '92%', size: 15, duration: 14, delay: 5, color: '#D98894', rotate: 40 },
+  { id: 1, left: '8%', size: 14, duration: 14, delay: 0, color: '#EF654A', rotate: 25 },
+  { id: 2, left: '22%', size: 17, duration: 16, delay: 3, color: '#C83252', rotate: 45 },
+  { id: 3, left: '38%', size: 12, duration: 13, delay: 1, color: '#E8AC36', rotate: -30 },
+  { id: 4, left: '62%', size: 16, duration: 15, delay: 4, color: '#EF654A', rotate: 60 },
+  { id: 5, left: '78%', size: 13, duration: 17, delay: 2, color: '#145E5B', rotate: -15 },
+  { id: 6, left: '92%', size: 15, duration: 14, delay: 5, color: '#C83252', rotate: 40 },
 ];
 
 export function FloatingPetals() {

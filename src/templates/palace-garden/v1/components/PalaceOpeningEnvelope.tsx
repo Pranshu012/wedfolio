@@ -92,25 +92,25 @@ export function PalaceOpeningEnvelope({
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.02 }}
           transition={{ duration: 0.85, ease: MOTION_EASINGS.ceremonial }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#2B0E17]/94 px-4 backdrop-blur-md overflow-hidden select-none"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#FFF4E8]/95 px-4 backdrop-blur-md overflow-hidden select-none"
           role="dialog"
           aria-modal="true"
           aria-label="Palace Garden Wedding Invitation Opening Seal"
         >
-          {/* Subtle Ambient Mandala Ring in Background */}
-          <div className="absolute inset-0 pointer-events-none flex items-center justify-center opacity-10">
-            <div className="w-[620px] h-[620px] rounded-full border-[10px] border-[#C5A059] border-dashed animate-spin-slow" />
+          {/* Subtle Ambient Marigold Ring in Background */}
+          <div className="absolute inset-0 pointer-events-none flex items-center justify-center opacity-25">
+            <div className="w-[620px] h-[620px] rounded-full border-[8px] border-[#E8AC36]/50 border-dashed animate-spin-slow" />
           </div>
 
           {/* Invitation Envelope Shell */}
           <div className="relative w-full max-w-[340px] sm:max-w-[460px] aspect-[1.38/1] perspective-[1400px]">
-            {/* 1. Envelope Back Panel (Warm Ivory Parchment) */}
-            <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#FAF6EE] via-[#F5ECE0] to-[#EFE2D0] border-2 border-[#C5A059] shadow-[0_24px_50px_rgba(0,0,0,0.5)] overflow-visible">
-              {/* Corner Filigrees in Antique Gold */}
-              <div className="absolute top-2 left-2 w-5 h-5 border-t-2 border-l-2 border-[#C5A059]" />
-              <div className="absolute top-2 right-2 w-5 h-5 border-t-2 border-r-2 border-[#C5A059]" />
-              <div className="absolute bottom-2 left-2 w-5 h-5 border-b-2 border-l-2 border-[#C5A059]" />
-              <div className="absolute bottom-2 right-2 w-5 h-5 border-b-2 border-r-2 border-[#C5A059]" />
+            {/* 1. Envelope Back Panel (Warm Ivory Surface) */}
+            <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#FFFBF5] via-[#FFF4E8] to-[#FBEBD9] border border-[#E8D8C8] shadow-[0_24px_50px_rgba(48,42,42,0.14)] overflow-visible">
+              {/* Subtle Marigold Corner Filigrees */}
+              <div className="absolute top-2.5 left-2.5 w-4 h-4 border-t border-l border-[#E8AC36]" />
+              <div className="absolute top-2.5 right-2.5 w-4 h-4 border-t border-r border-[#E8AC36]" />
+              <div className="absolute bottom-2.5 left-2.5 w-4 h-4 border-b border-l border-[#E8AC36]" />
+              <div className="absolute bottom-2.5 right-2.5 w-4 h-4 border-b border-r border-[#E8AC36]" />
             </div>
 
             {/* 2. Royal Parchment Letter (Rising from Inside the Pocket) */}
@@ -127,12 +127,12 @@ export function PalaceOpeningEnvelope({
                 duration: 1.15,
                 ease: MOTION_EASINGS.ceremonial,
               }}
-              className="absolute inset-x-3 sm:inset-x-5 top-3 sm:top-4 bottom-3 sm:bottom-4 rounded-xl bg-gradient-to-b from-[#FAF6EE] via-[#FAF4E8] to-[#F5ECE0] border border-[#C5A059] p-4 sm:p-6 flex flex-col items-center justify-center text-center shadow-[0_16px_36px_rgba(0,0,0,0.25)] z-10 overflow-hidden"
+              className="absolute inset-x-3 sm:inset-x-5 top-3 sm:top-4 bottom-3 sm:bottom-4 rounded-xl bg-[#FFFBF5] border border-[#E8D8C8] p-4 sm:p-6 flex flex-col items-center justify-center text-center shadow-[0_16px_36px_rgba(48,42,42,0.12)] z-10 overflow-hidden"
             >
-              {/* Ornate Inner Border Line */}
-              <div className="absolute inset-2 border border-[#C5A059]/40 rounded-lg pointer-events-none" />
+              {/* Ornate Inner Marigold Hairline */}
+              <div className="absolute inset-2 border border-[#E8AC36]/35 rounded-lg pointer-events-none" />
 
-              {/* Custom Couple Monogram Crest in Deep Wine Ink on Warm Parchment */}
+              {/* Custom Couple Monogram Crest in Vibrant Raspberry */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={isLetterRevealed ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
@@ -140,7 +140,7 @@ export function PalaceOpeningEnvelope({
                 className="mb-1"
               >
                 <CoupleMonogram
-                  tone="wine"
+                  tone="raspberry"
                   decorative
                   className="w-8 h-8 sm:w-10 sm:h-10 mx-auto opacity-90"
                 />
@@ -151,7 +151,7 @@ export function PalaceOpeningEnvelope({
                 initial={{ opacity: 0, y: 6 }}
                 animate={isLetterRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
-                className="text-[9px] sm:text-[11px] font-serif uppercase tracking-[0.3em] text-[#C5A059] font-bold"
+                className="text-[9px] sm:text-[11px] font-serif uppercase tracking-[0.28em] text-[#C83252] font-semibold"
               >
                 || Shree Ganeshay Namah ||
               </motion.span>
@@ -161,7 +161,7 @@ export function PalaceOpeningEnvelope({
                 initial={{ opacity: 0, y: 8 }}
                 animate={isLetterRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
                 transition={{ duration: 0.5, delay: 0.25 }}
-                className="text-xs sm:text-sm font-serif uppercase tracking-[0.2em] text-[#6B7C69] font-semibold mt-1"
+                className="text-xs sm:text-sm font-serif uppercase tracking-[0.18em] text-[#145E5B] font-semibold mt-1"
               >
                 {weddingTitle}
               </motion.h3>
@@ -171,7 +171,7 @@ export function PalaceOpeningEnvelope({
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={isLetterRevealed ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
-                className="text-xl sm:text-2xl md:text-3xl font-serif font-bold text-[#4A0E17] tracking-wide my-1 drop-shadow-xs"
+                className="text-xl sm:text-2xl md:text-3xl font-serif font-bold text-[#302A2A] tracking-wide my-1"
               >
                 {coupleNames}
               </motion.h2>
@@ -181,7 +181,7 @@ export function PalaceOpeningEnvelope({
                 initial={{ opacity: 0 }}
                 animate={isLetterRevealed ? { opacity: 1 } : { opacity: 0 }}
                 transition={{ duration: 0.5, delay: 0.55 }}
-                className="text-[10px] sm:text-xs font-serif italic text-stone-600 mt-0.5"
+                className="text-[10px] sm:text-xs font-serif italic text-[#EF654A] mt-0.5 font-medium"
               >
                 {dateParts.monthYear}
               </motion.p>
@@ -191,21 +191,21 @@ export function PalaceOpeningEnvelope({
             <div className="absolute inset-0 pointer-events-none z-20">
               {/* Left Flap */}
               <div
-                className="absolute inset-0 bg-[#F5ECE0] border-l-2 border-[#C5A059]/60 shadow-lg"
+                className="absolute inset-0 bg-[#FFF4E8] border-l border-[#E8D8C8] shadow-sm"
                 style={{
                   clipPath: 'polygon(0 0, 0 100%, 50% 50%)',
                 }}
               />
               {/* Right Flap */}
               <div
-                className="absolute inset-0 bg-[#EFE2D0] border-r-2 border-[#C5A059]/60 shadow-lg"
+                className="absolute inset-0 bg-[#FBEBD9] border-r border-[#E8D8C8] shadow-sm"
                 style={{
                   clipPath: 'polygon(100% 0, 100% 100%, 50% 50%)',
                 }}
               />
               {/* Bottom Pocket Flap */}
               <div
-                className="absolute inset-0 bg-[#FAF4E8] border-b-2 border-[#C5A059]/70 shadow-xl"
+                className="absolute inset-0 bg-[#FFFBF5] border-b border-[#E8D8C8] shadow-md"
                 style={{
                   clipPath: 'polygon(0 100%, 100% 100%, 50% 45%)',
                 }}
@@ -230,21 +230,21 @@ export function PalaceOpeningEnvelope({
               className="absolute inset-x-0 top-0 h-full pointer-events-none"
             >
               <div
-                className="w-full h-full bg-[#FAF6EE] border-t-2 border-[#C5A059] shadow-2xl"
+                className="w-full h-full bg-[#FFFBF5] border-t border-[#E8D8C8] shadow-lg"
                 style={{
                   clipPath: 'polygon(0 0, 100% 0, 50% 55%)',
                   backfaceVisibility: 'hidden',
                 }}
               >
-                {/* Gold Flap Border Line */}
+                {/* Marigold Flap Border Line */}
                 <div
-                  className="w-full h-full border-t border-[#C5A059]/60"
+                  className="w-full h-full border-t border-[#E8AC36]/45"
                   style={{ clipPath: 'polygon(5% 5%, 95% 5%, 50% 50%)' }}
                 />
               </div>
             </motion.div>
 
-            {/* 5. Central Antique Gold Wax Seal (Interactive Button) */}
+            {/* 5. Central Vibrant Raspberry Wax Seal (Interactive Button) */}
             <div className="absolute inset-0 flex items-center justify-center z-40">
               {!isFlapOpen && (
                 <WaxSealButton
@@ -252,7 +252,7 @@ export function PalaceOpeningEnvelope({
                   isClosed={envelopeState === 'closed'}
                   isBreaking={isSealBreaking}
                   sealLabel={sealText}
-                  ariaLabel="Break palace seal to open wedding invitation"
+                  ariaLabel="Break seal to open wedding invitation"
                   onClick={handleSealClick}
                   onKeyDown={handleKeyDown}
                 />
@@ -260,10 +260,10 @@ export function PalaceOpeningEnvelope({
             </div>
           </div>
 
-          {/* Accessible Skip Button */}
+          {/* Accessible View Invitation Button */}
           <button
             onClick={handleSkip}
-            className="mt-8 text-[#C5A059] hover:text-[#FAF6EE] text-xs font-serif uppercase tracking-[0.2em] underline underline-offset-4 transition-colors focus:outline-none focus:ring-2 focus:ring-[#C5A059] px-3.5 py-1.5 rounded cursor-pointer flex items-center gap-1.5"
+            className="mt-8 bg-[#C83252] hover:bg-[#AE2744] text-[#FFFBF5] text-xs font-serif uppercase tracking-[0.2em] font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-[#C83252] focus:ring-offset-2 focus:ring-offset-[#FFF4E8] px-5 py-2.5 rounded-full cursor-pointer flex items-center gap-1.5 shadow-md active:scale-95"
           >
             <span>View Invitation</span>
             <ArrowRight className="w-3.5 h-3.5" />

@@ -39,7 +39,7 @@ export default async function Image({ params }: Props) {
   let monogramDataUrl: string | null = null;
   try {
     const monogramBuffer = readFileSync(
-      join(process.cwd(), 'public/brand/ps-monogram-gold.png')
+      join(process.cwd(), 'public/brand/ps-monogram-raspberry.png')
     );
     monogramDataUrl = `data:image/png;base64,${monogramBuffer.toString('base64')}`;
   } catch {
@@ -56,101 +56,101 @@ export default async function Image({ params }: Props) {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(135deg, #2B0810 0%, #4A0E17 50%, #24060D 100%)',
-          color: '#FAF6EE',
-          padding: '40px',
+          background: 'linear-gradient(135deg, #FFFBF5 0%, #FFF4E8 60%, #FBEBD9 100%)',
+          color: '#302A2A',
+          padding: '36px',
           fontFamily: 'serif',
           position: 'relative',
         }}
       >
-        {/* Outer Gold Border */}
+        {/* Outer Marigold & Subtle Border Frame */}
         <div
           style={{
-            position: 'absolute',
-            inset: '24px',
-            border: '3px solid #C5A059',
+            width: '100%',
+            height: '100%',
+            border: '3px solid #E8AC36',
+            backgroundColor: '#FFFBF5',
             borderRadius: '24px',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '30px',
+            padding: '36px',
           }}
         >
           {/* Custom PS Monogram Crest */}
           {monogramDataUrl && (
             <img
               src={monogramDataUrl}
-              width={86}
-              height={86}
+              width={92}
+              height={92}
               alt="Shreya & Pranshu Monogram"
               style={{
-                marginBottom: '10px',
+                marginBottom: '12px',
                 objectFit: 'contain',
               }}
             />
           )}
 
-          {/* Top Traditional Mantra */}
+          {/* Top Traditional Mantra in Vibrant Raspberry */}
           <div
             style={{
               display: 'flex',
-              fontSize: '18px',
+              fontSize: '17px',
               letterSpacing: '6px',
-              color: '#E8CE84',
+              color: '#C83252',
               textTransform: 'uppercase',
-              marginBottom: '12px',
+              marginBottom: '10px',
             }}
           >
             || Shree Ganeshay Namah ||
           </div>
 
-          {/* Subtitle */}
+          {/* Subtitle in Deep Teal */}
           <div
             style={{
               display: 'flex',
-              fontSize: '22px',
+              fontSize: '20px',
               letterSpacing: '4px',
-              color: '#D4AF37',
+              color: '#145E5B',
               textTransform: 'uppercase',
-              marginBottom: '10px',
+              marginBottom: '8px',
             }}
           >
             {weddingTitle}
           </div>
 
-          {/* Couple Names */}
+          {/* Couple Names in Warm Charcoal */}
           <div
             style={{
               display: 'flex',
               fontSize: '64px',
               fontWeight: 'bold',
-              color: '#FDFBF7',
-              marginBottom: '20px',
+              color: '#302A2A',
+              marginBottom: '18px',
               textAlign: 'center',
-              textShadow: '0 4px 12px rgba(0,0,0,0.5)',
             }}
           >
             {coupleNames}
           </div>
 
-          {/* Gold Divider Line */}
+          {/* Festive Divider Line (Marigold & Coral) */}
           <div
             style={{
               display: 'flex',
               width: '180px',
               height: '2px',
-              background: 'linear-gradient(90deg, transparent, #D4AF37, transparent)',
-              marginBottom: '20px',
+              background: 'linear-gradient(90deg, transparent, #E8AC36, #EF654A, #E8AC36, transparent)',
+              marginBottom: '18px',
             }}
           />
 
-          {/* Date & Destination */}
+          {/* Date & Destination in Deep Teal */}
           <div
             style={{
               display: 'flex',
               fontSize: '24px',
-              color: '#F3D794',
+              color: '#145E5B',
               fontStyle: 'italic',
               marginBottom: '6px',
             }}
@@ -161,14 +161,14 @@ export default async function Image({ params }: Props) {
           <div
             style={{
               display: 'flex',
-              fontSize: '14px',
-              color: 'rgba(212, 175, 55, 0.7)',
+              fontSize: '13px',
+              color: '#C83252',
               letterSpacing: '3px',
               textTransform: 'uppercase',
-              marginTop: '16px',
+              marginTop: '14px',
             }}
           >
-            Wedfolio Royal Wedding Invitation
+            Wedding Invitation
           </div>
         </div>
       </div>

@@ -20,45 +20,45 @@ export function PalaceGardenTemplate({ content, theme, isEditor = false }: Weddi
 
   return (
     <ParchmentBackground
-      className="antialiased selection:bg-[#C5A059] selection:text-[#4A0E17]"
+      className="antialiased selection:bg-[#C83252] selection:text-[#FFFBF5]"
       style={{
         fontFamily: theme.fontBody || 'Cormorant Garamond, serif',
       }}
     >
-      {/* Subtle Floating Rose Petals (respects prefers-reduced-motion) */}
+      {/* Subtle Floating Festive Petals (respects prefers-reduced-motion) */}
       <FloatingPetals />
 
-      {/* 1. Palace Garden Hero with Corner Roses, Ganesha, Muhurat Cartouche & Palace Illustration */}
+      {/* 1. Hero Opening (Warm Ivory #FFF4E8) */}
       <PalaceHeroSection content={content} />
 
-      {/* 2. Wedding Countdown Section */}
+      {/* 2. Wedding Countdown Contrasting Band (Deep Teal #145E5B) */}
       <PalaceCountdownSection
         eventDate={content.eventDate}
         eventStartTime={content.eventStartTime || '18:00'}
         timezone={content.timezone || 'Asia/Kolkata'}
       />
 
-      {/* 3. Couple Introduction & Love Story */}
+      {/* 3. Welcome Note & Couple Introduction (Warm Ivory #FFF4E8) */}
       <PalaceStorySection couple={content.couple} />
 
-      {/* 4. Family Introductions (Bride-side & Groom-side) */}
-      <div className="border-t border-[#C5A059]/30 bg-[#FAF4E8]/40">
+      {/* 4. Family Introductions (Warm Ivory / Subtle Border #E8D8C8) */}
+      <div className="border-t border-[#E8D8C8] bg-[#FFF4E8]/70">
         <PalaceFamilySection family={content.family} />
       </div>
 
-      {/* 5. Event Schedule / Itinerary Timeline */}
-      <div className="border-t border-[#C5A059]/30">
+      {/* 5. Wedding Celebrations / Event Timeline (Deep Teal Contrasting Showcase #145E5B) */}
+      <div className="border-t border-[#E8AC36]/40 bg-[#145E5B] text-[#FFF4E8]">
         <PalaceItinerarySection schedule={content.schedule} />
       </div>
 
-      {/* 6. Photo Gallery */}
-      <div className="border-t border-[#C5A059]/30 bg-[#FAF4E8]/30">
+      {/* 6. Photo Gallery (Warm Ivory #FFF4E8) */}
+      <div className="border-t border-[#E8D8C8] bg-[#FFF4E8]">
         <PalaceGallerySection items={content.gallery} />
       </div>
 
-      {/* 7. Venue & Google Maps (Optional & Editable) */}
+      {/* 7. Venue & Google Maps (Secondary Ivory Surface #FFFBF5) */}
       {content.isVenueEnabled && content.venue && (
-        <div className="border-t border-[#C5A059]/30">
+        <div className="border-t border-[#E8D8C8] bg-[#FFFBF5]">
           <PalaceVenueSection
             venue={content.venue}
             isEnabled={content.isVenueEnabled}

@@ -9,6 +9,10 @@ describe('Custom PS Monogram Logo & Seamless Wax Seal Invariants', () => {
     'public/brand/ps-monogram-ivory.png',
     'public/brand/ps-monogram-wine.png',
     'public/brand/ps-monogram-bronze.png',
+    'public/brand/ps-monogram-raspberry.png',
+    'public/brand/ps-monogram-teal.png',
+    'public/brand/ps-monogram-marigold.png',
+    'public/brand/ps-monogram-charcoal.png',
     'src/app/icon.png',
     'src/app/favicon.ico',
   ];

@@ -17,12 +17,13 @@ interface WaxSealButtonProps {
 
 const SEAL_THEME = {
   palace: {
-    focusRing: 'focus:ring-[#C5A059]/50',
-    glowBg: 'bg-[#C5A059]/40',
-    outerRim: 'from-[#E8CE84] via-[#C5A059] to-[#8C6A29]',
-    waxBody: 'from-[#5C1220] via-[#4A0E17] to-[#2F080E] border-[#E8CE84]/90',
-    flashBg: 'bg-[#FAF6EE]',
-    captionColor: 'text-[#E8CE84]',
+    focusRing: 'focus:ring-[#C83252]/45',
+    glowBg: 'bg-[#EF654A]/35',
+    outerRim: 'from-[#F4C860] via-[#E8AC36] to-[#C98D1F]',
+    waxBody: 'from-[#D93D5E] via-[#C83252] to-[#A4223F] border-[#FFFBF5]/85',
+    flashBg: 'bg-[#FFF4E8]',
+    captionColor: 'text-[#FFF4E8]',
+    monogramTone: 'ivory' as const,
   },
   royal: {
     focusRing: 'focus:ring-[#D4AF37]/60',
@@ -31,6 +32,7 @@ const SEAL_THEME = {
     waxBody: 'from-[#7D1236] to-[#420A20] border-[#F3D794]',
     flashBg: 'bg-[#F3D794]',
     captionColor: 'text-[#F3D794]',
+    monogramTone: 'gold' as const,
   },
 } as const;
 
@@ -66,10 +68,10 @@ export function WaxSealButton({
           <div className={cn('absolute inset-0 rounded-full opacity-80 animate-ping', palette.flashBg)} />
         )}
         <CoupleMonogram
-          tone="gold"
+          tone={palette.monogramTone}
           alt={sealLabel}
           decorative={breaking}
-          className="w-11 h-11 sm:w-13 sm:h-13 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
+          className="w-11 h-11 sm:w-13 sm:h-13 drop-shadow-[0_1px_2px_rgba(48,42,42,0.3)]"
         />
         <span
           className={cn(

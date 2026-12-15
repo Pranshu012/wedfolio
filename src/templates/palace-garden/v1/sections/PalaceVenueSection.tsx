@@ -26,14 +26,14 @@ export function PalaceVenueSection({ venue, isEnabled = true }: PalaceVenueSecti
         whileInView="visible"
         viewport={{ once: true, amount: 0.3 }}
       >
-        <span className="text-[#C5A059] text-xs font-serif uppercase tracking-[0.3em] font-semibold">
+        <span className="text-[#EF654A] text-xs font-serif uppercase tracking-[0.3em] font-semibold">
           Location
         </span>
-        <h2 className="text-3xl md:text-5xl font-serif text-[#4A0E17] font-medium mt-1">
+        <h2 className="text-3xl md:text-5xl font-serif text-[#302A2A] font-medium mt-1">
           The Celebration
         </h2>
         <SectionDivider />
-        <p className="text-sm md:text-base font-serif italic text-stone-600 max-w-md mx-auto">
+        <p className="text-sm md:text-base font-serif italic text-[#302A2A]/80 max-w-md mx-auto">
           We look forward to welcoming you.
         </p>
       </motion.div>
@@ -44,23 +44,23 @@ export function PalaceVenueSection({ venue, isEnabled = true }: PalaceVenueSecti
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.65, ease: MOTION_EASINGS.ceremonial }}
-        className="rounded-2xl bg-gradient-to-br from-[#FAF4E8] to-[#EFE5D5] border border-[#C5A059]/40 shadow-[0_12px_36px_rgba(74,14,23,0.08)] overflow-hidden grid grid-cols-1 lg:grid-cols-5 relative"
+        className="rounded-2xl bg-[#FFF4E8] border border-[#E8D8C8] shadow-[0_12px_32px_rgba(48,42,42,0.06)] overflow-hidden grid grid-cols-1 lg:grid-cols-5 relative"
       >
         {/* Venue Information Column */}
         <div className="p-7 sm:p-10 lg:col-span-2 flex flex-col justify-between">
           <div>
-            <div className="w-12 h-12 rounded-full bg-[#4A0E17] border border-[#C5A059] flex items-center justify-center text-[#FAF6EE] mb-5 shadow-sm">
-              <MapPin className="w-5 h-5 text-[#C5A059]" />
+            <div className="w-12 h-12 rounded-full bg-[#145E5B] border border-[#E8AC36] flex items-center justify-center text-[#FFFBF5] mb-5 shadow-sm">
+              <MapPin className="w-5 h-5 text-[#E8AC36]" />
             </div>
 
-            <span className="text-xs uppercase tracking-[0.25em] font-serif font-bold text-[#6B7C69]">
+            <span className="text-xs uppercase tracking-[0.25em] font-serif font-bold text-[#145E5B]">
               Venue
             </span>
-            <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#4A0E17] mt-1">
+            <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#302A2A] mt-1">
               {venue.name}
             </h3>
 
-            <p className="text-sm sm:text-base font-serif text-stone-700 mt-3 leading-relaxed">
+            <p className="text-sm sm:text-base font-serif text-[#302A2A]/85 mt-3 leading-relaxed">
               {venue.address}
               {venue.city ? `, ${venue.city}` : ''}
               {venue.state ? `, ${venue.state}` : ''}
@@ -73,18 +73,18 @@ export function PalaceVenueSection({ venue, isEnabled = true }: PalaceVenueSecti
                 href={venue.directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#4A0E17] text-[#FAF6EE] font-serif text-xs uppercase tracking-widest font-semibold hover:bg-[#601320] transition-colors shadow-md"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#C83252] text-[#FFFBF5] font-serif text-xs uppercase tracking-widest font-semibold hover:bg-[#AE2744] transition-colors shadow-md"
               >
                 <Navigation className="w-3.5 h-3.5" />
                 <span>Open in Google Maps</span>
-                <ExternalLink className="w-3 h-3 ml-0.5 opacity-80" />
+                <ExternalLink className="w-3 h-3 ml-0.5 opacity-85" />
               </a>
             )}
           </div>
         </div>
 
         {/* Embedded Map Column */}
-        <div className="lg:col-span-3 min-h-[300px] lg:min-h-full bg-stone-200 relative border-t lg:border-t-0 lg:border-l border-[#C5A059]/30">
+        <div className="lg:col-span-3 min-h-[300px] lg:min-h-full bg-[#FFF4E8] relative border-t lg:border-t-0 lg:border-l border-[#E8D8C8]">
           <iframe
             title={`Map location for ${venue.name}`}
             src={

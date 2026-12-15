@@ -70,15 +70,15 @@ describe('Template Versioning Invariants', () => {
     assert.equal(palaceGardenMetadata.id, 'palace-garden');
     assert.equal(palaceGardenMetadata.version, '1.0.0');
     assert.equal(palaceGardenMetadata.category, 'garden');
-    assert.equal(palaceGardenDefaultTheme.primaryColor, '#4A0E17');
-    assert.equal(palaceGardenDefaultTheme.backgroundColor, '#FAF6EE');
-    assert.equal(palaceGardenDefaultTheme.secondaryColor, '#6B7C69');
+    assert.equal(palaceGardenDefaultTheme.primaryColor, '#C83252');
+    assert.equal(palaceGardenDefaultTheme.backgroundColor, '#FFF4E8');
+    assert.equal(palaceGardenDefaultTheme.secondaryColor, '#145E5B');
   });
 
   it('enforces Palace Garden as the default and exclusive template for Shreya & Pranshu', () => {
     assert.equal(SHREYA_PRANSHU_FALLBACK.templateId, 'palace-garden');
-    assert.equal(SHREYA_PRANSHU_FALLBACK.theme.primaryColor, '#4A0E17');
-    assert.equal(SHREYA_PRANSHU_FALLBACK.theme.backgroundColor, '#F5EBDD');
+    assert.equal(SHREYA_PRANSHU_FALLBACK.theme.primaryColor, '#C83252');
+    assert.equal(SHREYA_PRANSHU_FALLBACK.theme.backgroundColor, '#FFF4E8');
 
     // Verify WeddingViewClient does not include ThemeSwitcherPill in guest view
     const viewClientPath = new URL('../../src/app/(guest)/w/[slug]/WeddingViewClient.tsx', import.meta.url).pathname;

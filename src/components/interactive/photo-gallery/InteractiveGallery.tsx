@@ -55,14 +55,14 @@ export function InteractiveGallery({
       <div className="text-center mb-10 sm:mb-14">
         <span
           className={`text-xs font-serif uppercase tracking-[0.3em] font-semibold ${
-            isPalace ? 'text-[#C5A059]' : 'text-[#D4AF37]'
+            isPalace ? 'text-[#EF654A]' : 'text-[#D4AF37]'
           }`}
         >
           Photographs
         </span>
         <h2
           className={`text-3xl sm:text-4xl md:text-5xl font-serif font-medium mt-2 ${
-            isPalace ? 'text-[#4A0E17]' : 'text-[#5B0E2D]'
+            isPalace ? 'text-[#302A2A]' : 'text-[#5B0E2D]'
           }`}
         >
           {title}
@@ -70,19 +70,21 @@ export function InteractiveGallery({
         <div className="flex items-center justify-center gap-3 my-3">
           <div
             className={`h-px w-16 ${
-              isPalace ? 'bg-[#C5A059]/40' : 'bg-[#D4AF37]/50'
+              isPalace ? 'bg-[#E8AC36]/55' : 'bg-[#D4AF37]/50'
             }`}
           />
-          <span className={`text-sm ${isPalace ? 'text-[#C5A059]' : 'text-[#D4AF37]'}`}>
+          <span className={`text-sm ${isPalace ? 'text-[#EF654A]' : 'text-[#D4AF37]'}`}>
             ✦
           </span>
           <div
             className={`h-px w-16 ${
-              isPalace ? 'bg-[#C5A059]/40' : 'bg-[#D4AF37]/50'
+              isPalace ? 'bg-[#E8AC36]/55' : 'bg-[#D4AF37]/50'
             }`}
           />
         </div>
-        <p className="text-sm md:text-base font-serif italic text-stone-600 max-w-lg mx-auto">
+        <p className={`text-sm md:text-base font-serif italic max-w-lg mx-auto ${
+          isPalace ? 'text-[#302A2A]/80' : 'text-stone-600'
+        }`}>
           {subtitle}
         </p>
       </div>
@@ -113,7 +115,9 @@ export function InteractiveGallery({
           {/* Close Button */}
           <button
             onClick={handleClose}
-            className="absolute top-5 right-5 p-2 rounded-full bg-[#5B0E2D]/80 border border-[#D4AF37] text-[#FDFBF7] hover:scale-110 transition-transform focus:outline-none cursor-pointer"
+            className={`absolute top-5 right-5 p-2 rounded-full border text-[#FDFBF7] hover:scale-110 transition-transform focus:outline-none cursor-pointer ${
+              isPalace ? 'bg-[#C83252]/90 border-[#FFFBF5]' : 'bg-[#5B0E2D]/80 border-[#D4AF37]'
+            }`}
             aria-label="Close Lightbox"
           >
             <X className="w-6 h-6" />
@@ -127,7 +131,9 @@ export function InteractiveGallery({
                   e.stopPropagation();
                   handlePrev();
                 }}
-                className="absolute left-3 md:left-8 p-2.5 md:p-3 rounded-full bg-[#5B0E2D]/80 border border-[#D4AF37] text-[#FDFBF7] hover:scale-110 transition-transform focus:outline-none cursor-pointer"
+                className={`absolute left-3 md:left-8 p-2.5 md:p-3 rounded-full border text-[#FDFBF7] hover:scale-110 transition-transform focus:outline-none cursor-pointer ${
+                  isPalace ? 'bg-[#145E5B]/90 border-[#E8AC36]' : 'bg-[#5B0E2D]/80 border-[#D4AF37]'
+                }`}
                 aria-label="Previous Photo"
               >
                 <ChevronLeft className="w-6 h-6" />
@@ -137,7 +143,9 @@ export function InteractiveGallery({
                   e.stopPropagation();
                   handleNext();
                 }}
-                className="absolute right-3 md:right-8 p-2.5 md:p-3 rounded-full bg-[#5B0E2D]/80 border border-[#D4AF37] text-[#FDFBF7] hover:scale-110 transition-transform focus:outline-none cursor-pointer"
+                className={`absolute right-3 md:right-8 p-2.5 md:p-3 rounded-full border text-[#FDFBF7] hover:scale-110 transition-transform focus:outline-none cursor-pointer ${
+                  isPalace ? 'bg-[#145E5B]/90 border-[#E8AC36]' : 'bg-[#5B0E2D]/80 border-[#D4AF37]'
+                }`}
                 aria-label="Next Photo"
               >
                 <ChevronRight className="w-6 h-6" />
@@ -148,7 +156,9 @@ export function InteractiveGallery({
           {/* Active Image Card */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-w-4xl max-h-[85vh] flex flex-col items-center overflow-hidden rounded-2xl border-2 border-[#D4AF37] bg-[#2B0514] shadow-2xl p-2"
+            className={`max-w-4xl max-h-[85vh] flex flex-col items-center overflow-hidden rounded-2xl border-2 shadow-2xl p-2 ${
+              isPalace ? 'border-[#E8AC36] bg-[#145E5B]' : 'border-[#D4AF37] bg-[#2B0514]'
+            }`}
           >
             <img
               src={items[selectedIndex].url}

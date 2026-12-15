@@ -69,7 +69,7 @@ export function WeddingCountdown({
     >
       <div
         className={`flex items-center gap-2 text-xs uppercase tracking-[0.28em] font-serif font-semibold mb-1.5 ${
-          isPalace ? 'text-[#C5A059]' : 'text-[#D4AF37]'
+          isPalace ? 'text-[#E8AC36]' : 'text-[#D4AF37]'
         }`}
       >
         <Clock className="w-4 h-4 flex-shrink-0" />
@@ -78,7 +78,7 @@ export function WeddingCountdown({
 
       <p
         className={`text-xs sm:text-sm font-serif italic mb-6 ${
-          isPalace ? 'text-[#6B7C69]' : 'text-[#E0C097]'
+          isPalace ? 'text-[#FFF4E8]/90' : 'text-[#E0C097]'
         }`}
       >
         {dateParts.fullDate} &bull; {formattedTime} IST
@@ -88,20 +88,20 @@ export function WeddingCountdown({
         <div
           className={`p-6 rounded-2xl shadow-xl max-w-md ${
             isPalace
-              ? 'bg-gradient-to-r from-[#FAF4E8] via-[#FAF6EE] to-[#FAF4E8] border border-[#C5A059]/50'
+              ? 'bg-[#FFFBF5] border border-[#E8D8C8]'
               : 'bg-gradient-to-r from-[#5B0E2D] via-[#4A0B24] to-[#5B0E2D] border border-[#D4AF37]/50'
           }`}
         >
           <p
             className={`text-xl md:text-2xl font-serif font-medium ${
-              isPalace ? 'text-[#4A0E17]' : 'text-[#FDFBF7]'
+              isPalace ? 'text-[#302A2A]' : 'text-[#FDFBF7]'
             }`}
           >
             ✦ The Celebrations Have Commenced ✦
           </p>
           <p
             className={`text-xs font-serif italic mt-2 ${
-              isPalace ? 'text-stone-600' : 'text-[#E0C097]'
+              isPalace ? 'text-[#145E5B]' : 'text-[#E0C097]'
             }`}
           >
             Thank you for sharing this celebration with us.
@@ -124,15 +124,15 @@ export function WeddingCountdown({
               key={item.label}
               className={`flex flex-col items-center justify-center p-2.5 sm:p-5 rounded-2xl shadow-lg relative overflow-hidden ${
                 isPalace
-                  ? 'bg-gradient-to-b from-[#FAF6EE] to-[#F5ECE0] border border-[#C5A059]/45 shadow-[0_8px_20px_rgba(74,14,23,0.06)]'
+                  ? 'bg-[#FFFBF5] border border-[#E8D8C8] shadow-[0_12px_28px_rgba(12,60,58,0.22)]'
                   : 'bg-gradient-to-b from-[#5B0E2D] to-[#3B071C] border border-[#D4AF37]/50'
               }`}
             >
-              {/* Gold Accent Top Bar */}
+              {/* Accent Top Bar (Raspberry -> Coral -> Marigold) */}
               <div
                 className={`absolute top-0 inset-x-0 h-1 ${
                   isPalace
-                    ? 'bg-gradient-to-r from-[#C5A059] via-[#E8CE84] to-[#C5A059]'
+                    ? 'bg-gradient-to-r from-[#C83252] via-[#EF654A] to-[#E8AC36]'
                     : 'bg-gradient-to-r from-[#D4AF37] via-[#F3D794] to-[#D4AF37]'
                 }`}
               />
@@ -140,14 +140,14 @@ export function WeddingCountdown({
               <span
                 suppressHydrationWarning
                 className={`text-2xl sm:text-4xl md:text-5xl font-serif font-bold tracking-tight tabular-nums ${
-                  isPalace ? 'text-[#4A0E17]' : 'text-[#FDFBF7]'
+                  isPalace ? 'text-[#302A2A]' : 'text-[#FDFBF7]'
                 }`}
               >
                 {String(item.value).padStart(2, '0')}
               </span>
               <span
-                className={`text-[9px] sm:text-xs font-serif uppercase tracking-[0.16em] sm:tracking-[0.2em] mt-1 font-medium ${
-                  isPalace ? 'text-[#6B7C69]' : 'text-[#D4AF37]'
+                className={`text-[9px] sm:text-xs font-serif uppercase tracking-[0.16em] sm:tracking-[0.2em] mt-1 font-semibold ${
+                  isPalace ? 'text-[#C83252]' : 'text-[#D4AF37]'
                 }`}
               >
                 {item.label}

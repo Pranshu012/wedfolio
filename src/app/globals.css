@@ -4,16 +4,20 @@
   --font-heading: 'Cinzel', Georgia, serif;
   --font-body: 'Cormorant Garamond', Georgia, serif;
   --font-script: 'Great Vibes', cursive;
-  --royal-burgundy: #5B0E2D;
-  --regal-emerald: #0B3C2D;
-  --warm-gold: #D4AF37;
-  --antique-ivory: #FDFBF7;
+  --festive-ivory: #FFF4E8;
+  --festive-raspberry: #C83252;
+  --festive-coral: #EF654A;
+  --festive-teal: #145E5B;
+  --festive-marigold: #E8AC36;
+  --festive-charcoal: #302A2A;
+  --festive-surface: #FFFBF5;
+  --festive-border: #E8D8C8;
 }
 
 body {
   font-family: var(--font-body);
-  background-color: var(--antique-ivory);
-  color: #1A040D;
+  background-color: var(--festive-ivory);
+  color: var(--festive-charcoal);
   overflow-x: hidden;
 }
 
@@ -25,17 +29,17 @@ h1, h2, h3, h4, .font-heading {
   font-family: var(--font-script);
 }
 
-/* Custom Gold Scrollbar */
+/* Custom Festive Marigold & Ivory Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #2B0514;
+  background: #FFF4E8;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D4AF37;
+  background: #E8AC36;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #F3D794;
+  background: #C83252;
 }

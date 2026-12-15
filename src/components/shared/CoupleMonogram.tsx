@@ -3,15 +3,27 @@
 import React from 'react';
 import { assetUrl, cn } from '@/lib/utils';
 
-export type MonogramTone = 'gold' | 'ivory' | 'wine' | 'bronze';
+export type MonogramTone =
+  | 'gold'
+  | 'ivory'
+  | 'wine'
+  | 'bronze'
+  | 'raspberry'
+  | 'teal'
+  | 'marigold'
+  | 'charcoal';
 
 interface CoupleMonogramProps {
   /**
    * Color tone adapted to surface background:
-   * - 'gold': Champagne/antique gold for dark burgundy wax seals & royal sections
-   * - 'ivory': Warm ivory for dark backgrounds
-   * - 'wine': Deep wine (#4A0E17) for light warm parchment backgrounds
-   * - 'bronze': Subtle antique gold/bronze (#8C6A29) for subtle parchment crests
+   * - 'gold': Champagne/antique gold for dark burgundy wax seals
+   * - 'ivory': Warm ivory (#FFFBF5) for Raspberry/Teal/Dark surfaces
+   * - 'wine': Deep wine (#4A0E17)
+   * - 'bronze': Warm bronze gold (#8C6A29)
+   * - 'raspberry': Vibrant Raspberry (#C83252)
+   * - 'teal': Deep Teal (#145E5B)
+   * - 'marigold': Marigold (#E8AC36)
+   * - 'charcoal': Warm Charcoal (#302A2A)
    */
   tone?: MonogramTone;
   alt?: string;
@@ -24,6 +36,10 @@ const TONE_ASSET_MAP: Record<MonogramTone, string> = {
   ivory: '/brand/ps-monogram-ivory.png',
   wine: '/brand/ps-monogram-wine.png',
   bronze: '/brand/ps-monogram-bronze.png',
+  raspberry: '/brand/ps-monogram-raspberry.png',
+  teal: '/brand/ps-monogram-teal.png',
+  marigold: '/brand/ps-monogram-marigold.png',
+  charcoal: '/brand/ps-monogram-charcoal.png',
 };
 
 export function CoupleMonogram({
