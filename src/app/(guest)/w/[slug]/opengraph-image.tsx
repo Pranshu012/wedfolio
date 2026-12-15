@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import { getPublishedWeddingBySlug } from '@/modules/publishing/services/public-wedding.service';
 
@@ -32,6 +34,16 @@ export default async function Image({ params }: Props) {
   const eventDate = wedding?.content.eventDate || '12th December 2026';
   const city = wedding?.content.venue?.city || 'Jaipur, Rajasthan';
 
+  let monogramDataUrl: string | null = null;
+  try {
+    const monogramBuffer = readFileSync(
+      join(process.cwd(), 'public/brand/ps-monogram-gold.png')
+    );
+    monogramDataUrl = `data:image/png;base64,${monogramBuffer.toString('base64')}`;
+  } catch {
+    monogramDataUrl = null;
+  }
+
   return new ImageResponse(
     (
       <div
@@ -42,8 +54,8 @@ export default async function Image({ params }: Props) {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(135deg, #2B0514 0%, #5B0E2D 50%, #1A040D 100%)',
-          color: '#FDFBF7',
+          background: 'linear-gradient(135deg, #2B0810 0%, #4A0E17 50%, #24060D 100%)',
+          color: '#FAF6EE',
           padding: '40px',
           fontFamily: 'serif',
           position: 'relative',
@@ -54,7 +66,7 @@ export default async function Image({ params }: Props) {
           style={{
             position: 'absolute',
             inset: '24px',
-            border: '3px solid #D4AF37',
+            border: '3px solid #C5A059',
             borderRadius: '24px',
             display: 'flex',
             flexDirection: 'column',
@@ -63,15 +75,29 @@ export default async function Image({ params }: Props) {
             padding: '30px',
           }}
         >
+          {/* Custom PS Monogram Crest */}
+          {monogramDataUrl && (
+            <img
+              src={monogramDataUrl}
+              width={86}
+              height={86}
+              alt="Shreya & Pranshu Monogram"
+              style={{
+                marginBottom: '10px',
+                objectFit: 'contain',
+              }}
+            />
+          )}
+
           {/* Top Traditional Mantra */}
           <div
             style={{
               display: 'flex',
               fontSize: '18px',
               letterSpacing: '6px',
-              color: '#F3D794',
+              color: '#E8CE84',
               textTransform: 'uppercase',
-              marginBottom: '16px',
+              marginBottom: '12px',
             }}
           >
             || Shree Ganeshay Namah ||

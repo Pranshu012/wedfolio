@@ -4,6 +4,8 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { MOTION_EASINGS } from '@/lib/design-system/motion';
+import { CoupleMonogram } from '@/components/shared/CoupleMonogram';
+import { WaxSealButton } from '@/components/interactive/opening-envelope/WaxSealButton';
 
 interface PalaceOpeningEnvelopeProps {
   sealText?: string;
@@ -126,6 +128,20 @@ export function PalaceOpeningEnvelope({
               {/* Ornate Inner Border Line */}
               <div className="absolute inset-2 border border-[#C5A059]/40 rounded-lg pointer-events-none" />
 
+              {/* Custom Couple Monogram Crest in Deep Wine Ink on Warm Parchment */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={isLetterRevealed ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.45, delay: 0.05 }}
+                className="mb-1"
+              >
+                <CoupleMonogram
+                  tone="wine"
+                  decorative
+                  className="w-8 h-8 sm:w-10 sm:h-10 mx-auto opacity-90"
+                />
+              </motion.div>
+
               {/* Step 1: Traditional Mantra */}
               <motion.span
                 initial={{ opacity: 0, y: 6 }}
@@ -227,79 +243,15 @@ export function PalaceOpeningEnvelope({
             {/* 5. Central Antique Gold Wax Seal (Interactive Button) */}
             <div className="absolute inset-0 flex items-center justify-center z-40">
               {!isFlapOpen && (
-                <div
-                  role="button"
-                  tabIndex={0}
-                  aria-label="Break palace seal to open wedding invitation"
+                <WaxSealButton
+                  variant="palace"
+                  isClosed={envelopeState === 'closed'}
+                  isBreaking={isSealBreaking}
+                  sealLabel={sealText}
+                  ariaLabel="Break palace seal to open wedding invitation"
                   onClick={handleSealClick}
                   onKeyDown={handleKeyDown}
-                  className="group cursor-pointer focus:outline-none focus:ring-4 focus:ring-[#C5A059]/50 rounded-full select-none touch-manipulation"
-                >
-                  {/* Subtle gold glow pulse */}
-                  {envelopeState === 'closed' && (
-                    <motion.div
-                      animate={{
-                        scale: [1, 1.25, 1],
-                        opacity: [0.5, 0.15, 0.5],
-                      }}
-                      transition={{
-                        repeat: Infinity,
-                        duration: 2.2,
-                        ease: 'easeInOut',
-                      }}
-                      className="absolute inset-0 rounded-full bg-[#C5A059]/40 blur-md pointer-events-none"
-                    />
-                  )}
-
-                  {/* Dual-Half Cracking Wax Seal Container */}
-                  <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center transition-transform group-hover:scale-105 active:scale-95">
-                    {/* Left Half */}
-                    <motion.div
-                      animate={
-                        isSealBreaking
-                          ? { x: -28, rotate: -16, opacity: 0, scale: 0.85 }
-                          : { x: 0, rotate: 0, opacity: 1, scale: 1 }
-                      }
-                      transition={{ duration: 0.45, ease: 'easeOut' }}
-                      className="absolute inset-y-0 left-0 w-1/2 overflow-hidden rounded-l-full bg-gradient-to-br from-[#E8CE84] via-[#C5A059] to-[#8C6A29] p-[2.5px] shadow-2xl"
-                    >
-                      <div className="w-[200%] h-full rounded-full bg-[#4A0E17] border-2 border-[#E8CE84] flex flex-col items-center justify-center text-center shadow-inner relative">
-                        {isSealBreaking && (
-                          <div className="absolute inset-0 bg-[#FAF6EE] opacity-80 animate-ping" />
-                        )}
-                        <span className="text-[#FAF6EE] text-xs sm:text-sm font-serif font-bold tracking-widest drop-shadow-xs">
-                          {sealText}
-                        </span>
-                        <span className="text-[7px] sm:text-[8px] text-[#C5A059] font-serif uppercase tracking-widest mt-0.5">
-                          {isSealBreaking ? 'Opening' : 'Tap To Open'}
-                        </span>
-                      </div>
-                    </motion.div>
-
-                    {/* Right Half */}
-                    <motion.div
-                      animate={
-                        isSealBreaking
-                          ? { x: 28, rotate: 16, opacity: 0, scale: 0.85 }
-                          : { x: 0, rotate: 0, opacity: 1, scale: 1 }
-                      }
-                      transition={{ duration: 0.45, ease: 'easeOut' }}
-                      className="absolute inset-y-0 right-0 w-1/2 overflow-hidden rounded-r-full bg-gradient-to-br from-[#E8CE84] via-[#C5A059] to-[#8C6A29] p-[2.5px] shadow-2xl"
-                    >
-                      <div className="w-[200%] -ml-[100%] h-full rounded-full bg-[#4A0E17] border-2 border-[#E8CE84] flex flex-col items-center justify-center text-center shadow-inner relative">
-                        {isSealBreaking && (
-                          <div className="absolute inset-0 bg-[#FAF6EE] opacity-80 animate-ping" />
-                        )}
-                        <span className="text-[#FAF6EE] text-xs sm:text-sm font-serif font-bold tracking-widest drop-shadow-xs">
-                          {sealText}
-                        </span>
-                        <span className="text-[7px] sm:text-[8px] text-[#C5A059] font-serif uppercase tracking-widest mt-0.5">
-                          {isSealBreaking ? 'Opening' : 'Tap To Open'}
-                        </span>
-                      </div>
-                    </motion.div>
-                  </div>
-                </div>
+                />
               )}
             </div>
           </div>

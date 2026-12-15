@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Sparkles, ArrowRight, Heart } from 'lucide-react';
+import { Sparkles, ArrowRight } from 'lucide-react';
+import { CoupleMonogram } from '@/components/shared/CoupleMonogram';
 
 export default function HomePage() {
   return (
@@ -29,7 +30,9 @@ export default function HomePage() {
 
         {/* Shreya & Pranshu Highlight Card */}
         <div className="mt-10 p-8 rounded-3xl bg-gradient-to-b from-[#5B0E2D]/70 to-[#3B071C]/70 border-2 border-[#D4AF37] shadow-2xl w-full max-w-md flex flex-col items-center">
-          <Heart className="w-6 h-6 text-[#D4AF37] fill-current mb-2" />
+          <div className="w-14 h-14 rounded-full border border-[#D4AF37]/80 bg-[#420A20] p-2 mb-3 flex items-center justify-center shadow-inner">
+            <CoupleMonogram tone="gold" decorative className="w-full h-full" />
+          </div>
           <span className="text-xs uppercase tracking-[0.3em] text-[#D4AF37] font-serif font-semibold">
             Featured Celebration
           </span>

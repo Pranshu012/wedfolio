@@ -6,6 +6,7 @@ import { OpeningEnvelope } from '@/components/interactive/opening-envelope/Openi
 import { ScratchDateReveal } from '@/components/interactive/scratch-reveal/ScratchDateReveal';
 import type { PublicWeddingSnapshot } from '@/modules/publishing/domain/public-snapshot.schema';
 import { MOTION_EASINGS } from '@/lib/design-system/motion';
+import { CoupleMonogram } from '@/components/shared/CoupleMonogram';
 
 interface HeroEnvelopeSectionProps {
   content: PublicWeddingSnapshot;
@@ -36,16 +37,20 @@ export function HeroEnvelopeSection({ content }: HeroEnvelopeSectionProps) {
         </span>
       </motion.div>
 
-      {/* Ornate Mandala Gold Emblem */}
+      {/* Ornate Mandala Gold Monogram Emblem */}
       <motion.div
         initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.85 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.7, delay: 0.1, ease: MOTION_EASINGS.ceremonial }}
         className="my-2 flex items-center justify-center"
       >
-        <div className="w-14 h-14 sm:w-18 sm:h-18 rounded-full border-2 border-[#D4AF37] p-1 shadow-lg bg-[#5B0E2D]/70 flex items-center justify-center">
-          <div className="w-full h-full rounded-full border border-[#F3D794]/60 flex items-center justify-center text-[#D4AF37] text-base sm:text-lg font-serif">
-            ✦
+        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-[#D4AF37] p-1 shadow-lg bg-[#5B0E2D]/80 flex items-center justify-center">
+          <div className="w-full h-full rounded-full border border-[#F3D794]/60 flex items-center justify-center p-1.5">
+            <CoupleMonogram
+              tone="gold"
+              decorative
+              className="w-full h-full"
+            />
           </div>
         </div>
       </motion.div>

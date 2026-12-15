@@ -11,6 +11,7 @@ import { InteractiveGallery } from '@/components/interactive/photo-gallery/Inter
 import { VenueMapSection } from './sections/VenueMapSection';
 import { RoyalAudioPlayer } from '@/components/interactive/audio-player/RoyalAudioPlayer';
 import { VenueEditorModal } from '@/components/interactive/venue-editor/VenueEditorModal';
+import { CoupleMonogram } from '@/components/shared/CoupleMonogram';
 
 export function RoyalHeritageTemplate({ content, theme, isEditor = false }: WeddingTemplateProps) {
   return (
@@ -64,6 +65,11 @@ export function RoyalHeritageTemplate({ content, theme, isEditor = false }: Wedd
       {/* 8. Royal Footer */}
       <footer className="py-16 px-4 text-center bg-[#2B0514] text-[#FDFBF7] border-t-2 border-[#D4AF37]">
         <div className="max-w-md mx-auto flex flex-col items-center">
+          <CoupleMonogram
+            tone="gold"
+            decorative
+            className="w-14 h-14 sm:w-16 sm:h-16 mb-3 opacity-95"
+          />
           <span className="text-[#D4AF37] text-xs font-serif uppercase tracking-[0.3em]">
             || Subham Bhavatu ||
           </span>
