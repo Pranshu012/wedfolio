@@ -21,7 +21,7 @@ export function PalaceCountdownSection({
           eventDate={eventDate}
           eventStartTime={eventStartTime}
           timezone={timezone}
-          title="Countdown To The Sacred Union"
+          title="Until We Celebrate"
           variant="palace"
         />
       </div>

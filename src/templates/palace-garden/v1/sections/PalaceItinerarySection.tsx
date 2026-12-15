@@ -82,15 +82,12 @@ export function PalaceItinerarySection({ schedule }: PalaceItinerarySectionProps
         variants={headerVariants}
         className="text-center mb-14 sm:mb-20"
       >
-        <span className="text-[#C5A059] text-xs font-serif uppercase tracking-[0.3em] font-semibold">
-          Shubh Vivah Samaroh
-        </span>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#4A0E17] font-medium mt-1">
-          Event Itinerary
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#4A0E17] font-medium">
+          Wedding Celebrations
         </h2>
         <SectionDivider />
         <p className="text-sm md:text-base font-serif italic text-stone-600 max-w-md mx-auto">
-          We request the honor of your gracious presence at each auspicious celebration
+          Moments to cherish. Traditions to celebrate.
         </p>
       </motion.div>
 

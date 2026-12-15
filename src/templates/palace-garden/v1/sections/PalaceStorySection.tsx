@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Heart } from 'lucide-react';
 import type { PublicCouple } from '@/modules/publishing/domain/public-snapshot.schema';
 import { RoyalAvatar } from '@/components/shared/RoyalImage';
 import { SectionDivider } from '../components/SectionDivider';
@@ -16,22 +15,23 @@ export function PalaceStorySection({ couple }: PalaceStorySectionProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="py-14 sm:py-20 px-4 md:px-8 max-w-5xl mx-auto">
-      {/* Section Heading */}
+    <section className="py-16 sm:py-24 px-4 md:px-8 max-w-5xl mx-auto">
+      {/* Editorial Welcome Note */}
       <motion.div
-        className="text-center mb-12 sm:mb-16"
+        className="text-center max-w-xl mx-auto mb-14 sm:mb-20"
         variants={getHeadingVariants(!!shouldReduceMotion)}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.3 }}
       >
-        <span className="text-[#C5A059] text-xs font-serif uppercase tracking-[0.3em] font-semibold">
-          The Blessed Couple
-        </span>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#4A0E17] font-medium mt-1">
-          Bride &amp; Groom
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif text-[#4A0E17] font-medium">
+          A Note of Invitation
         </h2>
         <SectionDivider />
+        <p className="text-sm sm:text-base font-serif italic text-stone-700 leading-relaxed">
+          {couple.story ||
+            'It would mean so much to have you with us as we celebrate this special occasion. We look forward to sharing these moments with you.'}
+        </p>
       </motion.div>
 
       {/* Couple Dual Cards */}
@@ -54,22 +54,23 @@ export function PalaceStorySection({ couple }: PalaceStorySectionProps) {
               src={couple.bride.avatarUrl}
               alt={couple.bride.fullName}
               fallbackLetter="S"
-              roleTitle="The Royal Bride"
+              roleTitle="The Bride"
               shape="arch"
               themeVariant="palace"
             />
           </div>
 
-          <span className="text-xs uppercase tracking-[0.25em] text-[#6B7C69] font-serif font-bold">
-            The Royal Bride
+          <span className="text-xs uppercase tracking-[0.25em] text-[#6B7C69] font-serif font-semibold">
+            The Bride
           </span>
           <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#4A0E17] mt-1">
             {couple.bride.fullName}
           </h3>
-          <p className="text-sm sm:text-base font-serif italic text-stone-700 mt-3 leading-relaxed max-w-sm">
-            {couple.bride.bio ||
-              'A graceful soul with an infectious smile, bringing elegance, laughter, and light into every room she enters.'}
-          </p>
+          {couple.bride.bio && (
+            <p className="text-sm sm:text-base font-serif italic text-stone-700 mt-3 leading-relaxed max-w-sm">
+              {couple.bride.bio}
+            </p>
+          )}
         </motion.div>
 
         {/* The Groom: Pranshu */}
@@ -90,46 +91,25 @@ export function PalaceStorySection({ couple }: PalaceStorySectionProps) {
               src={couple.groom.avatarUrl}
               alt={couple.groom.fullName}
               fallbackLetter="P"
-              roleTitle="The Royal Groom"
+              roleTitle="The Groom"
               shape="arch"
               themeVariant="palace"
             />
           </div>
 
-          <span className="text-xs uppercase tracking-[0.25em] text-[#6B7C69] font-serif font-bold">
-            The Royal Groom
+          <span className="text-xs uppercase tracking-[0.25em] text-[#6B7C69] font-serif font-semibold">
+            The Groom
           </span>
           <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#4A0E17] mt-1">
             {couple.groom.fullName}
           </h3>
-          <p className="text-sm sm:text-base font-serif italic text-stone-700 mt-3 leading-relaxed max-w-sm">
-            {couple.groom.bio ||
-              'A visionary thinker with a compassionate heart, deeply devoted to building a wondrous life and shared adventures.'}
-          </p>
+          {couple.groom.bio && (
+            <p className="text-sm sm:text-base font-serif italic text-stone-700 mt-3 leading-relaxed max-w-sm">
+              {couple.groom.bio}
+            </p>
+          )}
         </motion.div>
       </div>
-
-      {/* Shared Love Story Narrative */}
-      {couple.story && (
-        <motion.div
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7, delay: 0.2, ease: MOTION_EASINGS.ceremonial }}
-          className="mt-12 sm:mt-16 text-center max-w-2xl mx-auto p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-[#FAF4E8] via-[#FAF2E4] to-[#FAF4E8] border border-[#C5A059]/35 shadow-[0_6px_20px_rgba(74,14,23,0.05)]"
-        >
-          <div className="flex items-center justify-center gap-2 mb-3">
-            <Heart className="w-4 h-4 text-[#D98894] fill-[#D98894]" />
-            <span className="text-xs font-serif uppercase tracking-[0.25em] text-[#C5A059] font-semibold">
-              Our Journey
-            </span>
-            <Heart className="w-4 h-4 text-[#D98894] fill-[#D98894]" />
-          </div>
-          <p className="text-base sm:text-lg font-serif italic text-[#4A0E17] leading-relaxed">
-            &ldquo;{couple.story}&rdquo;
-          </p>
-        </motion.div>
-      )}
     </section>
   );
 }

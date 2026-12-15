@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import { HeartHandshake } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import type { PublicFamilyMember } from '@/modules/publishing/domain/public-snapshot.schema';
 import { SectionDivider } from '../components/SectionDivider';
@@ -31,10 +30,10 @@ export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
         viewport={{ once: true, amount: 0.3 }}
       >
         <span className="text-[#C5A059] text-xs font-serif uppercase tracking-[0.3em] font-semibold">
-          Kutumb Sambandh
+          With Gratitude
         </span>
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#4A0E17] font-medium mt-1">
-          The Blessed Families
+          The Families
         </h2>
         <SectionDivider />
 
@@ -48,7 +47,7 @@ export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
                 : 'bg-[#FAF4E8] text-stone-700 hover:bg-[#EFE2D0] border border-[#C5A059]/40'
             }`}
           >
-            All Families
+            All
           </button>
           <button
             onClick={() => setActiveSide('bride')}
@@ -114,11 +113,6 @@ export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
                     &ldquo;{member.blessingMessage}&rdquo;
                   </p>
                 )}
-              </div>
-
-              <div className="mt-5 pt-3 border-t border-[#C5A059]/25 flex items-center gap-1.5 text-xs font-serif text-[#C5A059]">
-                <HeartHandshake className="w-3.5 h-3.5" />
-                <span>With heartfelt blessings &amp; love</span>
               </div>
             </motion.div>
           ))}

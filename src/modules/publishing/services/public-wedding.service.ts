@@ -39,40 +39,40 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
     couple: {
       bride: {
         fullName: 'Shreya',
-        bio: 'A graceful soul with an infectious smile, bringing elegance, laughter, and light into every room she enters.',
+        bio: 'Warm-hearted, creative, and deeply cherished by family and friends.',
         avatarUrl: '/static/shreya-portrait.webp',
       },
       groom: {
         fullName: 'Pranshu',
-        bio: 'A visionary thinker with a compassionate heart, deeply devoted to building a wondrous life and shared adventures.',
+        bio: 'Thoughtful, grounded, and devoted to family and shared journeys.',
         avatarUrl: '/static/pranshu-portrait.webp',
       },
-      story: 'Two hearts brought together by destiny, nurtured by shared laughter, boundless dreams, and a royal celebration of lifelong love.',
+      story: 'It would mean so much to have you with us as we celebrate this special occasion. We look forward to sharing these moments with you.',
     },
     family: [
       {
         name: 'Dr. Rajesh & Mrs. Sunita Sharma',
         relation: 'Parents of the Bride',
         side: 'bride',
-        blessingMessage: 'With abundant blessings and joy as our beloved daughter embarks on her grand journey of eternal love.',
+        blessingMessage: 'Overjoyed to share this celebration with family and friends.',
       },
       {
         name: 'Aarav Sharma',
         relation: 'Brother of the Bride',
         side: 'bride',
-        blessingMessage: 'Wishing my sister and Pranshu a lifetime of magical moments and laughter.',
+        blessingMessage: 'Wishing Shreya and Pranshu a lifetime of happiness together.',
       },
       {
         name: 'Mr. Anil & Mrs. Rekha Gupta',
         relation: 'Parents of the Groom',
         side: 'groom',
-        blessingMessage: 'Welcoming our dear Shreya into our hearts and family with open arms, blessings, and imperial celebration.',
+        blessingMessage: 'Delighted to welcome Shreya into our family with warmth and blessings.',
       },
       {
         name: 'Rohan Gupta',
         relation: 'Brother of the Groom',
         side: 'groom',
-        blessingMessage: 'Cheers to my brother and new sister Shreya. May your bond grow stronger with each passing sunrise.',
+        blessingMessage: 'Celebrating my brother and Shreya as they begin this chapter together.',
       },
     ],
     schedule: [
@@ -82,7 +82,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         date: '2026-12-11',
         startTime: '10:00 AM',
         venueName: 'The Courtyard Gardens',
-        description: 'A radiant morning filled with turmeric blessings, marigold petals, and joyous folk melodies.',
+        description: 'A sunlit morning of turmeric blessings, marigolds, and folk music.',
         dressCode: 'Sunshine Yellow & Festive Traditional',
       },
       {
@@ -91,7 +91,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         date: '2026-12-11',
         startTime: '06:30 PM',
         venueName: 'The Grand Ballroom & Amphitheatre',
-        description: 'An evening of intricate henna art, scintillating musical performances, and royal ballroom celebration.',
+        description: 'An evening of henna, music, and family performances.',
         dressCode: 'Regal Emerald & Glamorous Cocktail',
       },
       {
@@ -100,7 +100,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         date: '2026-12-12',
         startTime: '05:00 PM',
         venueName: 'The Palace Mandapam',
-        description: 'The sacred union amidst Vedic chants, floral shower, and exchange of royal garlands at twilight.',
+        description: 'Traditional Vedic wedding ceremonies at twilight.',
         dressCode: 'Imperial Royal Traditional (Sherwani & Lehengas)',
       },
       {
@@ -109,7 +109,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         date: '2026-12-13',
         startTime: '07:30 PM',
         venueName: 'The Crystal Palace Gardens',
-        description: 'A magnificent starlit banquet celebrating the newlyweds with imperial delicacies and live orchestral harmony.',
+        description: 'An evening dinner celebrating the newlyweds.',
         dressCode: 'Black Tie / Royal Formal',
       },
     ],
@@ -129,22 +129,22 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
     gallery: [
       {
         url: '/static/gallery-1.webp',
-        caption: 'A shared glance of infinite tomorrow',
+        caption: 'Quiet moments together',
         aspectRatio: '4:5',
       },
       {
         url: '/static/gallery-2.webp',
-        caption: 'Imperial heritage & timeless celebration',
+        caption: 'With family and friends',
         aspectRatio: '4:5',
       },
       {
         url: '/static/gallery-3.webp',
-        caption: 'Laughter captured beneath palace arches',
+        caption: 'Evening courtyard light',
         aspectRatio: '4:5',
       },
       {
         url: '/static/gallery-4.webp',
-        caption: 'Hand in hand towards our grand chapter',
+        caption: 'A moment to remember',
         aspectRatio: '4:5',
       },
     ],

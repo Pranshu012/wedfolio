@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getPublishedWeddingBySlug } from '@/modules/publishing/services/public-wedding.service';
 import { createClient } from '@/lib/supabase/server';
 import { WeddingViewClient } from './WeddingViewClient';
+import { parseWeddingDateParts } from '@/lib/date-utils';
 
 interface WeddingPageProps {
   params: Promise<{
@@ -29,13 +30,14 @@ export async function generateMetadata({
   }
 
   const coupleNames = `${wedding.content.couple.bride.fullName} & ${wedding.content.couple.groom.fullName}`;
+  const formattedDate = parseWeddingDateParts(wedding.content.eventDate).fullDate;
 
   return {
     title: `${coupleNames} | ${wedding.content.weddingTitle}`,
-    description: `Celebrate the royal wedding of ${coupleNames} on ${wedding.content.eventDate}. View the itinerary, love story, photo gallery, and venue directions.`,
+    description: `Join ${coupleNames} on ${formattedDate}. View the wedding celebrations, story, gallery, and venue details.`,
     openGraph: {
-      title: `${coupleNames} — Royal Wedding Celebration`,
-      description: `Join us in celebrating the holy union of ${coupleNames} on ${wedding.content.eventDate}.`,
+      title: `${coupleNames} — Wedding Invitation`,
+      description: `Join ${coupleNames} on ${formattedDate}.`,
       type: 'website',
       url: `/w/${slug}`,
     },

@@ -13,8 +13,8 @@ export function PalaceGallerySection({ items }: PalaceGallerySectionProps) {
     <div className="py-2">
       <InteractiveGallery
         items={items}
-        title="Captured Memories"
-        subtitle="A glimpse into our cherished moments and timeless celebrations"
+        title="Captured Moments"
+        subtitle="A curated collection of our cherished memories."
         themeVariant="palace"
       />
     </div>

@@ -104,7 +104,7 @@ export function WeddingCountdown({
               isPalace ? 'text-stone-600' : 'text-[#E0C097]'
             }`}
           >
-            Blessing the royal couple on their sacred journey together.
+            Thank you for sharing this celebration with us.
           </p>
         </div>
       ) : (

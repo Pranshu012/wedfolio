@@ -85,28 +85,23 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
           {coupleNames}
         </motion.h1>
 
-        {/* Poetic Tagline */}
-        <motion.p
+        {/* Minimal Editorial Hero Heading & Subtitle */}
+        <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.45, ease: MOTION_EASINGS.ceremonial }}
-          className="text-sm sm:text-base md:text-lg font-serif italic text-stone-700 max-w-lg mx-auto mt-2.5 sm:mt-3.5 px-4 font-light leading-relaxed"
+          transition={{ duration: 0.6, delay: 0.42, ease: MOTION_EASINGS.ceremonial }}
+          className="mt-3 sm:mt-4 px-4 max-w-md mx-auto flex flex-col items-center"
         >
-          &ldquo;Two souls, one destiny, united in royal harmony and eternal love.&rdquo;
-        </motion.p>
+          <p className="text-xs sm:text-sm font-serif uppercase tracking-[0.22em] text-[#8C6A29] font-medium">
+            The Beginning of Forever
+          </p>
+          <p className="text-sm sm:text-base font-serif italic text-stone-700 mt-1 font-normal leading-relaxed">
+            A celebration of love and togetherness.
+          </p>
+        </motion.div>
 
         {/* Antique Gold Ornamental Divider */}
-        <SectionDivider className="my-2 sm:my-3" />
-
-        {/* Save The Auspicious Date Callout */}
-        <motion.p
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.55 }}
-          className="text-[#C5A059] text-xs sm:text-sm uppercase tracking-[0.25em] font-serif font-semibold"
-        >
-          Save The Auspicious Date
-        </motion.p>
+        <SectionDivider className="my-3 sm:my-4" />
 
         {/* 4. Royal Ornamental Gold Mandala Scratch-to-Reveal Wedding Date */}
         <motion.div

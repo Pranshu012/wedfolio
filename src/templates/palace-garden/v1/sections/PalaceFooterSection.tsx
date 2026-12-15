@@ -21,14 +21,14 @@ export function PalaceFooterSection({ coupleNames }: PalaceFooterSectionProps) {
           />
         </div>
 
-        <span className="text-[#C5A059] text-xs font-serif uppercase tracking-[0.3em] font-semibold">
-          || Subham Bhavatu ||
+        <span className="text-[#C5A059] text-xs font-serif uppercase tracking-[0.28em] font-semibold">
+          With Love
         </span>
         <h4 className="text-2xl sm:text-3xl font-serif font-bold text-[#4A0E17] mt-2">
           {coupleNames}
         </h4>
-        <p className="text-xs sm:text-sm font-serif italic text-stone-600 mt-2 max-w-sm">
-          Thank you for showering your gracious blessings on our eternal union.
+        <p className="text-sm font-serif italic text-stone-700 mt-2 max-w-sm">
+          Your presence and blessings are truly cherished.
         </p>
 
         {/* Palace Pavilion Footer Garden Illustration */}
@@ -37,7 +37,7 @@ export function PalaceFooterSection({ coupleNames }: PalaceFooterSectionProps) {
         </div>
 
         <div className="text-[11px] font-serif text-[#6B7C69] uppercase tracking-widest mt-2">
-          Crafted with Royal Elegance on Wedfolio
+          {coupleNames} &bull; Wedfolio
         </div>
       </div>
     </footer>

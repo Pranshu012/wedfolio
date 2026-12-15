@@ -183,7 +183,7 @@ export function PalaceOpeningEnvelope({
                 transition={{ duration: 0.5, delay: 0.55 }}
                 className="text-[10px] sm:text-xs font-serif italic text-stone-600 mt-0.5"
               >
-                Save The Auspicious Date &bull; {dateParts.monthYear}
+                {dateParts.monthYear}
               </motion.p>
             </motion.div>
 
@@ -265,7 +265,7 @@ export function PalaceOpeningEnvelope({
             onClick={handleSkip}
             className="mt-8 text-[#C5A059] hover:text-[#FAF6EE] text-xs font-serif uppercase tracking-[0.2em] underline underline-offset-4 transition-colors focus:outline-none focus:ring-2 focus:ring-[#C5A059] px-3.5 py-1.5 rounded cursor-pointer flex items-center gap-1.5"
           >
-            <span>Skip Animation / View Invitation</span>
+            <span>View Invitation</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </motion.div>

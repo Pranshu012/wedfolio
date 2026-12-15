@@ -58,7 +58,7 @@ export function InteractiveGallery({
             isPalace ? 'text-[#C5A059]' : 'text-[#D4AF37]'
           }`}
         >
-          Treasured Gallery
+          Photographs
         </span>
         <h2
           className={`text-3xl sm:text-4xl md:text-5xl font-serif font-medium mt-2 ${

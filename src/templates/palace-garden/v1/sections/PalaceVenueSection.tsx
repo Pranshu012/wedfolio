@@ -27,14 +27,14 @@ export function PalaceVenueSection({ venue, isEnabled = true }: PalaceVenueSecti
         viewport={{ once: true, amount: 0.3 }}
       >
         <span className="text-[#C5A059] text-xs font-serif uppercase tracking-[0.3em] font-semibold">
-          Destination &amp; Directions
+          Location
         </span>
         <h2 className="text-3xl md:text-5xl font-serif text-[#4A0E17] font-medium mt-1">
-          The Wedding Venue
+          The Celebration
         </h2>
         <SectionDivider />
         <p className="text-sm md:text-base font-serif italic text-stone-600 max-w-md mx-auto">
-          Where our grand celebrations and joyous memories unfold
+          We look forward to welcoming you.
         </p>
       </motion.div>
 
@@ -54,7 +54,7 @@ export function PalaceVenueSection({ venue, isEnabled = true }: PalaceVenueSecti
             </div>
 
             <span className="text-xs uppercase tracking-[0.25em] font-serif font-bold text-[#6B7C69]">
-              Sacred Destination
+              Venue
             </span>
             <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#4A0E17] mt-1">
               {venue.name}
