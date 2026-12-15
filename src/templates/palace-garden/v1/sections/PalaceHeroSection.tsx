@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { CornerBotanicals } from '../components/CornerBotanicals';
 import { PalaceHeroIllustration } from '../components/PalaceHeroIllustration';
 import { PalaceOpeningEnvelope } from '../components/PalaceOpeningEnvelope';
 import { SectionDivider } from '../components/SectionDivider';
@@ -23,13 +22,10 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
 
   return (
     <header className="relative min-h-[96vh] sm:min-h-screen flex flex-col items-center justify-start text-center pt-8 sm:pt-14 pb-20 sm:pb-32 overflow-hidden bg-[#FFF9F2]">
-      {/* 1. Continuous Watercolor Palace Garden Background Layer */}
+      {/* 1. Continuous Editorial Rajasthani Palace Courtyard Background */}
       <PalaceHeroIllustration />
 
-      {/* 2. Corner Watercolor Botanical Roses */}
-      <CornerBotanicals />
-
-      {/* 3. Interactive Wax Seal Opening Envelope Modal */}
+      {/* 2. Interactive Royal Burgundy Curtain Entrance */}
       <PalaceOpeningEnvelope
         sealText={content.interactive?.envelopeSealText || 'S & P'}
         weddingTitle={content.weddingTitle}
