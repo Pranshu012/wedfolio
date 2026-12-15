@@ -16,8 +16,8 @@ interface PalaceOpeningEnvelopeProps {
 
 type CurtainState = 'closed' | 'parting' | 'dismissed';
 
-/** Smooth draw curve: gentle start off the seam, unhurried steady sweep, soft cushioned rest */
-const CURTAIN_DRAW_EASE: [number, number, number, number] = [0.42, 0.05, 0.22, 1];
+/** Single continuous silky draw curve with zero intermediate stops */
+const CURTAIN_DRAW_EASE: [number, number, number, number] = [0.37, 0.02, 0.22, 1];
 
 /**
  * Repeatable botanical sage-leaf & vine artwork overlaid onto each green curtain door,
@@ -216,11 +216,11 @@ export function PalaceOpeningEnvelope({
     clearTimer();
     setCurtainState('parting');
 
-    // Both curtains finish in locked rhythm (~3.3s total)
+    // Both curtains glide open smoothly along unbroken Bezier curves (~3.0s total)
     finishTimerRef.current = setTimeout(() => {
       setCurtainState('dismissed');
       onOpenComplete?.();
-    }, 3300);
+    }, 3000);
   }, [curtainState, clearTimer, onOpenComplete]);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -258,32 +258,37 @@ export function PalaceOpeningEnvelope({
               initial={{ opacity: 0.55 }}
               animate={isParting ? { opacity: 0 } : { opacity: 0.55 }}
               transition={{
-                duration: 2.1,
-                delay: isParting ? 0.95 : 0,
+                duration: 2.0,
+                delay: isParting ? 0.8 : 0,
                 ease: CURTAIN_DRAW_EASE,
               }}
               aria-hidden="true"
               className="absolute inset-0 bg-[#FFF9F2]"
             />
 
-            {/* Left Half of Champagne Satin Curtain (Top-Left Pinned Drape Gather) */}
+            {/* Left Half of Champagne Satin Curtain (Continuous Smooth Silk Draw) */}
             <motion.div
               initial={{ x: '0%', scaleX: 1, skewX: 0, opacity: 1 }}
               animate={
                 isParting
                   ? {
-                      x: ['0%', '-10%', '-48%', '-102%'],
-                      scaleX: [1, 0.76, 0.46, 0.26],
-                      skewX: [0, 3.2, 2.0, 0],
-                      opacity: [1, 1, 0.9, 0],
+                      x: '-104%',
+                      scaleX: 0.42,
+                      skewX: 2.6,
+                      opacity: 0,
                     }
                   : { x: '0%', scaleX: 1, skewX: 0, opacity: 1 }
               }
-              transition={{
-                duration: 2.35,
-                delay: isParting ? 0.75 : 0,
-                ease: CURTAIN_DRAW_EASE,
-              }}
+              transition={
+                isParting
+                  ? {
+                      x: { duration: 2.25, delay: 0.65, ease: CURTAIN_DRAW_EASE },
+                      scaleX: { duration: 2.25, delay: 0.65, ease: CURTAIN_DRAW_EASE },
+                      skewX: { duration: 2.25, delay: 0.65, ease: CURTAIN_DRAW_EASE },
+                      opacity: { duration: 0.65, delay: 2.25, ease: 'easeOut' },
+                    }
+                  : { duration: 0.2 }
+              }
               style={{ transformOrigin: 'top left' }}
               aria-hidden="true"
               className="absolute left-0 top-0 bottom-0 w-[calc(50%+1px)] overflow-hidden shadow-[14px_0_40px_rgba(58,35,41,0.18)] will-change-transform"
@@ -304,24 +309,29 @@ export function PalaceOpeningEnvelope({
               <div className="absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-[#3A2329]/12 via-[#FFF9F2]/15 to-transparent" />
             </motion.div>
 
-            {/* Right Half of Champagne Satin Curtain (Top-Right Pinned Drape Gather) */}
+            {/* Right Half of Champagne Satin Curtain (Continuous Smooth Silk Draw) */}
             <motion.div
               initial={{ x: '0%', scaleX: 1, skewX: 0, opacity: 1 }}
               animate={
                 isParting
                   ? {
-                      x: ['0%', '10%', '48%', '102%'],
-                      scaleX: [1, 0.76, 0.46, 0.26],
-                      skewX: [0, -3.2, -2.0, 0],
-                      opacity: [1, 1, 0.9, 0],
+                      x: '104%',
+                      scaleX: 0.42,
+                      skewX: -2.6,
+                      opacity: 0,
                     }
                   : { x: '0%', scaleX: 1, skewX: 0, opacity: 1 }
               }
-              transition={{
-                duration: 2.35,
-                delay: isParting ? 0.75 : 0,
-                ease: CURTAIN_DRAW_EASE,
-              }}
+              transition={
+                isParting
+                  ? {
+                      x: { duration: 2.25, delay: 0.65, ease: CURTAIN_DRAW_EASE },
+                      scaleX: { duration: 2.25, delay: 0.65, ease: CURTAIN_DRAW_EASE },
+                      skewX: { duration: 2.25, delay: 0.65, ease: CURTAIN_DRAW_EASE },
+                      opacity: { duration: 0.65, delay: 2.25, ease: 'easeOut' },
+                    }
+                  : { duration: 0.2 }
+              }
               style={{ transformOrigin: 'top right' }}
               aria-hidden="true"
               className="absolute right-0 top-0 bottom-0 w-[calc(50%+1px)] overflow-hidden shadow-[-14px_0_40px_rgba(58,35,41,0.18)] will-change-transform"
@@ -342,19 +352,23 @@ export function PalaceOpeningEnvelope({
               <div className="absolute left-0 top-0 bottom-0 w-10 bg-gradient-to-r from-[#3A2329]/12 via-[#FFF9F2]/15 to-transparent" />
             </motion.div>
 
-            {/* Portrait Top Crown Pelmet: gracefully lifts as curtains part */}
+            {/* Portrait Top Crown Pelmet: gracefully lifts along one unbroken curve */}
             <motion.div
               initial={{ y: '0%', scaleY: 1, opacity: 1 }}
               animate={
                 isParting
-                  ? { y: '-102%', scaleY: 0.88, opacity: 0 }
+                  ? { y: '-104%', scaleY: 0.88, opacity: 0 }
                   : { y: '0%', scaleY: 1, opacity: 1 }
               }
-              transition={{
-                duration: 1.95,
-                delay: isParting ? 1.15 : 0,
-                ease: CURTAIN_DRAW_EASE,
-              }}
+              transition={
+                isParting
+                  ? {
+                      y: { duration: 1.85, delay: 1.0, ease: CURTAIN_DRAW_EASE },
+                      scaleY: { duration: 1.85, delay: 1.0, ease: CURTAIN_DRAW_EASE },
+                      opacity: { duration: 0.6, delay: 2.25, ease: 'easeOut' },
+                    }
+                  : { duration: 0.2 }
+              }
               style={{ transformOrigin: 'top center' }}
               aria-hidden="true"
               className="curtain-portrait-only absolute top-0 inset-x-0 z-10 pointer-events-none"
@@ -369,7 +383,7 @@ export function PalaceOpeningEnvelope({
 
           {/* ==============================================================
               STAGE 1 (Outer Layer): Sage-Olive Botanical Fabric Curtains
-              Top-pinned drape compression (scaleX) & trailing hem sway (skewX)
+              Continuous single-curve draw with pleat compression & bottom sway
              ============================================================== */}
           {/* Left Botanical Curtain */}
           <motion.div
@@ -377,15 +391,15 @@ export function PalaceOpeningEnvelope({
             animate={
               isParting
                 ? {
-                    x: ['0%', '-10%', '-48%', '-102%'],
-                    scaleX: [1, 0.74, 0.44, 0.24],
-                    skewX: [0, 3.8, 2.2, 0],
+                    x: '-104%',
+                    scaleX: 0.4,
+                    skewX: 3.0,
                   }
                 : { x: '0%', scaleX: 1, skewX: 0 }
             }
             transition={{
-              duration: 2.35,
-              delay: isParting ? 0.14 : 0,
+              duration: 2.25,
+              delay: isParting ? 0.12 : 0,
               ease: CURTAIN_DRAW_EASE,
             }}
             className="absolute left-0 top-0 bottom-0 w-[calc(50%+1px)] overflow-hidden z-20 shadow-[12px_0_40px_rgba(24,33,19,0.36)] will-change-transform"
@@ -418,15 +432,15 @@ export function PalaceOpeningEnvelope({
             animate={
               isParting
                 ? {
-                    x: ['0%', '10%', '48%', '102%'],
-                    scaleX: [1, 0.74, 0.44, 0.24],
-                    skewX: [0, -3.8, -2.2, 0],
+                    x: '104%',
+                    scaleX: 0.4,
+                    skewX: -3.0,
                   }
                 : { x: '0%', scaleX: 1, skewX: 0 }
             }
             transition={{
-              duration: 2.35,
-              delay: isParting ? 0.14 : 0,
+              duration: 2.25,
+              delay: isParting ? 0.12 : 0,
               ease: CURTAIN_DRAW_EASE,
             }}
             className="absolute right-0 top-0 bottom-0 w-[calc(50%+1px)] overflow-hidden z-20 shadow-[-12px_0_40px_rgba(24,33,19,0.36)] will-change-transform"
