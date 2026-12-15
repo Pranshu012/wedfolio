@@ -19,8 +19,8 @@ export function PalaceHeroIllustration() {
     <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none bg-[#FFF9F2]">
       {/* 1. DESKTOP LANDSCAPE COMPOSITION (16:9 Rajasthani Sandstone Courtyard) */}
       <motion.div
-        initial={shouldReduceMotion ? { opacity: 0.9 } : { opacity: 0 }}
-        animate={{ opacity: 0.9 }}
+        initial={shouldReduceMotion ? { opacity: 0.62 } : { opacity: 0 }}
+        animate={{ opacity: 0.62 }}
         transition={{ duration: 1.25, ease: MOTION_EASINGS.ceremonial }}
         className="hidden md:block absolute inset-0 w-full h-full"
       >
@@ -34,8 +34,8 @@ export function PalaceHeroIllustration() {
 
       {/* 2. MOBILE PORTRAIT COMPOSITION (9:16 Rajasthani Arches & Courtyard) */}
       <motion.div
-        initial={shouldReduceMotion ? { opacity: 0.88 } : { opacity: 0 }}
-        animate={{ opacity: 0.88 }}
+        initial={shouldReduceMotion ? { opacity: 0.58 } : { opacity: 0 }}
+        animate={{ opacity: 0.58 }}
         transition={{ duration: 1.25, ease: MOTION_EASINGS.ceremonial }}
         className="block md:hidden absolute inset-0 w-full h-full"
       >
