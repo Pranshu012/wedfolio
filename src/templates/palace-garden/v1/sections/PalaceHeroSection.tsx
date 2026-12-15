@@ -52,12 +52,12 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.65, delay: 0.1, ease: MOTION_EASINGS.ceremonial }}
-          className="my-1.5 flex items-center justify-center"
+          className="my-1 flex items-center justify-center"
         >
           <img
             src={assetUrl('/themes/palace-garden/jain-symbol-gold.svg')}
             alt="Sacred Jain Symbol"
-            className="w-12 h-14 sm:w-14 sm:h-16 object-contain"
+            className="w-8 h-10 sm:w-10 sm:h-12 object-contain"
           />
         </motion.div>
 
