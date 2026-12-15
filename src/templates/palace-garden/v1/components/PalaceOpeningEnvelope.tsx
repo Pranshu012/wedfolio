@@ -449,16 +449,18 @@ export function PalaceOpeningEnvelope({
               transition={{ duration: 0.55, ease: MOTION_EASINGS.ceremonial }}
               className="relative w-full h-full flex items-center justify-center pointer-events-none"
             >
-              {/* Continuous Braided Antique-Gold Cord from Top Edge behind Crown */}
+              {/* Pearl-Gold Beaded Hanging Cord from Top Edge behind Crown */}
               <div
                 aria-hidden="true"
-                className="absolute top-0 left-1/2 -translate-x-1/2 h-1/2 w-[3px] z-0 pointer-events-none"
+                className="absolute top-0 left-1/2 -translate-x-1/2 h-1/2 w-[5px] z-0 pointer-events-none"
               >
                 <div
-                  className="w-full h-full rounded-full shadow-[0_0_10px_rgba(18,3,9,0.5)]"
+                  className="w-full h-full opacity-95 drop-shadow-[0_2px_4px_rgba(18,3,9,0.5)]"
                   style={{
-                    background:
-                      'repeating-linear-gradient(180deg, #E8D4A4 0px, #C5A052 4px, #8F6F2C 8px)',
+                    backgroundImage:
+                      'radial-gradient(circle at 42% 35%, #FFF8EC 0%, #E8D4A4 45%, #9C762D 100%)',
+                    backgroundSize: '5px 7px',
+                    backgroundRepeat: 'repeat-y',
                   }}
                 />
               </div>
@@ -468,12 +470,16 @@ export function PalaceOpeningEnvelope({
                 onClick={handleOpen}
                 whileHover={isParting ? undefined : { scale: 1.015 }}
                 transition={{ duration: 0.35, ease: MOTION_EASINGS.ceremonial }}
-                className="pointer-events-auto relative z-10 w-[min(86vw,60dvh,364px)] aspect-[220/280] flex items-center justify-center cursor-pointer"
+                className="pointer-events-auto relative z-10 w-[min(86vw,60dvh,372px)] aspect-[220/280] flex items-center justify-center cursor-pointer"
               >
-                {/* Small Antique-Gold Eyelet Ring Anchored on Top Crown */}
+                {/* Sculpted Pearl-Gold Crown Finial Sphere */}
                 <span
                   aria-hidden="true"
-                  className="absolute top-[1.2%] left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-gradient-to-br from-[#E8D4A4] via-[#C5A052] to-[#8F6F2C] border border-[#FFF6E9]/80 shadow-md z-30"
+                  className="absolute top-[0.8%] left-1/2 -translate-x-1/2 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border border-[#9E7B34]/70 shadow-[0_2px_6px_rgba(24,4,11,0.45)] z-30"
+                  style={{
+                    background:
+                      'radial-gradient(circle at 35% 30%, #FFFDF8 0%, #F0DFB8 45%, #B89143 100%)',
+                  }}
                 />
 
                 {/* Soft Warm Halo Behind Plaque */}
@@ -602,37 +608,70 @@ export function PalaceOpeningEnvelope({
                   />
                 </svg>
 
-                {/* Plaque Inner Content Hierarchy (Strictly within 66% inner waist so text never touches pale-gold border) */}
-                <div className="relative z-10 w-[66%] flex flex-col items-center justify-center text-center">
+                {/* Plaque Inner Content Hierarchy (Strictly within 68% inner waist so text stays framed with generous margins) */}
+                <div className="relative z-10 w-[68%] flex flex-col items-center justify-center text-center">
                   {/* 1. PS Monogram (#721F37 Wine Burgundy) */}
                   <CoupleMonogram
                     tone="burgundy"
                     decorative
-                    className="w-9 h-9 min-[390px]:w-10 min-[390px]:h-10 sm:w-12 sm:h-12 mb-1.5"
+                    className="w-9 h-9 min-[390px]:w-10 min-[390px]:h-10 sm:w-12 sm:h-12 mb-1"
                   />
 
                   {/* 2. Jain Invocation (Cinzel, #A17C43) */}
-                  <p className="font-cinzel text-[7.5px] min-[390px]:text-[8.5px] sm:text-[9.5px] tracking-[0.14em] uppercase font-semibold text-[#A17C43] leading-snug">
+                  <p className="font-cinzel text-[7px] min-[390px]:text-[8px] sm:text-[9px] tracking-[0.14em] uppercase font-semibold text-[#A17C43] leading-snug">
                     || SHREE VITARAGAYA NAMAH ||
                   </p>
 
+                  {/* Delicate Antique-Gold Lotus Ornament Divider */}
+                  <div
+                    aria-hidden="true"
+                    className="flex items-center justify-center gap-2 w-full max-w-[140px] sm:max-w-[165px] my-1.5"
+                  >
+                    <span className="flex-1 h-px bg-gradient-to-r from-transparent to-[#C5A052]/80" />
+                    <svg viewBox="0 0 30 18" className="w-6 h-3.5 text-[#C5A052] flex-shrink-0" fill="none">
+                      <path
+                        d="M15 2 C17.5 6.5, 17.5 11.5, 15 15 C12.5 11.5, 12.5 6.5, 15 2 Z"
+                        fill="#FFF6E9"
+                        stroke="currentColor"
+                        strokeWidth="1.15"
+                      />
+                      <path
+                        d="M15 15 C10.5 13.5, 8 9.5, 9 5.5 C11.5 7, 13.5 11, 15 15 Z"
+                        fill="#FFF6E9"
+                        stroke="currentColor"
+                        strokeWidth="1.05"
+                      />
+                      <path
+                        d="M15 15 C19.5 13.5, 22 9.5, 21 5.5 C18.5 7, 16.5 11, 15 15 Z"
+                        fill="#FFF6E9"
+                        stroke="currentColor"
+                        strokeWidth="1.05"
+                      />
+                      <path
+                        d="M15 15 C9 15, 5 12.5, 4 9.5 C7.5 9.5, 11.5 12, 15 15 Z"
+                        stroke="currentColor"
+                        strokeWidth="0.95"
+                      />
+                      <path
+                        d="M15 15 C21 15, 25 12.5, 26 9.5 C22.5 9.5, 18.5 12, 15 15 Z"
+                        stroke="currentColor"
+                        strokeWidth="0.95"
+                      />
+                    </svg>
+                    <span className="flex-1 h-px bg-gradient-to-l from-transparent to-[#C5A052]/80" />
+                  </div>
+
                   {/* 3. Couple Names (Cormorant Garamond, #721F37) */}
-                  <h2 className="font-cormorant text-[22px] min-[390px]:text-[25px] sm:text-[30px] font-bold text-[#721F37] tracking-wide leading-tight mt-1 whitespace-nowrap">
+                  <h2 className="font-cormorant text-[22px] min-[390px]:text-[25px] sm:text-[30px] font-bold text-[#721F37] tracking-wide leading-tight whitespace-nowrap">
                     {coupleNames}
                   </h2>
 
-                  {/* Thin Pale-Gold Divider */}
-                  <div
-                    aria-hidden="true"
-                    className="w-10 sm:w-12 h-px bg-gradient-to-r from-transparent via-[#C5A052]/65 to-transparent my-1.5"
-                  />
-
-                  {/* 4. Supporting Text (Montserrat, #49352E) */}
-                  <p className="font-montserrat text-[8.5px] min-[390px]:text-[9.5px] sm:text-[10px] tracking-[0.16em] uppercase font-medium text-[#49352E] mb-3">
+                  {/* 4. Supporting Date Text (Montserrat, #49352E) */}
+                  <p className="font-montserrat text-[8px] min-[390px]:text-[9px] sm:text-[9.5px] tracking-[0.2em] uppercase font-medium text-[#49352E] mt-1 mb-3.5">
                     {dateParts.fullDate}
                   </p>
 
-                  {/* 5. CTA Button (Burgundy fill, Champagne #FFF6E9 Montserrat text, Antique-Gold #C5A052 arrow) */}
+                  {/* 5. Double-Bezel Sculpted Royal Burgundy Pill CTA Button */}
                   <button
                     type="button"
                     onClick={(e) => {
@@ -642,13 +681,18 @@ export function PalaceOpeningEnvelope({
                     onKeyDown={handleKeyDown}
                     disabled={isParting}
                     aria-label={`Open ${coupleNames} wedding invitation`}
-                    className="group/cta inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-gradient-to-b from-[#721F37] to-[#54172C] hover:brightness-110 active:scale-[0.97] text-[#FFF6E9] border border-[#C5A052]/75 px-3.5 min-[390px]:px-4 sm:px-5 py-2 sm:py-2.5 font-montserrat text-[8.5px] min-[390px]:text-[9.5px] sm:text-[10.5px] font-semibold uppercase tracking-[0.16em] shadow-[0_8px_22px_rgba(84,23,44,0.32)] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A052] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF6E9] whitespace-nowrap"
+                    className="group/cta inline-flex rounded-full p-[2px] bg-gradient-to-b from-[#E8D4A4] via-[#C5A052] to-[#98722B] shadow-[0_8px_22px_rgba(68,14,31,0.34)] transition-all duration-200 hover:brightness-105 hover:shadow-[0_12px_28px_rgba(68,14,31,0.42)] active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A052] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF6E9]"
                   >
-                    <span>Open Invitation</span>
-                    <ArrowRight
-                      className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C5A052] transition-transform duration-200 group-hover/cta:translate-x-0.5 flex-shrink-0"
-                      aria-hidden="true"
-                    />
+                    <span className="rounded-full p-[2px] bg-[#FFF6E9]">
+                      <span className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-gradient-to-b from-[#7E213C] via-[#5B1328] to-[#410A1A] border border-[#C5A052]/60 shadow-[inset_0_1px_1px_rgba(255,246,233,0.22)] px-3.5 min-[390px]:px-4 sm:px-5 py-1.5 sm:py-2 font-montserrat text-[8px] min-[390px]:text-[8.5px] sm:text-[9.5px] font-medium uppercase tracking-[0.15em] sm:tracking-[0.18em] text-[#FFF6E9] whitespace-nowrap">
+                        <span>Open Your Invitation</span>
+                        <ArrowRight
+                          strokeWidth={1.5}
+                          className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#E8D4A4] transition-transform duration-200 group-hover/cta:translate-x-0.5 flex-shrink-0"
+                          aria-hidden="true"
+                        />
+                      </span>
+                    </span>
                   </button>
                 </div>
               </motion.div>
