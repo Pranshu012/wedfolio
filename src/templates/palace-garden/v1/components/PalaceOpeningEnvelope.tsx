@@ -146,14 +146,14 @@ export function PalaceOpeningEnvelope({
                 />
               </motion.div>
 
-              {/* Step 1: Traditional Mantra */}
+              {/* Step 1: Traditional Invocation */}
               <motion.span
                 initial={{ opacity: 0, y: 6 }}
                 animate={isLetterRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
                 className="text-[9px] sm:text-[11px] font-serif uppercase tracking-[0.28em] text-[#C8922A] font-semibold"
               >
-                || Shree Ganeshay Namah ||
+                || Shree Vitaragaya Namah ||
               </motion.span>
 
               {/* Step 2: Wedding Title */}

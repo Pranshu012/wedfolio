@@ -39,19 +39,19 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
 
       {/* 4. Central Content Area (Sunlit Alabaster, Royal Rani Crimson, Emerald & Gold) */}
       <div className="relative z-20 px-4 max-w-2xl mx-auto flex flex-col items-center mt-2 sm:mt-4">
-        {/* Sacred Traditional Mantra in Warm Celebration Gold */}
+        {/* Sacred Traditional Invocation in Antique Gold */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: MOTION_EASINGS.ceremonial }}
-          className="mb-2"
+          className="mb-2.5 sm:mb-3"
         >
           <span className="text-[#B88322] text-xs sm:text-sm font-serif tracking-[0.3em] uppercase font-semibold">
-            || Shree Ganeshay Namah ||
+            || Shree Vitaragaya Namah ||
           </span>
         </motion.div>
 
-        {/* Sacred Gold & Rani Ganesha Line-art Emblem */}
+        {/* Sacred Gold Jain Ahimsa Hand Line-art Emblem */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -59,9 +59,9 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
           className="my-1.5 flex items-center justify-center"
         >
           <img
-            src={assetUrl('/themes/palace-garden/ganesha-gold.svg')}
-            alt="Lord Ganesha Emblem"
-            className="w-12 h-12 sm:w-14 sm:h-14"
+            src={assetUrl('/themes/palace-garden/ahimsa-hand-gold.svg')}
+            alt="Sacred Ahimsa Hand Emblem"
+            className="w-12 h-14 sm:w-14 sm:h-16 object-contain"
           />
         </motion.div>
 

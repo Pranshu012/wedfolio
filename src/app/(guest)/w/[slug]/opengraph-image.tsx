@@ -92,7 +92,7 @@ export default async function Image({ params }: Props) {
             />
           )}
 
-          {/* Top Traditional Mantra in Vibrant Royal Rani */}
+          {/* Top Traditional Invocation in Vibrant Royal Rani */}
           <div
             style={{
               display: 'flex',
@@ -103,7 +103,7 @@ export default async function Image({ params }: Props) {
               marginBottom: '10px',
             }}
           >
-            || Shree Ganeshay Namah ||
+            || Shree Vitaragaya Namah ||
           </div>
 
           {/* Subtitle in Peacock Emerald */}
