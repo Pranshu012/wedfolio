@@ -3,7 +3,7 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import confetti from 'canvas-confetti';
 import { useReducedMotion } from 'motion/react';
-import { Eye, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { assetUrl, cn } from '@/lib/utils';
 
 export interface PalaceMandalaScratchRevealProps {
@@ -30,7 +30,6 @@ export function PalaceMandalaScratchReveal({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [isRevealed, setIsRevealed] = useState(false);
   const [isScratching, setIsScratching] = useState(false);
-  const [hasScratched, setHasScratched] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
   // Subtle restrained celebratory sparkles (Gold, Royal Rani, Pearl Ivory)
@@ -179,8 +178,14 @@ export function PalaceMandalaScratchReveal({
     ctx.fill();
     ctx.restore();
 
-    setHasScratched(true);
     checkScratchPercentage();
+  };
+
+  const handleCanvasKeyDown = (e: React.KeyboardEvent<HTMLCanvasElement>) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handleRevealAll();
+    }
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -271,15 +276,17 @@ export function PalaceMandalaScratchReveal({
             ref={canvasRef}
             width={320}
             height={320}
+            tabIndex={isRevealed ? -1 : 0}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
+            onKeyDown={handleCanvasKeyDown}
             className={cn(
-              'absolute inset-0 w-full h-full cursor-crosshair touch-none z-10 transition-opacity duration-700 rounded-full',
+              'absolute inset-0 w-full h-full cursor-crosshair touch-none z-10 transition-opacity duration-700 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B82358]',
               isRevealed ? 'opacity-0 pointer-events-none' : 'opacity-100'
             )}
-            aria-label="Interactive scratch card. Drag pointer across or tap button below to reveal."
+            aria-label="Interactive scratch card. Drag pointer across or press Enter to reveal wedding date."
           />
 
           {/* Layer 3: Unrevealed Instruction Overlay (Z-15, Above the Foil) */}
@@ -323,19 +330,6 @@ export function PalaceMandalaScratchReveal({
           className="absolute inset-0 w-full h-full object-contain pointer-events-none z-20 select-none"
         />
       </div>
-
-      {/* Layer 3: Accessible Tap to Reveal Primary Action Button (Vibrant Royal Rani Gradient) */}
-      {!isRevealed && (
-        <button
-          type="button"
-          onClick={handleRevealAll}
-          className="mt-4 inline-flex items-center gap-1.5 text-xs font-serif font-semibold text-[#FFFFFF] bg-gradient-to-r from-[#B82358] via-[#C92C65] to-[#9E1B4F] hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B82358] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF9F2] px-5 py-2.5 rounded-full cursor-pointer transition-all active:scale-95 shadow-[0_8px_20px_rgba(184,35,88,0.25)]"
-          aria-label={hasScratched ? 'Reveal remaining wedding date' : 'Tap to reveal wedding date'}
-        >
-          <Eye className="w-3.5 h-3.5 text-[#FFFFFF]" />
-          <span>{hasScratched ? 'Reveal Remaining Date' : 'Tap to Reveal Wedding Date'}</span>
-        </button>
-      )}
     </div>
   );
 }

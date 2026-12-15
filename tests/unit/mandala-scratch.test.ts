@@ -58,10 +58,10 @@ describe('Palace Garden Royal Mandala Scratch Reveal Invariants', () => {
     assert.ok(componentSource.includes('percentage >= 48'));
   });
 
-  it('preserves the accessible tap-to-reveal fallback button', () => {
-    assert.ok(componentSource.includes('Tap to Reveal Wedding Date'));
-    assert.ok(componentSource.includes('Reveal Remaining Date'));
-    assert.ok(componentSource.includes('<Eye'));
+  it('supports keyboard Enter/Space reveal directly on the scratch canvas without extra button clutter', () => {
+    assert.ok(componentSource.includes('handleCanvasKeyDown'));
+    assert.ok(!componentSource.includes('Reveal Remaining Date'));
+    assert.ok(!componentSource.includes('Tap to Reveal Wedding Date'));
   });
 
   it('ensures Royal Heritage template retains its regal rectangular scratch card independently', () => {
