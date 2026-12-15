@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useCallback, useId, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { ArrowRight } from 'lucide-react';
 import { MOTION_EASINGS } from '@/lib/design-system/motion';
 import { CoupleMonogram } from '@/components/shared/CoupleMonogram';
 import { assetUrl } from '@/lib/utils';
@@ -589,19 +588,6 @@ export function PalaceOpeningEnvelope({
                 </span>
               </motion.button>
             </motion.div>
-
-            {/* Accessible Enter / Skip Button Anchored Cleanly Near Bottom */}
-            <button
-              type="button"
-              onClick={handleSkip}
-              style={{
-                bottom: 'max(1.25rem, env(safe-area-inset-bottom, 1.25rem))',
-              }}
-              className="pointer-events-auto absolute left-1/2 -translate-x-1/2 bg-[#FFF9F2]/92 hover:bg-[#FFFFFF] text-[#3A2329] border border-[#D49E32]/70 text-[11px] sm:text-xs font-serif uppercase tracking-[0.2em] font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D37A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#576948] px-5 py-2 rounded-full cursor-pointer flex items-center gap-1.5 shadow-[0_8px_22px_rgba(20,30,15,0.28)] active:scale-95 whitespace-nowrap"
-            >
-              <span>Enter Invitation</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#B82358]" />
-            </button>
           </div>
         </motion.div>
       )}
