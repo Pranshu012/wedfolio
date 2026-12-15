@@ -20,10 +20,10 @@ export const palaceGardenMetadata: TemplateMetadata = {
 };
 
 export const palaceGardenDefaultTheme: PublicThemeConfig = {
-  primaryColor: '#C83252',     // Vibrant Raspberry
-  secondaryColor: '#145E5B',   // Deep Teal
-  accentColor: '#E8AC36',      // Marigold
-  backgroundColor: '#FFF4E8',  // Warm Ivory
+  primaryColor: '#B82358',     // Vibrant Royal Rani
+  secondaryColor: '#0E4D45',   // Jewel Peacock Emerald
+  accentColor: '#C8922A',      // Celebration Gold
+  backgroundColor: '#FFF9F2',  // Sunlit Warm Alabaster
   fontHeading: 'Cinzel, Georgia, serif',
   fontBody: 'Cormorant Garamond, Georgia, serif',
   fontScript: 'Great Vibes, cursive',

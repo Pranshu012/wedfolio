@@ -120,7 +120,7 @@ export function RoyalAudioPlayer({
           className={cn(
             'flex items-center gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-full border backdrop-blur-md transition-all shadow-lg',
             isPalace
-              ? 'bg-[#FFFBF5]/95 border-[#E8D8C8] shadow-[0_8px_24px_rgba(48,42,42,0.12)] text-[#302A2A]'
+              ? 'bg-[#FFFFFF]/95 border-[#EADBC8] shadow-[0_8px_24px_rgba(58,35,41,0.12)] text-[#3A2329]'
               : 'bg-gradient-to-r from-[#38061B]/95 via-[#4A0B24]/95 to-[#240310]/95 border-[#D4AF37]/50 shadow-[0_8px_25px_rgba(91,14,45,0.30)] text-[#FDFBF7]'
           )}
         >
@@ -129,7 +129,7 @@ export function RoyalAudioPlayer({
             className={cn(
               'w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center flex-shrink-0 border',
               isPalace
-                ? 'bg-[#FFF4E8] border-[#E8AC36]/60 text-[#C83252]'
+                ? 'bg-[#FDF3EA] border-[#C8922A]/60 text-[#B82358]'
                 : 'bg-[#5B0E2D] border-[#D4AF37]/40 text-[#D4AF37]'
             )}
             aria-hidden="true"
@@ -142,7 +142,7 @@ export function RoyalAudioPlayer({
             <span
               className={cn(
                 'text-[8px] sm:text-[9px] font-serif uppercase tracking-[0.2em] font-semibold',
-                isPalace ? 'text-[#145E5B]' : 'text-[#D4AF37]/80'
+                isPalace ? 'text-[#0E4D45]' : 'text-[#D4AF37]/80'
               )}
             >
               Melody
@@ -150,7 +150,7 @@ export function RoyalAudioPlayer({
             <span
               className={cn(
                 'text-[10px] sm:text-[11px] font-serif italic max-w-[110px] sm:max-w-[150px] truncate leading-tight',
-                isPalace ? 'text-[#302A2A]/85' : 'text-[#FDFBF7]/85'
+                isPalace ? 'text-[#4F383F]' : 'text-[#FDFBF7]/85'
               )}
             >
               Music coming soon
@@ -180,7 +180,7 @@ export function RoyalAudioPlayer({
         className={cn(
           'flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-full border backdrop-blur-md transition-all shadow-lg',
           isPalace
-            ? 'bg-[#FFFBF5]/95 border-[#E8D8C8] shadow-[0_8px_24px_rgba(48,42,42,0.12)] text-[#302A2A]'
+            ? 'bg-[#FFFFFF]/95 border-[#EADBC8] shadow-[0_8px_24px_rgba(58,35,41,0.12)] text-[#3A2329]'
             : 'bg-gradient-to-r from-[#38061B] via-[#4A0B24] to-[#240310] border-[#D4AF37]/75 shadow-[0_8px_25px_rgba(91,14,45,0.35)] text-[#FDFBF7]'
         )}
       >
@@ -196,7 +196,7 @@ export function RoyalAudioPlayer({
           className={cn(
             'flex items-center gap-2 rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 transition-all active:scale-95 group text-left',
             isPalace
-              ? 'focus-visible:ring-[#C83252] focus-visible:ring-offset-[#FFFBF5]'
+              ? 'focus-visible:ring-[#B82358] focus-visible:ring-offset-[#FFFFFF]'
               : 'focus-visible:ring-[#D4AF37] focus-visible:ring-offset-[#38061B]'
           )}
         >
@@ -205,7 +205,7 @@ export function RoyalAudioPlayer({
             className={cn(
               'w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center shadow-sm flex-shrink-0 transition-transform group-hover:scale-105',
               isPalace
-                ? 'bg-gradient-to-br from-[#D93D5E] to-[#C83252] text-[#FFFBF5]'
+                ? 'bg-gradient-to-br from-[#C92C65] to-[#9E1B4F] text-[#FFFFFF]'
                 : 'bg-gradient-to-br from-[#E2B755] via-[#D4AF37] to-[#AA7D19] text-[#420A20]'
             )}
             aria-hidden="true"
@@ -222,7 +222,7 @@ export function RoyalAudioPlayer({
             <span
               className={cn(
                 'text-[8px] sm:text-[9px] font-serif uppercase tracking-[0.2em] font-semibold',
-                isPalace ? 'text-[#145E5B]' : 'text-[#D4AF37]'
+                isPalace ? 'text-[#0E4D45]' : 'text-[#D4AF37]'
               )}
             >
               {isPlaying ? 'Now Playing' : 'Background Music'}
@@ -230,7 +230,7 @@ export function RoyalAudioPlayer({
             <span
               className={cn(
                 'text-[10px] sm:text-[11px] font-serif max-w-[95px] sm:max-w-[150px] truncate leading-tight',
-                isPalace ? 'text-[#302A2A]' : 'text-[#FDFBF7]'
+                isPalace ? 'text-[#3A2329]' : 'text-[#FDFBF7]'
               )}
             >
               {trackTitle}
@@ -246,19 +246,19 @@ export function RoyalAudioPlayer({
               <span
                 className={cn(
                   'w-0.5 h-full rounded-full motion-safe:animate-pulse motion-reduce:h-2',
-                  isPalace ? 'bg-[#C83252]' : 'bg-[#D4AF37]'
+                  isPalace ? 'bg-[#B82358]' : 'bg-[#D4AF37]'
                 )}
               />
               <span
                 className={cn(
                   'w-0.5 h-1.5 rounded-full motion-safe:animate-bounce motion-reduce:h-2',
-                  isPalace ? 'bg-[#EF654A]' : 'bg-[#F3D794]'
+                  isPalace ? 'bg-[#D49E32]' : 'bg-[#F3D794]'
                 )}
               />
               <span
                 className={cn(
                   'w-0.5 h-2.5 rounded-full motion-safe:animate-pulse motion-reduce:h-2',
-                  isPalace ? 'bg-[#E8AC36]' : 'bg-[#D4AF37]'
+                  isPalace ? 'bg-[#0E4D45]' : 'bg-[#D4AF37]'
                 )}
               />
             </span>
@@ -276,7 +276,7 @@ export function RoyalAudioPlayer({
             className={cn(
               'p-1 sm:p-1.5 rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 transition-colors ml-0.5 active:scale-95 flex-shrink-0',
               isPalace
-                ? 'text-[#145E5B] hover:text-[#C83252] hover:bg-[#C83252]/10 focus-visible:ring-[#C83252]'
+                ? 'text-[#0E4D45] hover:text-[#B82358] hover:bg-[#B82358]/10 focus-visible:ring-[#B82358]'
                 : 'text-[#D4AF37] hover:text-[#FDFBF7] hover:bg-[#D4AF37]/10 focus-visible:ring-[#D4AF37]'
             )}
           >

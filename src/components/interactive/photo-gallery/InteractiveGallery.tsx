@@ -55,14 +55,14 @@ export function InteractiveGallery({
       <div className="text-center mb-10 sm:mb-14">
         <span
           className={`text-xs font-serif uppercase tracking-[0.3em] font-semibold ${
-            isPalace ? 'text-[#EF654A]' : 'text-[#D4AF37]'
+            isPalace ? 'text-[#B82358]' : 'text-[#D4AF37]'
           }`}
         >
           Photographs
         </span>
         <h2
           className={`text-3xl sm:text-4xl md:text-5xl font-serif font-medium mt-2 ${
-            isPalace ? 'text-[#302A2A]' : 'text-[#5B0E2D]'
+            isPalace ? 'text-[#8C1643]' : 'text-[#5B0E2D]'
           }`}
         >
           {title}
@@ -70,20 +70,20 @@ export function InteractiveGallery({
         <div className="flex items-center justify-center gap-3 my-3">
           <div
             className={`h-px w-16 ${
-              isPalace ? 'bg-[#E8AC36]/55' : 'bg-[#D4AF37]/50'
+              isPalace ? 'bg-[#C8922A]/55' : 'bg-[#D4AF37]/50'
             }`}
           />
-          <span className={`text-sm ${isPalace ? 'text-[#EF654A]' : 'text-[#D4AF37]'}`}>
+          <span className={`text-sm ${isPalace ? 'text-[#C8922A]' : 'text-[#D4AF37]'}`}>
             ✦
           </span>
           <div
             className={`h-px w-16 ${
-              isPalace ? 'bg-[#E8AC36]/55' : 'bg-[#D4AF37]/50'
+              isPalace ? 'bg-[#C8922A]/55' : 'bg-[#D4AF37]/50'
             }`}
           />
         </div>
         <p className={`text-sm md:text-base font-serif italic max-w-lg mx-auto ${
-          isPalace ? 'text-[#302A2A]/80' : 'text-stone-600'
+          isPalace ? 'text-[#4F383F]' : 'text-stone-600'
         }`}>
           {subtitle}
         </p>
@@ -116,7 +116,7 @@ export function InteractiveGallery({
           <button
             onClick={handleClose}
             className={`absolute top-5 right-5 p-2 rounded-full border text-[#FDFBF7] hover:scale-110 transition-transform focus:outline-none cursor-pointer ${
-              isPalace ? 'bg-[#C83252]/90 border-[#FFFBF5]' : 'bg-[#5B0E2D]/80 border-[#D4AF37]'
+              isPalace ? 'bg-[#B82358]/90 border-[#FFFFFF]' : 'bg-[#5B0E2D]/80 border-[#D4AF37]'
             }`}
             aria-label="Close Lightbox"
           >
@@ -132,7 +132,7 @@ export function InteractiveGallery({
                   handlePrev();
                 }}
                 className={`absolute left-3 md:left-8 p-2.5 md:p-3 rounded-full border text-[#FDFBF7] hover:scale-110 transition-transform focus:outline-none cursor-pointer ${
-                  isPalace ? 'bg-[#145E5B]/90 border-[#E8AC36]' : 'bg-[#5B0E2D]/80 border-[#D4AF37]'
+                  isPalace ? 'bg-[#0E4D45]/90 border-[#D49E32]' : 'bg-[#5B0E2D]/80 border-[#D4AF37]'
                 }`}
                 aria-label="Previous Photo"
               >
@@ -144,7 +144,7 @@ export function InteractiveGallery({
                   handleNext();
                 }}
                 className={`absolute right-3 md:right-8 p-2.5 md:p-3 rounded-full border text-[#FDFBF7] hover:scale-110 transition-transform focus:outline-none cursor-pointer ${
-                  isPalace ? 'bg-[#145E5B]/90 border-[#E8AC36]' : 'bg-[#5B0E2D]/80 border-[#D4AF37]'
+                  isPalace ? 'bg-[#0E4D45]/90 border-[#D49E32]' : 'bg-[#5B0E2D]/80 border-[#D4AF37]'
                 }`}
                 aria-label="Next Photo"
               >
@@ -157,7 +157,7 @@ export function InteractiveGallery({
           <div
             onClick={(e) => e.stopPropagation()}
             className={`max-w-4xl max-h-[85vh] flex flex-col items-center overflow-hidden rounded-2xl border-2 shadow-2xl p-2 ${
-              isPalace ? 'border-[#E8AC36] bg-[#145E5B]' : 'border-[#D4AF37] bg-[#2B0514]'
+              isPalace ? 'border-[#D49E32] bg-[#0E4D45]' : 'border-[#D4AF37] bg-[#2B0514]'
             }`}
           >
             <img

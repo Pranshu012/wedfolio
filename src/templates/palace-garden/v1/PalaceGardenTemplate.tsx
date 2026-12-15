@@ -20,7 +20,7 @@ export function PalaceGardenTemplate({ content, theme, isEditor = false }: Weddi
 
   return (
     <ParchmentBackground
-      className="antialiased selection:bg-[#C83252] selection:text-[#FFFBF5]"
+      className="antialiased selection:bg-[#B82358] selection:text-[#FFFFFF]"
       style={{
         fontFamily: theme.fontBody || 'Cormorant Garamond, serif',
       }}
@@ -28,37 +28,37 @@ export function PalaceGardenTemplate({ content, theme, isEditor = false }: Weddi
       {/* Subtle Floating Festive Petals (respects prefers-reduced-motion) */}
       <FloatingPetals />
 
-      {/* 1. Hero Opening (Warm Ivory #FFF4E8) */}
+      {/* 1. Hero Opening (Sunlit Warm Alabaster #FFF9F2) */}
       <PalaceHeroSection content={content} />
 
-      {/* 2. Wedding Countdown Contrasting Band (Deep Teal #145E5B) */}
+      {/* 2. Wedding Countdown Band (Soft Blush Champagne #FDF3EA) */}
       <PalaceCountdownSection
         eventDate={content.eventDate}
         eventStartTime={content.eventStartTime || '18:00'}
         timezone={content.timezone || 'Asia/Kolkata'}
       />
 
-      {/* 3. Welcome Note & Couple Introduction (Warm Ivory #FFF4E8) */}
+      {/* 3. Welcome Note & Couple Introduction (Sunlit Alabaster #FFF9F2) */}
       <PalaceStorySection couple={content.couple} />
 
-      {/* 4. Family Introductions (Warm Ivory / Subtle Border #E8D8C8) */}
-      <div className="border-t border-[#E8D8C8] bg-[#FFF4E8]/70">
+      {/* 4. Family Introductions (Warm Petal Tint #FDF3EA) */}
+      <div className="border-t border-[#EADBC8] bg-[#FDF3EA]/70">
         <PalaceFamilySection family={content.family} />
       </div>
 
-      {/* 5. Wedding Celebrations / Event Timeline (Deep Teal Contrasting Showcase #145E5B) */}
-      <div className="border-t border-[#E8AC36]/40 bg-[#145E5B] text-[#FFF4E8]">
+      {/* 5. Wedding Celebrations / Event Timeline (Sunlit Alabaster #FFF9F2) */}
+      <div className="border-t border-[#EADBC8] bg-[#FFF9F2]">
         <PalaceItinerarySection schedule={content.schedule} />
       </div>
 
-      {/* 6. Photo Gallery (Warm Ivory #FFF4E8) */}
-      <div className="border-t border-[#E8D8C8] bg-[#FFF4E8]">
+      {/* 6. Photo Gallery (Warm Petal Tint #FDF3EA) */}
+      <div className="border-t border-[#EADBC8] bg-[#FDF3EA]/65">
         <PalaceGallerySection items={content.gallery} />
       </div>
 
-      {/* 7. Venue & Google Maps (Secondary Ivory Surface #FFFBF5) */}
+      {/* 7. Venue & Google Maps (Sunlit Alabaster #FFF9F2) */}
       {content.isVenueEnabled && content.venue && (
-        <div className="border-t border-[#E8D8C8] bg-[#FFFBF5]">
+        <div className="border-t border-[#EADBC8] bg-[#FFF9F2]">
           <PalaceVenueSection
             venue={content.venue}
             isEnabled={content.isVenueEnabled}

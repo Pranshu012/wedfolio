@@ -92,25 +92,25 @@ export function PalaceOpeningEnvelope({
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.02 }}
           transition={{ duration: 0.85, ease: MOTION_EASINGS.ceremonial }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#FFF4E8]/95 px-4 backdrop-blur-md overflow-hidden select-none"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#FFF9F2]/95 px-4 backdrop-blur-md overflow-hidden select-none"
           role="dialog"
           aria-modal="true"
           aria-label="Palace Garden Wedding Invitation Opening Seal"
         >
-          {/* Subtle Ambient Marigold Ring in Background */}
+          {/* Subtle Ambient Gold Ring in Background */}
           <div className="absolute inset-0 pointer-events-none flex items-center justify-center opacity-25">
-            <div className="w-[620px] h-[620px] rounded-full border-[8px] border-[#E8AC36]/50 border-dashed animate-spin-slow" />
+            <div className="w-[620px] h-[620px] rounded-full border-[8px] border-[#D49E32]/45 border-dashed animate-spin-slow" />
           </div>
 
           {/* Invitation Envelope Shell */}
           <div className="relative w-full max-w-[340px] sm:max-w-[460px] aspect-[1.38/1] perspective-[1400px]">
-            {/* 1. Envelope Back Panel (Warm Ivory Surface) */}
-            <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#FFFBF5] via-[#FFF4E8] to-[#FBEBD9] border border-[#E8D8C8] shadow-[0_24px_50px_rgba(48,42,42,0.14)] overflow-visible">
-              {/* Subtle Marigold Corner Filigrees */}
-              <div className="absolute top-2.5 left-2.5 w-4 h-4 border-t border-l border-[#E8AC36]" />
-              <div className="absolute top-2.5 right-2.5 w-4 h-4 border-t border-r border-[#E8AC36]" />
-              <div className="absolute bottom-2.5 left-2.5 w-4 h-4 border-b border-l border-[#E8AC36]" />
-              <div className="absolute bottom-2.5 right-2.5 w-4 h-4 border-b border-r border-[#E8AC36]" />
+            {/* 1. Envelope Back Panel (Sunlit Pearl Ivory) */}
+            <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#FFFFFF] via-[#FFF9F2] to-[#FDF0E6] border border-[#EADBC8] shadow-[0_24px_50px_rgba(140,22,67,0.12)] overflow-visible">
+              {/* Subtle Celebration Gold Corner Filigrees */}
+              <div className="absolute top-2.5 left-2.5 w-4 h-4 border-t border-l border-[#C8922A]" />
+              <div className="absolute top-2.5 right-2.5 w-4 h-4 border-t border-r border-[#C8922A]" />
+              <div className="absolute bottom-2.5 left-2.5 w-4 h-4 border-b border-l border-[#C8922A]" />
+              <div className="absolute bottom-2.5 right-2.5 w-4 h-4 border-b border-r border-[#C8922A]" />
             </div>
 
             {/* 2. Royal Parchment Letter (Rising from Inside the Pocket) */}
@@ -127,12 +127,12 @@ export function PalaceOpeningEnvelope({
                 duration: 1.15,
                 ease: MOTION_EASINGS.ceremonial,
               }}
-              className="absolute inset-x-3 sm:inset-x-5 top-3 sm:top-4 bottom-3 sm:bottom-4 rounded-xl bg-[#FFFBF5] border border-[#E8D8C8] p-4 sm:p-6 flex flex-col items-center justify-center text-center shadow-[0_16px_36px_rgba(48,42,42,0.12)] z-10 overflow-hidden"
+              className="absolute inset-x-3 sm:inset-x-5 top-3 sm:top-4 bottom-3 sm:bottom-4 rounded-xl bg-[#FFFFFF] border border-[#EADBC8] p-4 sm:p-6 flex flex-col items-center justify-center text-center shadow-[0_16px_36px_rgba(140,22,67,0.12)] z-10 overflow-hidden"
             >
-              {/* Ornate Inner Marigold Hairline */}
-              <div className="absolute inset-2 border border-[#E8AC36]/35 rounded-lg pointer-events-none" />
+              {/* Ornate Inner Gold Hairline */}
+              <div className="absolute inset-2 border border-[#D49E32]/40 rounded-lg pointer-events-none" />
 
-              {/* Custom Couple Monogram Crest in Vibrant Raspberry */}
+              {/* Custom Couple Monogram Crest in Royal Rani Crimson */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={isLetterRevealed ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
@@ -142,7 +142,7 @@ export function PalaceOpeningEnvelope({
                 <CoupleMonogram
                   tone="raspberry"
                   decorative
-                  className="w-8 h-8 sm:w-10 sm:h-10 mx-auto opacity-90"
+                  className="w-8 h-8 sm:w-10 sm:h-10 mx-auto opacity-95"
                 />
               </motion.div>
 
@@ -151,7 +151,7 @@ export function PalaceOpeningEnvelope({
                 initial={{ opacity: 0, y: 6 }}
                 animate={isLetterRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
-                className="text-[9px] sm:text-[11px] font-serif uppercase tracking-[0.28em] text-[#C83252] font-semibold"
+                className="text-[9px] sm:text-[11px] font-serif uppercase tracking-[0.28em] text-[#C8922A] font-semibold"
               >
                 || Shree Ganeshay Namah ||
               </motion.span>
@@ -161,7 +161,7 @@ export function PalaceOpeningEnvelope({
                 initial={{ opacity: 0, y: 8 }}
                 animate={isLetterRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
                 transition={{ duration: 0.5, delay: 0.25 }}
-                className="text-xs sm:text-sm font-serif uppercase tracking-[0.18em] text-[#145E5B] font-semibold mt-1"
+                className="text-xs sm:text-sm font-serif uppercase tracking-[0.18em] text-[#0E4D45] font-semibold mt-1"
               >
                 {weddingTitle}
               </motion.h3>
@@ -171,7 +171,7 @@ export function PalaceOpeningEnvelope({
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={isLetterRevealed ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
-                className="text-xl sm:text-2xl md:text-3xl font-serif font-bold text-[#302A2A] tracking-wide my-1"
+                className="text-xl sm:text-2xl md:text-3xl font-serif font-bold text-[#8C1643] tracking-wide my-1"
               >
                 {coupleNames}
               </motion.h2>
@@ -181,7 +181,7 @@ export function PalaceOpeningEnvelope({
                 initial={{ opacity: 0 }}
                 animate={isLetterRevealed ? { opacity: 1 } : { opacity: 0 }}
                 transition={{ duration: 0.5, delay: 0.55 }}
-                className="text-[10px] sm:text-xs font-serif italic text-[#EF654A] mt-0.5 font-medium"
+                className="text-[10px] sm:text-xs font-serif italic text-[#5E464D] mt-0.5 font-medium"
               >
                 {dateParts.monthYear}
               </motion.p>
@@ -191,21 +191,21 @@ export function PalaceOpeningEnvelope({
             <div className="absolute inset-0 pointer-events-none z-20">
               {/* Left Flap */}
               <div
-                className="absolute inset-0 bg-[#FFF4E8] border-l border-[#E8D8C8] shadow-sm"
+                className="absolute inset-0 bg-[#FFF9F2] border-l border-[#EADBC8] shadow-sm"
                 style={{
                   clipPath: 'polygon(0 0, 0 100%, 50% 50%)',
                 }}
               />
               {/* Right Flap */}
               <div
-                className="absolute inset-0 bg-[#FBEBD9] border-r border-[#E8D8C8] shadow-sm"
+                className="absolute inset-0 bg-[#FDF0E6] border-r border-[#EADBC8] shadow-sm"
                 style={{
                   clipPath: 'polygon(100% 0, 100% 100%, 50% 50%)',
                 }}
               />
               {/* Bottom Pocket Flap */}
               <div
-                className="absolute inset-0 bg-[#FFFBF5] border-b border-[#E8D8C8] shadow-md"
+                className="absolute inset-0 bg-[#FFFFFF] border-b border-[#EADBC8] shadow-md"
                 style={{
                   clipPath: 'polygon(0 100%, 100% 100%, 50% 45%)',
                 }}
@@ -230,21 +230,21 @@ export function PalaceOpeningEnvelope({
               className="absolute inset-x-0 top-0 h-full pointer-events-none"
             >
               <div
-                className="w-full h-full bg-[#FFFBF5] border-t border-[#E8D8C8] shadow-lg"
+                className="w-full h-full bg-[#FFFFFF] border-t border-[#EADBC8] shadow-lg"
                 style={{
                   clipPath: 'polygon(0 0, 100% 0, 50% 55%)',
                   backfaceVisibility: 'hidden',
                 }}
               >
-                {/* Marigold Flap Border Line */}
+                {/* Celebration Gold Flap Border Line */}
                 <div
-                  className="w-full h-full border-t border-[#E8AC36]/45"
+                  className="w-full h-full border-t border-[#D49E32]/45"
                   style={{ clipPath: 'polygon(5% 5%, 95% 5%, 50% 50%)' }}
                 />
               </div>
             </motion.div>
 
-            {/* 5. Central Vibrant Raspberry Wax Seal (Interactive Button) */}
+            {/* 5. Central Royal Rani Wax Seal (Interactive Button) */}
             <div className="absolute inset-0 flex items-center justify-center z-40">
               {!isFlapOpen && (
                 <WaxSealButton
@@ -263,7 +263,7 @@ export function PalaceOpeningEnvelope({
           {/* Accessible View Invitation Button */}
           <button
             onClick={handleSkip}
-            className="mt-8 bg-[#C83252] hover:bg-[#AE2744] text-[#FFFBF5] text-xs font-serif uppercase tracking-[0.2em] font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-[#C83252] focus:ring-offset-2 focus:ring-offset-[#FFF4E8] px-5 py-2.5 rounded-full cursor-pointer flex items-center gap-1.5 shadow-md active:scale-95"
+            className="mt-8 bg-gradient-to-r from-[#B82358] via-[#C92C65] to-[#9E1B4F] hover:brightness-105 text-[#FFFFFF] text-xs font-serif uppercase tracking-[0.2em] font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-[#B82358] focus:ring-offset-2 focus:ring-offset-[#FFF9F2] px-6 py-2.5 rounded-full cursor-pointer flex items-center gap-1.5 shadow-[0_8px_20px_rgba(184,35,88,0.28)] active:scale-95"
           >
             <span>View Invitation</span>
             <ArrowRight className="w-3.5 h-3.5" />

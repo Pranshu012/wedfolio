@@ -56,20 +56,20 @@ export default async function Image({ params }: Props) {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(135deg, #FFFBF5 0%, #FFF4E8 60%, #FBEBD9 100%)',
-          color: '#302A2A',
+          background: 'linear-gradient(135deg, #FFF9F2 0%, #FDF3EA 60%, #F9E9DA 100%)',
+          color: '#3A2329',
           padding: '36px',
           fontFamily: 'serif',
           position: 'relative',
         }}
       >
-        {/* Outer Marigold & Subtle Border Frame */}
+        {/* Outer Celebration Gold Border Frame */}
         <div
           style={{
             width: '100%',
             height: '100%',
-            border: '3px solid #E8AC36',
-            backgroundColor: '#FFFBF5',
+            border: '3px solid #D49E32',
+            backgroundColor: '#FFFFFF',
             borderRadius: '24px',
             display: 'flex',
             flexDirection: 'column',
@@ -92,13 +92,13 @@ export default async function Image({ params }: Props) {
             />
           )}
 
-          {/* Top Traditional Mantra in Vibrant Raspberry */}
+          {/* Top Traditional Mantra in Vibrant Royal Rani */}
           <div
             style={{
               display: 'flex',
               fontSize: '17px',
               letterSpacing: '6px',
-              color: '#C83252',
+              color: '#B82358',
               textTransform: 'uppercase',
               marginBottom: '10px',
             }}
@@ -106,13 +106,13 @@ export default async function Image({ params }: Props) {
             || Shree Ganeshay Namah ||
           </div>
 
-          {/* Subtitle in Deep Teal */}
+          {/* Subtitle in Peacock Emerald */}
           <div
             style={{
               display: 'flex',
               fontSize: '20px',
               letterSpacing: '4px',
-              color: '#145E5B',
+              color: '#0E4D45',
               textTransform: 'uppercase',
               marginBottom: '8px',
             }}
@@ -120,13 +120,13 @@ export default async function Image({ params }: Props) {
             {weddingTitle}
           </div>
 
-          {/* Couple Names in Warm Charcoal */}
+          {/* Couple Names in Deep Royal Rani Crimson */}
           <div
             style={{
               display: 'flex',
               fontSize: '64px',
               fontWeight: 'bold',
-              color: '#302A2A',
+              color: '#8C1643',
               marginBottom: '18px',
               textAlign: 'center',
             }}
@@ -134,23 +134,23 @@ export default async function Image({ params }: Props) {
             {coupleNames}
           </div>
 
-          {/* Festive Divider Line (Marigold & Coral) */}
+          {/* Festive Divider Line (Celebration Gold & Royal Rani) */}
           <div
             style={{
               display: 'flex',
               width: '180px',
               height: '2px',
-              background: 'linear-gradient(90deg, transparent, #E8AC36, #EF654A, #E8AC36, transparent)',
+              background: 'linear-gradient(90deg, transparent, #D49E32, #B82358, #D49E32, transparent)',
               marginBottom: '18px',
             }}
           />
 
-          {/* Date & Destination in Deep Teal */}
+          {/* Date & Destination in Peacock Emerald */}
           <div
             style={{
               display: 'flex',
               fontSize: '24px',
-              color: '#145E5B',
+              color: '#0E4D45',
               fontStyle: 'italic',
               marginBottom: '6px',
             }}
@@ -162,7 +162,7 @@ export default async function Image({ params }: Props) {
             style={{
               display: 'flex',
               fontSize: '13px',
-              color: '#C83252',
+              color: '#B82358',
               letterSpacing: '3px',
               textTransform: 'uppercase',
               marginTop: '14px',

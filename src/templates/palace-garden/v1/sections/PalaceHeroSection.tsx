@@ -22,11 +22,11 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <header className="relative min-h-[96vh] sm:min-h-screen flex flex-col items-center justify-start text-center pt-8 sm:pt-14 pb-20 sm:pb-32 overflow-hidden bg-[#FFF4E8]">
-      {/* 1. Continuous Royal Watercolor Palace Garden Background Layer (Desktop & Mobile) */}
+    <header className="relative min-h-[96vh] sm:min-h-screen flex flex-col items-center justify-start text-center pt-8 sm:pt-14 pb-20 sm:pb-32 overflow-hidden bg-[#FFF9F2]">
+      {/* 1. Continuous Watercolor Palace Garden Background Layer */}
       <PalaceHeroIllustration />
 
-      {/* 2. Corner Watercolor Botanical Roses (Top Left & Top Right) */}
+      {/* 2. Corner Watercolor Botanical Roses */}
       <CornerBotanicals />
 
       {/* 3. Interactive Wax Seal Opening Envelope Modal */}
@@ -37,21 +37,21 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
         eventDate={content.eventDate}
       />
 
-      {/* 4. Central Content Area (Warm Ivory & Festive Accents) */}
+      {/* 4. Central Content Area (Sunlit Alabaster, Royal Rani Crimson, Emerald & Gold) */}
       <div className="relative z-20 px-4 max-w-2xl mx-auto flex flex-col items-center mt-2 sm:mt-4">
-        {/* Sacred Traditional Mantra in Vibrant Raspberry */}
+        {/* Sacred Traditional Mantra in Warm Celebration Gold */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: MOTION_EASINGS.ceremonial }}
           className="mb-2"
         >
-          <span className="text-[#C83252] text-xs sm:text-sm font-serif tracking-[0.3em] uppercase font-semibold">
+          <span className="text-[#B88322] text-xs sm:text-sm font-serif tracking-[0.3em] uppercase font-semibold">
             || Shree Ganeshay Namah ||
           </span>
         </motion.div>
 
-        {/* Sacred Marigold Ganesha Line-art Emblem */}
+        {/* Sacred Gold & Rani Ganesha Line-art Emblem */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -61,41 +61,41 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
           <img
             src={assetUrl('/themes/palace-garden/ganesha-gold.svg')}
             alt="Lord Ganesha Emblem"
-            className="w-12 h-12 sm:w-14 sm:h-14 opacity-95"
+            className="w-12 h-12 sm:w-14 sm:h-14"
           />
         </motion.div>
 
-        {/* Families Eyebrow in Deep Teal */}
+        {/* Families Eyebrow in Jewel Peacock Emerald */}
         <motion.p
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: MOTION_EASINGS.ceremonial }}
-          className="text-[#145E5B] text-xs sm:text-sm uppercase tracking-[0.25em] font-serif mt-2 font-medium"
+          className="text-[#0E4D45] text-xs sm:text-sm uppercase tracking-[0.25em] font-serif mt-2 font-semibold"
         >
           Together with their families
         </motion.p>
 
-        {/* Grand Couple Names (Primary Hero Focal Point) */}
+        {/* Grand Couple Names in Vibrant Royal Rani Crimson */}
         <motion.h1
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.3, ease: MOTION_EASINGS.ceremonial }}
-          className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-[#302A2A] tracking-wide mt-2 sm:mt-3 px-2"
+          className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-[#8C1643] tracking-wide mt-2 sm:mt-3 px-2 drop-shadow-[0_2px_10px_rgba(140,22,67,0.08)]"
         >
           {coupleNames}
         </motion.h1>
 
-        {/* Minimal Editorial Hero Heading & Subtitle with Raspberry & Coral Highlights */}
+        {/* Editorial Hero Heading & Subtitle */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.42, ease: MOTION_EASINGS.ceremonial }}
           className="mt-3 sm:mt-4 px-4 max-w-md mx-auto flex flex-col items-center"
         >
-          <p className="text-xs sm:text-sm font-serif uppercase tracking-[0.22em] text-[#C83252] font-semibold">
+          <p className="text-xs sm:text-sm font-serif uppercase tracking-[0.24em] text-[#B82358] font-semibold">
             The Beginning of Forever
           </p>
-          <p className="text-sm sm:text-base font-serif italic text-[#302A2A]/85 mt-1 font-normal leading-relaxed">
+          <p className="text-sm sm:text-base font-serif italic text-[#4F383F] mt-1 font-normal leading-relaxed">
             A celebration of love and togetherness.
           </p>
         </motion.div>

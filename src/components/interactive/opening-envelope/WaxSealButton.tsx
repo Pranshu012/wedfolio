@@ -17,12 +17,12 @@ interface WaxSealButtonProps {
 
 const SEAL_THEME = {
   palace: {
-    focusRing: 'focus:ring-[#C83252]/45',
-    glowBg: 'bg-[#EF654A]/35',
-    outerRim: 'from-[#F4C860] via-[#E8AC36] to-[#C98D1F]',
-    waxBody: 'from-[#D93D5E] via-[#C83252] to-[#A4223F] border-[#FFFBF5]/85',
-    flashBg: 'bg-[#FFF4E8]',
-    captionColor: 'text-[#FFF4E8]',
+    focusRing: 'focus:ring-[#B82358]/50',
+    glowBg: 'bg-[#D49E32]/40',
+    outerRim: 'from-[#F4D57E] via-[#D49E32] to-[#A6781E]',
+    waxBody: 'from-[#C92C65] via-[#B82358] to-[#8C1643] border-[#FFFDF9]/85',
+    flashBg: 'bg-[#FFF9F2]',
+    captionColor: 'text-[#FFFDF9]',
     monogramTone: 'ivory' as const,
   },
   royal: {

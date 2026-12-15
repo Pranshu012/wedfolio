@@ -29,22 +29,22 @@ export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
         whileInView="visible"
         viewport={{ once: true, amount: 0.3 }}
       >
-        <span className="text-[#EF654A] text-xs font-serif uppercase tracking-[0.3em] font-semibold">
+        <span className="text-[#B82358] text-xs font-serif uppercase tracking-[0.3em] font-semibold">
           With Gratitude
         </span>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#302A2A] font-medium mt-1">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#8C1643] font-medium mt-1">
           The Families
         </h2>
         <SectionDivider />
 
-        {/* Filter Pills (Vibrant Raspberry for Active State) */}
+        {/* Filter Pills (Vibrant Royal Rani for Active State) */}
         <div className="flex items-center justify-center gap-2 mt-6">
           <button
             onClick={() => setActiveSide('all')}
             className={`px-4 py-1.5 rounded-full text-xs font-serif uppercase tracking-wider font-semibold transition-all cursor-pointer ${
               activeSide === 'all'
-                ? 'bg-[#C83252] text-[#FFFBF5] shadow-sm'
-                : 'bg-[#FFFBF5] text-[#302A2A] hover:border-[#C83252]/50 border border-[#E8D8C8]'
+                ? 'bg-gradient-to-r from-[#C92C65] to-[#B82358] text-[#FFFFFF] shadow-[0_4px_14px_rgba(184,35,88,0.28)]'
+                : 'bg-[#FFFFFF] text-[#4F383F] hover:border-[#B82358]/50 hover:text-[#8C1643] border border-[#EADBC8]'
             }`}
           >
             All
@@ -53,8 +53,8 @@ export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
             onClick={() => setActiveSide('bride')}
             className={`px-4 py-1.5 rounded-full text-xs font-serif uppercase tracking-wider font-semibold transition-all cursor-pointer ${
               activeSide === 'bride'
-                ? 'bg-[#C83252] text-[#FFFBF5] shadow-sm'
-                : 'bg-[#FFFBF5] text-[#302A2A] hover:border-[#C83252]/50 border border-[#E8D8C8]'
+                ? 'bg-gradient-to-r from-[#C92C65] to-[#B82358] text-[#FFFFFF] shadow-[0_4px_14px_rgba(184,35,88,0.28)]'
+                : 'bg-[#FFFFFF] text-[#4F383F] hover:border-[#B82358]/50 hover:text-[#8C1643] border border-[#EADBC8]'
             }`}
           >
             Bride&apos;s Side
@@ -63,8 +63,8 @@ export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
             onClick={() => setActiveSide('groom')}
             className={`px-4 py-1.5 rounded-full text-xs font-serif uppercase tracking-wider font-semibold transition-all cursor-pointer ${
               activeSide === 'groom'
-                ? 'bg-[#C83252] text-[#FFFBF5] shadow-sm'
-                : 'bg-[#FFFBF5] text-[#302A2A] hover:border-[#C83252]/50 border border-[#E8D8C8]'
+                ? 'bg-gradient-to-r from-[#C92C65] to-[#B82358] text-[#FFFFFF] shadow-[0_4px_14px_rgba(184,35,88,0.28)]'
+                : 'bg-[#FFFFFF] text-[#4F383F] hover:border-[#B82358]/50 hover:text-[#8C1643] border border-[#EADBC8]'
             }`}
           >
             Groom&apos;s Side
@@ -90,30 +90,30 @@ export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
                 ease: MOTION_EASINGS.ceremonial,
               }}
               whileHover={shouldReduceMotion ? undefined : { y: -4, transition: { duration: 0.22 } }}
-              className="p-6 sm:p-7 rounded-2xl bg-[#FFFBF5] border border-[#E8D8C8] shadow-[0_6px_20px_rgba(48,42,42,0.05)] hover:shadow-[0_12px_30px_rgba(48,42,42,0.09)] flex flex-col justify-between transition-shadow relative overflow-hidden"
+              className="p-6 sm:p-7 rounded-2xl bg-[#FFFFFF] border border-[#EADBC8] shadow-[0_6px_20px_rgba(58,35,41,0.05)] hover:shadow-[0_12px_30px_rgba(140,22,67,0.09)] flex flex-col justify-between transition-shadow relative overflow-hidden"
             >
-              {/* Subtle Marigold corner hairlines */}
-              <div className="absolute top-0 right-0 w-7 h-7 pointer-events-none opacity-45 border-t border-r border-[#E8AC36] rounded-tr-2xl" />
-              <div className="absolute bottom-0 left-0 w-7 h-7 pointer-events-none opacity-45 border-b border-l border-[#E8AC36] rounded-bl-2xl" />
+              {/* Subtle Celebration Gold corner hairlines */}
+              <div className="absolute top-0 right-0 w-7 h-7 pointer-events-none opacity-55 border-t border-r border-[#C8922A] rounded-tr-2xl" />
+              <div className="absolute bottom-0 left-0 w-7 h-7 pointer-events-none opacity-55 border-b border-l border-[#C8922A] rounded-bl-2xl" />
 
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-xs uppercase tracking-widest text-[#145E5B] font-serif font-bold">
+                  <span className="text-xs uppercase tracking-widest text-[#0E4D45] font-serif font-bold">
                     {member.relation}
                   </span>
                   <span
-                    className={`text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FFF4E8] border border-[#E8D8C8] font-serif font-semibold ${
-                      member.side === 'bride' ? 'text-[#C83252]' : 'text-[#145E5B]'
+                    className={`text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FDF3EA] border border-[#EADBC8] font-serif font-semibold ${
+                      member.side === 'bride' ? 'text-[#B82358]' : 'text-[#0E4D45]'
                     }`}
                   >
                     {member.side === 'bride' ? "Bride's Side" : "Groom's Side"}
                   </span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#302A2A]">
+                <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#8C1643]">
                   {member.name}
                 </h3>
                 {member.blessingMessage && (
-                  <p className="text-sm font-serif italic text-[#302A2A]/80 mt-3 leading-relaxed">
+                  <p className="text-sm font-serif italic text-[#4F383F] mt-3 leading-relaxed">
                     &ldquo;{member.blessingMessage}&rdquo;
                   </p>
                 )}

@@ -24,11 +24,11 @@ export function PalaceStorySection({ couple }: PalaceStorySectionProps) {
         whileInView="visible"
         viewport={{ once: true, amount: 0.3 }}
       >
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif text-[#302A2A] font-medium">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif text-[#8C1643] font-medium">
           A Note of Invitation
         </h2>
         <SectionDivider />
-        <p className="text-sm sm:text-base font-serif italic text-[#302A2A]/85 leading-relaxed">
+        <p className="text-sm sm:text-base font-serif italic text-[#3A2329] leading-relaxed">
           {couple.story ||
             'It would mean so much to have you with us as we celebrate this special occasion. We look forward to sharing these moments with you.'}
         </p>
@@ -43,11 +43,11 @@ export function PalaceStorySection({ couple }: PalaceStorySectionProps) {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65, ease: MOTION_EASINGS.ceremonial }}
           whileHover={shouldReduceMotion ? undefined : { y: -4, transition: { duration: 0.22 } }}
-          className="flex flex-col items-center text-center p-6 sm:p-8 rounded-2xl bg-[#FFFBF5] border border-[#E8D8C8] shadow-[0_8px_24px_rgba(48,42,42,0.05)] hover:shadow-[0_16px_36px_rgba(48,42,42,0.09)] relative overflow-hidden transition-all"
+          className="flex flex-col items-center text-center p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#EADBC8] shadow-[0_10px_28px_rgba(140,22,67,0.06)] hover:shadow-[0_16px_38px_rgba(140,22,67,0.12)] relative overflow-hidden transition-all"
         >
-          {/* Subtle Marigold corner hairlines */}
-          <div className="absolute top-0 right-0 w-7 h-7 pointer-events-none opacity-45 border-t border-r border-[#E8AC36] rounded-tr-2xl" />
-          <div className="absolute bottom-0 left-0 w-7 h-7 pointer-events-none opacity-45 border-b border-l border-[#E8AC36] rounded-bl-2xl" />
+          {/* Subtle Gold corner hairlines */}
+          <div className="absolute top-0 right-0 w-7 h-7 pointer-events-none opacity-50 border-t border-r border-[#C8922A] rounded-tr-2xl" />
+          <div className="absolute bottom-0 left-0 w-7 h-7 pointer-events-none opacity-50 border-b border-l border-[#C8922A] rounded-bl-2xl" />
 
           <div className="mb-6">
             <RoyalAvatar
@@ -60,14 +60,14 @@ export function PalaceStorySection({ couple }: PalaceStorySectionProps) {
             />
           </div>
 
-          <span className="text-xs uppercase tracking-[0.25em] text-[#C83252] font-serif font-semibold">
+          <span className="text-xs uppercase tracking-[0.25em] text-[#B82358] font-serif font-semibold">
             The Bride
           </span>
-          <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#302A2A] mt-1">
+          <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#8C1643] mt-1">
             {couple.bride.fullName}
           </h3>
           {couple.bride.bio && (
-            <p className="text-sm sm:text-base font-serif italic text-[#302A2A]/80 mt-3 leading-relaxed max-w-sm">
+            <p className="text-sm sm:text-base font-serif italic text-[#4F383F] mt-3 leading-relaxed max-w-sm">
               {couple.bride.bio}
             </p>
           )}
@@ -80,11 +80,11 @@ export function PalaceStorySection({ couple }: PalaceStorySectionProps) {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65, delay: 0.1, ease: MOTION_EASINGS.ceremonial }}
           whileHover={shouldReduceMotion ? undefined : { y: -4, transition: { duration: 0.22 } }}
-          className="flex flex-col items-center text-center p-6 sm:p-8 rounded-2xl bg-[#FFFBF5] border border-[#E8D8C8] shadow-[0_8px_24px_rgba(48,42,42,0.05)] hover:shadow-[0_16px_36px_rgba(48,42,42,0.09)] relative overflow-hidden transition-all"
+          className="flex flex-col items-center text-center p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#EADBC8] shadow-[0_10px_28px_rgba(14,77,69,0.06)] hover:shadow-[0_16px_38px_rgba(14,77,69,0.12)] relative overflow-hidden transition-all"
         >
-          {/* Subtle Marigold corner hairlines */}
-          <div className="absolute top-0 right-0 w-7 h-7 pointer-events-none opacity-45 border-t border-r border-[#E8AC36] rounded-tr-2xl" />
-          <div className="absolute bottom-0 left-0 w-7 h-7 pointer-events-none opacity-45 border-b border-l border-[#E8AC36] rounded-bl-2xl" />
+          {/* Subtle Gold corner hairlines */}
+          <div className="absolute top-0 right-0 w-7 h-7 pointer-events-none opacity-50 border-t border-r border-[#C8922A] rounded-tr-2xl" />
+          <div className="absolute bottom-0 left-0 w-7 h-7 pointer-events-none opacity-50 border-b border-l border-[#C8922A] rounded-bl-2xl" />
 
           <div className="mb-6">
             <RoyalAvatar
@@ -97,14 +97,14 @@ export function PalaceStorySection({ couple }: PalaceStorySectionProps) {
             />
           </div>
 
-          <span className="text-xs uppercase tracking-[0.25em] text-[#145E5B] font-serif font-semibold">
+          <span className="text-xs uppercase tracking-[0.25em] text-[#0E4D45] font-serif font-semibold">
             The Groom
           </span>
-          <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#302A2A] mt-1">
+          <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#8C1643] mt-1">
             {couple.groom.fullName}
           </h3>
           {couple.groom.bio && (
-            <p className="text-sm sm:text-base font-serif italic text-[#302A2A]/80 mt-3 leading-relaxed max-w-sm">
+            <p className="text-sm sm:text-base font-serif italic text-[#4F383F] mt-3 leading-relaxed max-w-sm">
               {couple.groom.bio}
             </p>
           )}

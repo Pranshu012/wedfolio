@@ -15,7 +15,7 @@ export function PalaceCountdownSection({
   timezone = 'Asia/Kolkata',
 }: PalaceCountdownSectionProps) {
   return (
-    <section className="relative py-10 px-4 bg-[#145E5B] border-y border-[#E8AC36]/40">
+    <section className="relative py-10 px-4 bg-gradient-to-b from-[#FFF9F2] via-[#FDF0E6] to-[#FFF9F2] border-y border-[#EADBC8]">
       <div className="max-w-4xl mx-auto text-center">
         <WeddingCountdown
           eventDate={eventDate}

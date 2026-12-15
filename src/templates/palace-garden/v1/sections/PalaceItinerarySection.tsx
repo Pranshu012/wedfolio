@@ -82,11 +82,11 @@ export function PalaceItinerarySection({ schedule }: PalaceItinerarySectionProps
         variants={headerVariants}
         className="text-center mb-14 sm:mb-20"
       >
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#FFFBF5] font-medium">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#8C1643] font-medium">
           Wedding Celebrations
         </h2>
         <SectionDivider />
-        <p className="text-sm md:text-base font-serif italic text-[#FFF4E8]/85 max-w-md mx-auto">
+        <p className="text-sm md:text-base font-serif italic text-[#4F383F] max-w-md mx-auto">
           Moments to cherish. Traditions to celebrate.
         </p>
       </motion.div>
@@ -97,13 +97,13 @@ export function PalaceItinerarySection({ schedule }: PalaceItinerarySectionProps
         className="relative ml-4 md:ml-32 pl-7 sm:pl-9 md:pl-12 space-y-10 sm:space-y-14"
       >
         {/* Background Guide Line */}
-        <div className="absolute left-0 top-3 bottom-6 w-[2px] bg-[#E8AC36]/30" />
+        <div className="absolute left-0 top-3 bottom-6 w-[2px] bg-[#C8922A]/25" />
 
-        {/* Foreground Progressively Drawn Marigold & Coral Timeline */}
+        {/* Foreground Progressively Drawn Gold & Royal Rani Timeline */}
         {!shouldReduceMotion && (
           <motion.div
             style={{ scaleY: lineScaleY }}
-            className="absolute left-0 top-3 bottom-6 w-[2px] origin-top bg-gradient-to-b from-[#E8AC36] via-[#F7CE6D] to-[#EF654A] shadow-[0_0_8px_rgba(232,172,54,0.4)]"
+            className="absolute left-0 top-3 bottom-6 w-[2px] origin-top bg-gradient-to-b from-[#C8922A] via-[#D49E32] to-[#B82358] shadow-[0_0_8px_rgba(200,146,42,0.35)]"
           />
         )}
 
@@ -115,7 +115,7 @@ export function PalaceItinerarySection({ schedule }: PalaceItinerarySectionProps
               whileInView="visible"
               viewport={{ once: true, amount: 0.4 }}
               variants={markerVariants}
-              className="absolute -left-[36px] sm:-left-[44px] md:-left-[57px] top-4 w-6 h-6 rounded-full bg-[#FFFBF5] border-2 border-[#E8AC36] flex items-center justify-center shadow-[0_0_10px_rgba(232,172,54,0.4)] text-[#EF654A] text-[11px] z-10"
+              className="absolute -left-[36px] sm:-left-[44px] md:-left-[57px] top-4 w-6 h-6 rounded-full bg-[#FFFFFF] border-2 border-[#C8922A] flex items-center justify-center shadow-[0_0_10px_rgba(200,146,42,0.35)] text-[#B82358] text-[11px] z-10"
               aria-hidden="true"
             >
               🌸
@@ -132,16 +132,16 @@ export function PalaceItinerarySection({ schedule }: PalaceItinerarySectionProps
                   ? {}
                   : {
                       y: -4,
-                      borderColor: 'rgba(232, 172, 54, 0.9)',
-                      boxShadow: '0 20px 40px -12px rgba(10, 48, 46, 0.35)',
+                      borderColor: 'rgba(200, 146, 42, 0.75)',
+                      boxShadow: '0 20px 40px -12px rgba(140, 22, 67, 0.14)',
                       transition: { duration: 0.25, ease: 'easeOut' as const },
                     }
               }
-              className="relative p-5 sm:p-7 md:p-8 rounded-2xl bg-[#FFFBF5] border border-[#E8D8C8] shadow-[0_14px_32px_rgba(12,56,54,0.22)] transition-all"
+              className="relative p-5 sm:p-7 md:p-8 rounded-2xl bg-[#FFFFFF] border border-[#EADBC8] shadow-[0_8px_26px_rgba(58,35,41,0.06)] transition-all"
             >
-              {/* Subtle Marigold corner hairlines */}
-              <div className="absolute top-0 right-0 w-7 h-7 pointer-events-none opacity-45 border-t border-r border-[#E8AC36] rounded-tr-2xl" />
-              <div className="absolute bottom-0 left-0 w-7 h-7 pointer-events-none opacity-45 border-b border-l border-[#E8AC36] rounded-bl-2xl" />
+              {/* Subtle Celebration Gold corner hairlines */}
+              <div className="absolute top-0 right-0 w-7 h-7 pointer-events-none opacity-55 border-t border-r border-[#C8922A] rounded-tr-2xl" />
+              <div className="absolute bottom-0 left-0 w-7 h-7 pointer-events-none opacity-55 border-b border-l border-[#C8922A] rounded-bl-2xl" />
 
               {/* Staggered Content Sequence */}
               {/* 1 & 2. Date and Time Badges */}
@@ -149,12 +149,12 @@ export function PalaceItinerarySection({ schedule }: PalaceItinerarySectionProps
                 variants={itemVariants}
                 className="flex flex-wrap items-center gap-2 mb-3"
               >
-                <span className="text-xs font-serif uppercase tracking-widest text-[#FFFBF5] bg-[#C83252] px-3 py-1 rounded-full font-bold flex items-center gap-1.5 shadow-xs">
+                <span className="text-xs font-serif uppercase tracking-widest text-[#FFFFFF] bg-gradient-to-r from-[#C92C65] to-[#B82358] px-3 py-1 rounded-full font-bold flex items-center gap-1.5 shadow-xs">
                   <Calendar className="w-3.5 h-3.5" />
                   {event.date}
                 </span>
-                <span className="text-xs font-serif text-[#302A2A] bg-[#FFF4E8] border border-[#E8D8C8] px-2.5 py-1 rounded-full flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-[#EF654A]" />
+                <span className="text-xs font-serif text-[#3A2329] bg-[#FDF3EA] border border-[#EADBC8] px-2.5 py-1 rounded-full flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5 text-[#C8922A]" />
                   {event.startTime}
                   {event.endTime ? ` - ${event.endTime}` : ''}
                 </span>
@@ -163,7 +163,7 @@ export function PalaceItinerarySection({ schedule }: PalaceItinerarySectionProps
               {/* 3. Event Title */}
               <motion.h3
                 variants={itemVariants}
-                className="text-2xl sm:text-3xl font-serif font-bold text-[#302A2A] tracking-tight"
+                className="text-2xl sm:text-3xl font-serif font-bold text-[#8C1643] tracking-tight"
               >
                 {event.name}
               </motion.h3>
@@ -171,9 +171,9 @@ export function PalaceItinerarySection({ schedule }: PalaceItinerarySectionProps
               {/* 4. Venue Name */}
               <motion.div
                 variants={itemVariants}
-                className="flex items-center gap-1.5 text-xs sm:text-sm font-serif text-[#145E5B] font-semibold mt-2"
+                className="flex items-center gap-1.5 text-xs sm:text-sm font-serif text-[#0E4D45] font-semibold mt-2"
               >
-                <MapPin className="w-4 h-4 text-[#EF654A] flex-shrink-0" />
+                <MapPin className="w-4 h-4 text-[#B82358] flex-shrink-0" />
                 <span>{event.venueName}</span>
               </motion.div>
 
@@ -181,7 +181,7 @@ export function PalaceItinerarySection({ schedule }: PalaceItinerarySectionProps
               {event.description && (
                 <motion.p
                   variants={itemVariants}
-                  className="text-sm sm:text-base font-serif italic text-[#302A2A]/80 mt-3 leading-relaxed"
+                  className="text-sm sm:text-base font-serif italic text-[#4F383F] mt-3 leading-relaxed"
                 >
                   {event.description}
                 </motion.p>
@@ -191,13 +191,13 @@ export function PalaceItinerarySection({ schedule }: PalaceItinerarySectionProps
               {event.dressCode && (
                 <motion.div
                   variants={itemVariants}
-                  className="mt-4 pt-3 border-t border-[#E8D8C8] flex items-center gap-2 text-xs font-serif text-[#302A2A]"
+                  className="mt-4 pt-3 border-t border-[#EADBC8] flex items-center gap-2 text-xs font-serif text-[#3A2329]"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#E8AC36] flex-shrink-0" />
-                  <span className="font-semibold uppercase tracking-wider text-[#145E5B]">
+                  <Sparkles className="w-3.5 h-3.5 text-[#C8922A] flex-shrink-0" />
+                  <span className="font-semibold uppercase tracking-wider text-[#0E4D45]">
                     Attire:
                   </span>
-                  <span className="italic">{event.dressCode}</span>
+                  <span className="italic text-[#4F383F]">{event.dressCode}</span>
                 </motion.div>
               )}
             </motion.div>

@@ -39,29 +39,31 @@ export const THEME_TOKENS = {
   },
   palaceGarden: {
     name: 'Palace Garden',
-    personality: 'Contemporary Indian festive luxury: modern, vibrant, warm, and editorial',
+    personality: 'Vibrant modern Indian festive couture: jewel Rani pink, peacock emerald, celebration gold, and sunlit ivory',
     colors: {
-      primary: '#C83252',        // Vibrant Raspberry
-      secondary: '#145E5B',      // Deep Teal
-      coral: '#EF654A',          // Festive Coral
-      accent: '#E8AC36',         // Marigold
-      background: '#FFF4E8',     // Warm Ivory
-      surface: '#FFFBF5',        // Secondary Ivory Surface
-      border: '#E8D8C8',         // Subtle Warm Border
-      text: '#302A2A',           // Warm Charcoal
-      textMuted: '#5B504C',      // Soft Warm Charcoal
+      primary: '#B82358',        // Vibrant Royal Rani
+      primaryDeep: '#8C1643',    // Deep Sindoor Crimson (Display Headings)
+      secondary: '#0E4D45',      // Jewel Peacock Emerald
+      accent: '#C8922A',         // Rich Celebration Gold
+      accentLight: '#F3D37A',    // Luminous Gold Highlight
+      background: '#FFF9F2',     // Sunlit Warm Alabaster
+      surface: '#FFFFFF',        // Crisp Pearl Surface
+      surfaceBlush: '#FDF3EA',   // Warm Petal Tint
+      border: '#EADBC8',         // Champagne Hairline Border
+      text: '#3A2329',           // Rich Espresso Plum
+      textMuted: '#5E464D',      // Soft Plum Ink
     },
     borders: {
-      subtle: '1px solid #E8D8C8',
-      standard: '1px solid rgba(232, 172, 54, 0.5)',
-      prominent: '2px solid rgba(200, 50, 82, 0.75)',
+      subtle: '1px solid #EADBC8',
+      standard: '1px solid rgba(200, 146, 42, 0.5)',
+      prominent: '2px solid rgba(184, 35, 88, 0.75)',
       radius: '1.25rem',
       radiusSm: '0.75rem',
     },
     shadows: {
-      ambient: '0 8px 25px -8px rgba(48, 42, 42, 0.06)',
-      card: '0 12px 32px -10px rgba(48, 42, 42, 0.09)',
-      glow: '0 0 16px rgba(232, 172, 54, 0.28)',
+      ambient: '0 8px 25px -8px rgba(140, 22, 67, 0.08)',
+      card: '0 14px 36px -12px rgba(140, 22, 67, 0.12)',
+      glow: '0 0 18px rgba(200, 146, 42, 0.28)',
     },
     typography: {
       heading: 'Cinzel, Georgia, serif',
