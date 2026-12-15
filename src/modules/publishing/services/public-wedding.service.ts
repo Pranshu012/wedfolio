@@ -33,7 +33,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
   content: {
     weddingTitle: 'The Royal Wedding of Shreya & Pranshu',
     slug: 'shreya-pranshu',
-    eventDate: '2026-12-12',
+    eventDate: '2027-01-31',
     eventStartTime: '18:00',
     timezone: 'Asia/Kolkata',
     couple: {
@@ -150,7 +150,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
     ],
     interactive: {
       envelopeSealText: 'S & P',
-      scratchDateText: 'Save The Date: 12th December 2026',
+      scratchDateText: 'Save The Date: 31 January 2027',
       backgroundMusicUrl: undefined,
       musicTitle: 'Royal Shehnai & Sitar Harmony',
     },

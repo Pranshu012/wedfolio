@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import { getPublishedWeddingBySlug } from '@/modules/publishing/services/public-wedding.service';
+import { parseWeddingDateParts } from '@/lib/date-utils';
 
 export const dynamic = 'force-static';
 export const runtime = 'nodejs';
@@ -31,7 +32,8 @@ export default async function Image({ params }: Props) {
     : 'Shreya & Pranshu';
 
   const weddingTitle = wedding?.content.weddingTitle || 'The Royal Wedding';
-  const eventDate = wedding?.content.eventDate || '12th December 2026';
+  const rawEventDate = wedding?.content.eventDate || '2027-01-31';
+  const eventDate = parseWeddingDateParts(rawEventDate).fullDate;
   const city = wedding?.content.venue?.city || 'Jaipur, Rajasthan';
 
   let monogramDataUrl: string | null = null;

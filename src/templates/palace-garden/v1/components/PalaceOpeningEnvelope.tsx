@@ -6,11 +6,13 @@ import { ArrowRight } from 'lucide-react';
 import { MOTION_EASINGS } from '@/lib/design-system/motion';
 import { CoupleMonogram } from '@/components/shared/CoupleMonogram';
 import { WaxSealButton } from '@/components/interactive/opening-envelope/WaxSealButton';
+import { parseWeddingDateParts } from '@/lib/date-utils';
 
 interface PalaceOpeningEnvelopeProps {
   sealText?: string;
   weddingTitle: string;
   coupleNames: string;
+  eventDate?: string;
   onOpenComplete?: () => void;
 }
 
@@ -20,10 +22,12 @@ export function PalaceOpeningEnvelope({
   sealText = 'S & P',
   weddingTitle,
   coupleNames,
+  eventDate = '2027-01-31',
   onOpenComplete,
 }: PalaceOpeningEnvelopeProps) {
   const [envelopeState, setEnvelopeState] = useState<EnvelopeState>('closed');
   const shouldReduceMotion = useReducedMotion();
+  const dateParts = parseWeddingDateParts(eventDate);
 
   // If user prefers reduced motion, bypass the opening ceremony automatically
   useEffect(() => {
@@ -179,7 +183,7 @@ export function PalaceOpeningEnvelope({
                 transition={{ duration: 0.5, delay: 0.55 }}
                 className="text-[10px] sm:text-xs font-serif italic text-stone-600 mt-0.5"
               >
-                Save The Auspicious Date • December 2026
+                Save The Auspicious Date &bull; {dateParts.monthYear}
               </motion.p>
             </motion.div>
 

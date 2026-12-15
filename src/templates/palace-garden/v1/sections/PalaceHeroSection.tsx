@@ -10,6 +10,7 @@ import { PalaceMandalaScratchReveal } from '../components/PalaceMandalaScratchRe
 import type { PublicWeddingSnapshot } from '@/modules/publishing/domain/public-snapshot.schema';
 import { MOTION_EASINGS } from '@/lib/design-system/motion';
 import { assetUrl } from '@/lib/utils';
+import { parseWeddingDateParts } from '@/lib/date-utils';
 
 interface PalaceHeroSectionProps {
   content: PublicWeddingSnapshot;
@@ -17,6 +18,7 @@ interface PalaceHeroSectionProps {
 
 export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
   const coupleNames = `${content.couple.bride.fullName} & ${content.couple.groom.fullName}`;
+  const dateParts = parseWeddingDateParts(content.eventDate);
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -32,6 +34,7 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
         sealText={content.interactive?.envelopeSealText || 'S & P'}
         weddingTitle={content.weddingTitle}
         coupleNames={coupleNames}
+        eventDate={content.eventDate}
       />
 
       {/* 4. Central Content Area (Kept clean for supreme readability in the upper parchment zone) */}
@@ -113,8 +116,8 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
           className="w-full flex justify-center mt-1 sm:mt-2"
         >
           <PalaceMandalaScratchReveal
-            dateLine1="31 January"
-            dateLine2="2027"
+            dateLine1={dateParts.dateLine1}
+            dateLine2={dateParts.dateLine2}
             supportingText="The day we begin forever."
             foilTagline="A LITTLE SURPRISE AWAITS"
             foilInstructionLine1="Scratch to reveal"

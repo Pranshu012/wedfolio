@@ -16,7 +16,7 @@ describe('Public Wedding Snapshot Schema Validation', () => {
     assert.equal(parsed.slug, 'shreya-pranshu');
     assert.equal(parsed.couple.bride.fullName, 'Shreya');
     assert.equal(parsed.couple.groom.fullName, 'Pranshu');
-    assert.equal(parsed.eventDate, '2026-12-12');
+    assert.equal(parsed.eventDate, '2027-01-31');
     assert.equal(parsed.timezone, 'Asia/Kolkata');
   });
 

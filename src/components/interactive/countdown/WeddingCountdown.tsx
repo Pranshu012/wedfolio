@@ -2,23 +2,24 @@
 
 import React, { useState, useEffect, useSyncExternalStore } from 'react';
 import { Clock } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
+import {
+  computeTimeRemaining,
+  formatEventTime12h,
+  getTargetTimestampMs,
+  parseWeddingDateParts,
+  type TimeRemaining,
+} from '@/lib/date-utils';
+import { MOTION_EASINGS } from '@/lib/design-system/motion';
 
 const emptySubscribe = () => () => {};
 
 interface WeddingCountdownProps {
-  eventDate: string;        // "2026-12-12"
+  eventDate: string;        // "2027-01-31"
   eventStartTime?: string;  // "18:00"
   timezone?: string;        // "Asia/Kolkata"
   title?: string;
   variant?: 'royal' | 'palace';
-}
-
-interface TimeRemaining {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-  isPast: boolean;
 }
 
 export function WeddingCountdown({
@@ -40,44 +41,48 @@ export function WeddingCountdown({
     () => true,
     () => false
   );
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const calculateTime = () => {
-      const targetIso = `${eventDate}T${eventStartTime}:00`;
-      const targetTime = new Date(targetIso).getTime();
-      const now = new Date().getTime();
-      const difference = targetTime - now;
-
-      if (difference <= 0) {
-        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0, isPast: true });
-        return;
-      }
-
-      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((difference % (1000 * 60)) / 1000);
-
-      setTimeLeft({ days, hours, minutes, seconds, isPast: false });
+    const targetMs = getTargetTimestampMs(eventDate, eventStartTime, timezone);
+    const updateCountdown = () => {
+      setTimeLeft(computeTimeRemaining(targetMs, Date.now()));
     };
 
-    calculateTime();
-    const timer = setInterval(calculateTime, 1000);
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
     return () => clearInterval(timer);
   }, [eventDate, eventStartTime, timezone]);
 
   const isPalace = variant === 'palace';
+  const dateParts = parseWeddingDateParts(eventDate);
+  const formattedTime = formatEventTime12h(eventStartTime);
 
   return (
-    <section className="py-12 px-4 flex flex-col items-center justify-center text-center">
+    <motion.section
+      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.65, ease: MOTION_EASINGS.ceremonial }}
+      aria-label={title}
+      className="py-10 sm:py-12 px-4 flex flex-col items-center justify-center text-center"
+    >
       <div
-        className={`flex items-center gap-2 text-xs uppercase tracking-[0.3em] font-serif mb-2 ${
+        className={`flex items-center gap-2 text-xs uppercase tracking-[0.28em] font-serif font-semibold mb-1.5 ${
           isPalace ? 'text-[#C5A059]' : 'text-[#D4AF37]'
         }`}
       >
-        <Clock className="w-4 h-4" />
+        <Clock className="w-4 h-4 flex-shrink-0" />
         <span>{title}</span>
       </div>
+
+      <p
+        className={`text-xs sm:text-sm font-serif italic mb-6 ${
+          isPalace ? 'text-[#6B7C69]' : 'text-[#E0C097]'
+        }`}
+      >
+        {dateParts.fullDate} &bull; {formattedTime} IST
+      </p>
 
       {isClient && timeLeft.isPast ? (
         <div
@@ -103,16 +108,21 @@ export function WeddingCountdown({
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-4 gap-2 sm:gap-4 md:gap-6 max-w-xl w-full">
+        <div
+          role="timer"
+          aria-live="off"
+          aria-label={`${timeLeft.days} days, ${timeLeft.hours} hours, ${timeLeft.minutes} minutes, and ${timeLeft.seconds} seconds remaining until ${dateParts.fullDate}`}
+          className="grid grid-cols-4 gap-2 sm:gap-4 md:gap-6 max-w-xl w-full"
+        >
           {[
             { label: 'Days', value: isClient ? timeLeft.days : 0 },
             { label: 'Hours', value: isClient ? timeLeft.hours : 0 },
             { label: 'Minutes', value: isClient ? timeLeft.minutes : 0 },
             { label: 'Seconds', value: isClient ? timeLeft.seconds : 0 },
-          ].map((item, idx) => (
+          ].map((item) => (
             <div
-              key={idx}
-              className={`flex flex-col items-center justify-center p-3 sm:p-5 rounded-2xl shadow-lg relative overflow-hidden ${
+              key={item.label}
+              className={`flex flex-col items-center justify-center p-2.5 sm:p-5 rounded-2xl shadow-lg relative overflow-hidden ${
                 isPalace
                   ? 'bg-gradient-to-b from-[#FAF6EE] to-[#F5ECE0] border border-[#C5A059]/45 shadow-[0_8px_20px_rgba(74,14,23,0.06)]'
                   : 'bg-gradient-to-b from-[#5B0E2D] to-[#3B071C] border border-[#D4AF37]/50'
@@ -129,14 +139,14 @@ export function WeddingCountdown({
 
               <span
                 suppressHydrationWarning
-                className={`text-2xl sm:text-4xl md:text-5xl font-serif font-bold tracking-tight ${
+                className={`text-2xl sm:text-4xl md:text-5xl font-serif font-bold tracking-tight tabular-nums ${
                   isPalace ? 'text-[#4A0E17]' : 'text-[#FDFBF7]'
                 }`}
               >
                 {String(item.value).padStart(2, '0')}
               </span>
               <span
-                className={`text-[10px] sm:text-xs font-serif uppercase tracking-[0.2em] mt-1 font-medium ${
+                className={`text-[9px] sm:text-xs font-serif uppercase tracking-[0.16em] sm:tracking-[0.2em] mt-1 font-medium ${
                   isPalace ? 'text-[#6B7C69]' : 'text-[#D4AF37]'
                 }`}
               >
@@ -146,6 +156,6 @@ export function WeddingCountdown({
           ))}
         </div>
       )}
-    </section>
+    </motion.section>
   );
 }
