@@ -68,17 +68,17 @@ export function WeddingCountdown({
       className="py-10 sm:py-12 px-4 flex flex-col items-center justify-center text-center"
     >
       <div
-        className={`flex items-center gap-2 text-xs uppercase tracking-[0.28em] font-serif font-semibold mb-1.5 ${
-          isPalace ? 'text-[#B82358]' : 'text-[#D4AF37]'
+        className={`flex items-center gap-2 text-xs font-cinzel uppercase tracking-[0.28em] font-semibold mb-1.5 ${
+          isPalace ? 'text-[#721F37]' : 'text-[#D4AF37]'
         }`}
       >
-        <Clock className="w-4 h-4 flex-shrink-0" />
+        <Clock className={`w-4 h-4 flex-shrink-0 ${isPalace ? 'text-[#C5A052]' : ''}`} />
         <span>{title}</span>
       </div>
 
       <p
-        className={`text-xs sm:text-sm font-serif italic mb-6 ${
-          isPalace ? 'text-[#0E4D45] font-medium' : 'text-[#E0C097]'
+        className={`text-sm font-cormorant italic mb-6 ${
+          isPalace ? 'text-[#49352E] font-medium' : 'text-[#E0C097]'
         }`}
       >
         {dateParts.fullDate} &bull; {formattedTime} IST
@@ -88,20 +88,20 @@ export function WeddingCountdown({
         <div
           className={`p-6 rounded-2xl shadow-xl max-w-md ${
             isPalace
-              ? 'bg-[#FFFFFF] border border-[#EADBC8]'
+              ? 'bg-[#FFF6E9] border border-[#C5A052]/65'
               : 'bg-gradient-to-r from-[#5B0E2D] via-[#4A0B24] to-[#5B0E2D] border border-[#D4AF37]/50'
           }`}
         >
           <p
-            className={`text-xl md:text-2xl font-serif font-medium ${
-              isPalace ? 'text-[#8C1643]' : 'text-[#FDFBF7]'
+            className={`text-xl md:text-2xl font-cormorant font-semibold ${
+              isPalace ? 'text-[#54172C]' : 'text-[#FDFBF7]'
             }`}
           >
             ✦ The Celebrations Have Commenced ✦
           </p>
           <p
-            className={`text-xs font-serif italic mt-2 ${
-              isPalace ? 'text-[#4F383F]' : 'text-[#E0C097]'
+            className={`text-sm font-cormorant italic mt-2 ${
+              isPalace ? 'text-[#49352E]' : 'text-[#E0C097]'
             }`}
           >
             Thank you for sharing this celebration with us.
@@ -122,32 +122,32 @@ export function WeddingCountdown({
           ].map((item) => (
             <div
               key={item.label}
-              className={`flex flex-col items-center justify-center p-2.5 sm:p-5 rounded-2xl shadow-lg relative overflow-hidden ${
+              className={`flex flex-col items-center justify-center p-2.5 sm:p-5 rounded-xl relative overflow-hidden ${
                 isPalace
-                  ? 'bg-[#FFFFFF] border border-[#EADBC8] shadow-[0_10px_28px_rgba(140,22,67,0.07)]'
-                  : 'bg-gradient-to-b from-[#5B0E2D] to-[#3B071C] border border-[#D4AF37]/50'
+                  ? 'bg-[#FFFDF9] border border-[#C5A052]/55 shadow-[0_8px_24px_rgba(84,23,44,0.06)]'
+                  : 'bg-gradient-to-b from-[#5B0E2D] to-[#3B071C] border border-[#D4AF37]/50 shadow-lg'
               }`}
             >
-              {/* Gold & Rani Accent Top Bar */}
+              {/* Antique Gold Top Trim Hairline */}
               <div
-                className={`absolute top-0 inset-x-0 h-1 ${
+                className={`absolute top-0 inset-x-0 h-[2px] ${
                   isPalace
-                    ? 'bg-gradient-to-r from-[#B82358] via-[#D49E32] to-[#0E4D45]'
+                    ? 'bg-gradient-to-r from-[#E8D4A4] via-[#C5A052] to-[#E8D4A4]'
                     : 'bg-gradient-to-r from-[#D4AF37] via-[#F3D794] to-[#D4AF37]'
                 }`}
               />
 
               <span
                 suppressHydrationWarning
-                className={`text-2xl sm:text-4xl md:text-5xl font-serif font-bold tracking-tight tabular-nums ${
-                  isPalace ? 'text-[#8C1643]' : 'text-[#FDFBF7]'
+                className={`text-2xl sm:text-4xl md:text-5xl font-cormorant font-bold tracking-tight tabular-nums ${
+                  isPalace ? 'text-[#54172C]' : 'text-[#FDFBF7]'
                 }`}
               >
                 {String(item.value).padStart(2, '0')}
               </span>
               <span
-                className={`text-[9px] sm:text-xs font-serif uppercase tracking-[0.16em] sm:tracking-[0.2em] mt-1 font-semibold ${
-                  isPalace ? 'text-[#0E4D45]' : 'text-[#D4AF37]'
+                className={`text-[8.5px] sm:text-[10.5px] font-cinzel uppercase tracking-[0.16em] sm:tracking-[0.2em] mt-1 font-semibold ${
+                  isPalace ? 'text-[#A17C43]' : 'text-[#D4AF37]'
                 }`}
               >
                 {item.label}

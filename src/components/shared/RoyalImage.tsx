@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Sparkles } from 'lucide-react';
+import { assetUrl } from '@/lib/utils';
 
 interface RoyalAvatarProps {
   src?: string;
@@ -13,11 +13,19 @@ interface RoyalAvatarProps {
   themeVariant?: 'royal' | 'palace';
 }
 
+function resolveMediaSrc(src?: string): string | undefined {
+  if (!src) return undefined;
+  if (src.startsWith('http://') || src.startsWith('https://') || src.startsWith('data:')) {
+    return src;
+  }
+  return assetUrl(src);
+}
+
 export function RoyalAvatar({
   src,
   alt,
   fallbackLetter,
-  className = 'w-36 h-44 sm:w-44 sm:h-52',
+  className = 'w-44 h-56 sm:w-52 sm:h-64',
   roleTitle,
   shape = 'arch',
   themeVariant = 'royal',
@@ -25,54 +33,71 @@ export function RoyalAvatar({
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  const showFallback = !src || hasError;
+  const resolvedSrc = resolveMediaSrc(src);
+  const showFallback = !resolvedSrc || hasError;
 
-  const shapeClass = shape === 'arch' ? 'rounded-t-full rounded-b-2xl' : 'rounded-full';
+  const shapeClass = shape === 'arch' ? 'rounded-t-full rounded-b-xl' : 'rounded-full';
   const isRoyal = themeVariant === 'royal';
 
   return (
     <div
-      className={`relative ${shapeClass} p-1.5 shadow-[0_12px_30px_rgba(140,22,67,0.10)] overflow-hidden flex items-center justify-center transition-transform hover:scale-102 ${
+      className={`group relative ${shapeClass} p-1.5 overflow-hidden flex items-center justify-center transition-all duration-500 ${
         isRoyal
-          ? 'border border-[#D4AF37]/80 bg-gradient-to-b from-[#4A0B24] to-[#2B0514]'
-          : 'border border-[#D49E32]/70 bg-[#FFFFFF]'
+          ? 'border border-[#D4AF37]/80 bg-gradient-to-b from-[#4A0B24] to-[#2B0514] shadow-lg'
+          : 'border border-[#C5A052]/80 bg-[#FFFDF9] shadow-[0_14px_34px_rgba(84,23,44,0.09)] hover:shadow-[0_18px_42px_rgba(84,23,44,0.14)]'
       } ${className}`}
     >
-      {/* Inner Decorative Hairline */}
-      <div className={`absolute inset-1 border ${shapeClass} pointer-events-none z-10 ${
-        isRoyal ? 'border-[#F3D794]/30' : 'border-[#D49E32]/40'
-      }`} />
+      {/* Inner Delicate Gold Filigree Frame */}
+      <div
+        className={`absolute inset-1.5 border ${shapeClass} pointer-events-none z-10 ${
+          isRoyal ? 'border-[#F3D794]/30' : 'border-[#E8D4A4]/90'
+        }`}
+      />
 
       {!showFallback ? (
         <img
-          src={src}
+          src={resolvedSrc}
           alt={alt}
           onLoad={() => setIsLoaded(true)}
           onError={() => setHasError(true)}
-          className={`w-full h-full object-cover ${shapeClass} transition-all duration-700 ${
+          className={`w-full h-full object-cover ${shapeClass} transition-all duration-700 group-hover:scale-[1.03] ${
             isLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
           }`}
         />
       ) : null}
 
       {showFallback && (
-        <div className={`w-full h-full ${shapeClass} flex flex-col items-center justify-center p-4 text-center select-none ${
-          isRoyal
-            ? 'bg-gradient-to-b from-[#4A0B24] via-[#38061B] to-[#240310] text-[#FDFBF7]'
-            : 'bg-gradient-to-b from-[#FFFFFF] via-[#FFF9F2] to-[#FDF3EA] text-[#8C1643]'
-        }`}>
-          <span className={`text-4xl sm:text-5xl font-serif font-bold tracking-wider ${
-            isRoyal ? 'text-[#F3D794]' : 'text-[#8C1643]'
-          }`}>
+        <div
+          className={`w-full h-full ${shapeClass} flex flex-col items-center justify-center p-4 text-center select-none ${
+            isRoyal
+              ? 'bg-gradient-to-b from-[#4A0B24] via-[#38061B] to-[#240310] text-[#FDFBF7]'
+              : 'bg-gradient-to-b from-[#FFFDF9] via-[#FFF6E9] to-[#EDE0CE] text-[#721F37]'
+          }`}
+        >
+          <div
+            aria-hidden="true"
+            className={`w-8 h-px mb-3 ${isRoyal ? 'bg-[#D4AF37]/60' : 'bg-[#C5A052]/65'}`}
+          />
+          <span
+            className={`text-5xl sm:text-6xl font-cormorant font-semibold tracking-wider ${
+              isRoyal ? 'text-[#F3D794]' : 'text-[#721F37]'
+            }`}
+          >
             {fallbackLetter}
           </span>
           {roleTitle && (
-            <span className={`text-[9px] uppercase font-serif tracking-[0.2em] mt-2 line-clamp-1 font-semibold ${
-              isRoyal ? 'text-[#D4AF37]' : 'text-[#0E4D45]'
-            }`}>
+            <span
+              className={`text-[9px] uppercase font-cinzel tracking-[0.22em] mt-2 line-clamp-1 font-semibold ${
+                isRoyal ? 'text-[#D4AF37]' : 'text-[#A17C43]'
+              }`}
+            >
               {roleTitle}
             </span>
           )}
+          <div
+            aria-hidden="true"
+            className={`w-8 h-px mt-3 ${isRoyal ? 'bg-[#D4AF37]/60' : 'bg-[#C5A052]/65'}`}
+          />
         </div>
       )}
     </div>
@@ -86,6 +111,8 @@ interface RoyalGalleryImageProps {
   index: number;
   onClick?: () => void;
   themeVariant?: 'royal' | 'palace';
+  className?: string;
+  frameClassName?: string;
 }
 
 export function RoyalGalleryImage({
@@ -95,88 +122,107 @@ export function RoyalGalleryImage({
   index,
   onClick,
   themeVariant = 'royal',
+  className = '',
+  frameClassName = 'aspect-[4/5]',
 }: RoyalGalleryImageProps) {
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const isPalace = themeVariant === 'palace';
+  const resolvedSrc = resolveMediaSrc(src) || src;
+
+  const romanNumerals = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+  const numeral = romanNumerals[index] || String(index + 1);
 
   return (
-    <div
+    <figure
       onClick={onClick}
-      className={`group relative cursor-pointer overflow-hidden rounded-2xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${
+      className={`group relative flex flex-col cursor-pointer overflow-hidden rounded-xl transition-all duration-300 ${
         isPalace
-          ? 'border border-[#EADBC8] bg-[#FFFFFF] shadow-[0_8px_22px_rgba(140,22,67,0.06)] hover:border-[#B82358]/60'
+          ? 'border border-[#C5A052]/65 bg-[#FFFDF9] p-2 shadow-[0_10px_28px_rgba(84,23,44,0.06)] hover:border-[#C5A052] hover:shadow-[0_16px_36px_rgba(84,23,44,0.12)]'
           : 'border border-[#D4AF37]/50 bg-[#2B0514] shadow-md hover:border-[#D4AF37]'
-      }`}
+      } ${className}`}
     >
       <div
-        className={`aspect-[4/5] w-full overflow-hidden relative flex items-center justify-center ${
+        className={`w-full overflow-hidden relative flex items-center justify-center rounded-lg ${frameClassName} ${
           isPalace
-            ? 'bg-gradient-to-br from-[#FFFFFF] via-[#FFF9F2] to-[#FDF3EA]'
+            ? 'bg-gradient-to-br from-[#FFFDF9] via-[#FFF6E9] to-[#EDE0CE] border border-[#E8D4A4]/60'
             : 'bg-gradient-to-br from-[#4A0B24] via-[#5B0E2D] to-[#2B0514]'
         }`}
       >
-        {/* If image fails or loading, render refined placeholder card */}
         {hasError ? (
           <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center select-none">
             <div
-              className={`w-12 h-12 rounded-full border flex items-center justify-center mb-2 shadow-xs ${
+              className={`w-11 h-11 rounded-full border flex items-center justify-center mb-3 ${
                 isPalace
-                  ? 'border-[#C8922A]/75 bg-[#FFF9F2] text-[#B82358]'
+                  ? 'border-[#C5A052]/70 bg-[#FFF6E9] text-[#721F37]'
                   : 'border-[#D4AF37] bg-[#5B0E2D]/60 text-[#D4AF37]'
               }`}
             >
-              <Sparkles className={`w-5 h-5 ${isPalace ? 'text-[#B82358]' : 'text-[#F3D794]'}`} />
+              <span className="font-cinzel text-xs font-semibold tracking-wider">{numeral}</span>
             </div>
             <span
-              className={`text-xs font-serif uppercase tracking-[0.2em] font-semibold ${
-                isPalace ? 'text-[#0E4D45]' : 'text-[#D4AF37]'
+              className={`text-[10px] font-cinzel uppercase tracking-[0.24em] font-semibold ${
+                isPalace ? 'text-[#A17C43]' : 'text-[#D4AF37]'
               }`}
             >
-              Moments • {index + 1}
+              Chapter {numeral}
             </span>
-            <p
-              className={`text-sm font-serif italic mt-1 line-clamp-2 ${
-                isPalace ? 'text-[#8C1643]' : 'text-[#FDFBF7]'
-              }`}
-            >
-              {caption || 'A treasured memory in celebration'}
-            </p>
+            {caption && (
+              <p
+                className={`text-sm sm:text-base font-cormorant italic mt-1.5 line-clamp-2 max-w-[200px] ${
+                  isPalace ? 'text-[#721F37]' : 'text-[#FDFBF7]'
+                }`}
+              >
+                {caption}
+              </p>
+            )}
           </div>
         ) : (
           <img
-            src={src}
+            src={resolvedSrc}
             alt={alt}
             onLoad={() => setIsLoaded(true)}
             onError={() => setHasError(true)}
-            className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${
+            className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
               isLoaded ? 'opacity-100' : 'opacity-0'
             }`}
           />
         )}
 
-        {/* Hover Gradient Overlay */}
-        <div
-          className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-left pointer-events-none ${
-            isPalace
-              ? 'bg-gradient-to-t from-[#8C1643]/85 via-[#B82358]/30 to-transparent'
-              : 'bg-gradient-to-t from-[#1A040D]/90 via-[#4A0B24]/40 to-transparent'
-          }`}
-        >
-          <span
-            className={`text-xs font-serif uppercase tracking-wider font-semibold ${
-              isPalace ? 'text-[#F3D37A]' : 'text-[#F3D794]'
+        {/* Subtle Hover Tint Overlay on Loaded Images */}
+        {!hasError && (
+          <div
+            className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none ${
+              isPalace
+                ? 'bg-gradient-to-t from-[#54172C]/45 via-transparent to-transparent'
+                : 'bg-gradient-to-t from-[#1A040D]/75 via-transparent to-transparent'
             }`}
-          >
-            Photo {index + 1}
-          </span>
-          {caption && (
-            <p className="text-[#FDFBF7] text-sm font-serif line-clamp-2 mt-0.5">
-              {caption}
-            </p>
-          )}
-        </div>
+          />
+        )}
       </div>
-    </div>
+
+      {/* Editorial Caption Under Photograph */}
+      {isPalace ? (
+        caption && (
+          <figcaption className="px-2 pt-2.5 pb-1 flex items-center justify-between gap-2 text-left">
+            <span className="font-cormorant italic text-sm sm:text-[15px] text-[#49352E] line-clamp-1">
+              {caption}
+            </span>
+            <span className="font-cinzel text-[9px] tracking-[0.2em] text-[#A17C43] uppercase flex-shrink-0">
+              {numeral}
+            </span>
+          </figcaption>
+        )
+      ) : (
+        caption && (
+          <div className="absolute inset-x-0 bottom-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4 text-left pointer-events-none">
+            <span className="text-xs font-serif uppercase tracking-wider font-semibold text-[#F3D794]">
+              Photo {index + 1}
+            </span>
+            <p className="text-[#FDFBF7] text-sm font-serif line-clamp-2 mt-0.5">{caption}</p>
+          </div>
+        )
+      )}
+    </figure>
   );
 }

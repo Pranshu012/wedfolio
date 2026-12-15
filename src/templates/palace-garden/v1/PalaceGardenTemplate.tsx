@@ -3,7 +3,6 @@
 import React from 'react';
 import type { WeddingTemplateProps } from '@/modules/templates/domain/template-contract';
 import { ParchmentBackground } from './components/ParchmentBackground';
-import { FloatingPetals } from './components/FloatingPetals';
 import { PalaceHeroSection } from './sections/PalaceHeroSection';
 import { PalaceCountdownSection } from './sections/PalaceCountdownSection';
 import { PalaceStorySection } from './sections/PalaceStorySection';
@@ -20,53 +19,42 @@ export function PalaceGardenTemplate({ content, theme, isEditor = false }: Weddi
 
   return (
     <ParchmentBackground
-      className="antialiased selection:bg-[#B82358] selection:text-[#FFFFFF]"
+      className="antialiased selection:bg-[#721F37] selection:text-[#FFF6E9]"
       style={{
         fontFamily: theme.fontBody || 'Cormorant Garamond, serif',
       }}
     >
-      {/* Subtle Floating Festive Petals (respects prefers-reduced-motion) */}
-      <FloatingPetals />
-
-      {/* 1. Hero Opening (Sunlit Warm Alabaster #FFF9F2) */}
+      {/* 1. Hero Opening (Preserved Rajasthani Courtyard Backdrop & Burgundy Curtain Entrance) */}
       <PalaceHeroSection content={content} />
 
-      {/* 2. Wedding Countdown Band (Soft Blush Champagne #FDF3EA) */}
+      {/* 2. Wedding Countdown Transition Band (Warm Parchment & Gold) */}
       <PalaceCountdownSection
         eventDate={content.eventDate}
         eventStartTime={content.eventStartTime || '18:00'}
         timezone={content.timezone || 'Asia/Kolkata'}
       />
 
-      {/* 3. Welcome Note & Couple Introduction (Sunlit Alabaster #FFF9F2) */}
+      {/* 3. Couple Introduction & Invitation Note (Champagne Ivory #FFF6E9) */}
       <PalaceStorySection couple={content.couple} />
 
-      {/* 4. Family Introductions (Warm Petal Tint #FDF3EA) */}
-      <div className="border-t border-[#EADBC8] bg-[#FDF3EA]/70">
-        <PalaceFamilySection family={content.family} />
-      </div>
+      {/* 4. Family Section (Warm Sandstone #EDE0CE, Two Symmetrical Columns) */}
+      <PalaceFamilySection family={content.family} />
 
-      {/* 5. Wedding Celebrations / Event Timeline (Sunlit Alabaster #FFF9F2) */}
-      <div className="border-t border-[#EADBC8] bg-[#FFF9F2]">
-        <PalaceItinerarySection schedule={content.schedule} />
-      </div>
+      {/* 5. Wedding Celebrations / Event Timeline (Rich Deep Burgundy #54172C Centerpiece) */}
+      <PalaceItinerarySection schedule={content.schedule} />
 
-      {/* 6. Photo Gallery (Warm Petal Tint #FDF3EA) */}
-      <div className="border-t border-[#EADBC8] bg-[#FDF3EA]/65">
-        <PalaceGallerySection items={content.gallery} />
-      </div>
+      {/* 6. Photo Gallery (Champagne Ivory #FFF6E9, Editorial Masonry) */}
+      <PalaceGallerySection items={content.gallery} />
 
-      {/* 7. Venue & Google Maps (Sunlit Alabaster #FFF9F2) */}
+      {/* 7. Venue & Framed Google Maps (Warm Sandstone #EDE0CE) */}
       {content.isVenueEnabled && content.venue && (
-        <div className="border-t border-[#EADBC8] bg-[#FFF9F2]">
-          <PalaceVenueSection
-            venue={content.venue}
-            isEnabled={content.isVenueEnabled}
-          />
-        </div>
+        <PalaceVenueSection
+          venue={content.venue}
+          isEnabled={content.isVenueEnabled}
+        />
       )}
 
-      {/* 8. Palace Garden Footer with Pavilions & Blessing */}
+      {/* 8. Deep Burgundy Palace Arch Footer */}
       <PalaceFooterSection coupleNames={coupleNames} />
 
       {/* 9. Floating Background Audio Player (Explicit Playback) */}

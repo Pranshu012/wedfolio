@@ -12,11 +12,11 @@ interface ParchmentBackgroundProps {
 export function ParchmentBackground({ children, className = '', style }: ParchmentBackgroundProps) {
   return (
     <div
-      className={`relative min-h-screen bg-[#FFF9F2] text-[#3A2329] ${className}`}
+      className={`relative min-h-screen bg-[#FFF6E9] text-[#49352E] ${className}`}
       style={{
         backgroundImage: `
-          radial-gradient(circle at 50% 0%, rgba(255, 253, 249, 0.8) 0%, transparent 70%),
-          radial-gradient(circle at 50% 100%, rgba(234, 219, 200, 0.25) 0%, transparent 60%),
+          radial-gradient(circle at 50% 0%, rgba(255, 249, 239, 0.8) 0%, transparent 70%),
+          radial-gradient(circle at 50% 100%, rgba(237, 224, 206, 0.3) 0%, transparent 60%),
           url('${assetUrl('/themes/palace-garden/vintage-parchment-texture.jpg')}')
         `,
         backgroundRepeat: 'repeat',
@@ -24,11 +24,11 @@ export function ParchmentBackground({ children, className = '', style }: Parchme
         ...style,
       }}
     >
-      {/* Subtle Sunlit Ivory Edge Glow */}
+      {/* Subtle Champagne & Gold Edge Glow */}
       <div
         className="pointer-events-none fixed inset-0 z-0 opacity-20"
         style={{
-          boxShadow: 'inset 0 0 120px 30px rgba(200, 146, 42, 0.12)',
+          boxShadow: 'inset 0 0 120px 30px rgba(197, 160, 82, 0.14)',
         }}
       />
       <div className="relative z-10">

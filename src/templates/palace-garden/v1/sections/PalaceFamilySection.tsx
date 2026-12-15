@@ -1,127 +1,176 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import type { PublicFamilyMember } from '@/modules/publishing/domain/public-snapshot.schema';
 import { SectionDivider } from '../components/SectionDivider';
+import { CornerFloralMotif, RoyalPaperTexture } from '../components/RoyalArchMotifs';
 import { MOTION_EASINGS, getHeadingVariants } from '@/lib/design-system/motion';
 
 interface PalaceFamilySectionProps {
   family: PublicFamilyMember[];
 }
 
+function isParentRelation(relation: string): boolean {
+  const lower = relation.toLowerCase();
+  return lower.includes('parent') || lower.includes('mother') || lower.includes('father');
+}
+
+function FamilyColumnPanel({
+  heading,
+  members,
+}: {
+  heading: string;
+  members: PublicFamilyMember[];
+}) {
+  const sortedMembers = useMemo(
+    () => [...members].sort((a, b) => Number(isParentRelation(b.relation)) - Number(isParentRelation(a.relation))),
+    [members]
+  );
+
+  return (
+    <div className="relative p-7 sm:p-10 rounded-xl bg-[#FFF6E9] border border-[#C5A052]/65 shadow-[0_14px_34px_rgba(73,53,46,0.08)] overflow-hidden">
+      {/* Inner Pale-Gold Hairline & Delicate Corner Motifs */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-2.5 border border-[#E8D4A4]/75 rounded-lg"
+      />
+      <CornerFloralMotif className="absolute top-3 left-3 w-8 h-8 opacity-75" />
+      <CornerFloralMotif className="absolute top-3 right-3 w-8 h-8 opacity-75" flip />
+
+      <div className="relative z-10 text-center">
+        <span className="font-cinzel text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-[#A17C43] font-semibold">
+          With Blessings Of
+        </span>
+        <h3 className="font-cormorant text-2xl sm:text-3xl font-bold text-[#721F37] mt-1">
+          {heading}
+        </h3>
+        <div
+          aria-hidden="true"
+          className="w-16 h-px bg-gradient-to-r from-transparent via-[#C5A052]/75 to-transparent mx-auto my-5"
+        />
+
+        <div className="space-y-6">
+          {sortedMembers.map((member, idx) => {
+            const isParent = isParentRelation(member.relation);
+            return (
+              <div key={member.name + member.relation + idx} className="flex flex-col items-center">
+                {idx > 0 && (
+                  <div
+                    aria-hidden="true"
+                    className="flex items-center justify-center gap-2.5 w-32 mb-5 opacity-75"
+                  >
+                    <span className="flex-1 h-px bg-[#C5A052]/45" />
+                    <span className="text-[9px] text-[#C5A052]">✦</span>
+                    <span className="flex-1 h-px bg-[#C5A052]/45" />
+                  </div>
+                )}
+
+                <span
+                  className={`font-montserrat uppercase tracking-[0.2em] ${
+                    isParent
+                      ? 'text-[9.5px] sm:text-[10px] text-[#A17C43] font-semibold'
+                      : 'text-[8.5px] sm:text-[9.5px] text-[#49352E]/80 font-medium'
+                  }`}
+                >
+                  {member.relation}
+                </span>
+
+                <p
+                  className={`font-cormorant tracking-wide mt-1 ${
+                    isParent
+                      ? 'text-2xl sm:text-[27px] font-bold text-[#54172C] leading-snug'
+                      : 'text-xl sm:text-2xl font-semibold text-[#721F37] leading-snug'
+                  }`}
+                >
+                  {member.name}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
   const [activeSide, setActiveSide] = useState<'all' | 'bride' | 'groom'>('all');
   const shouldReduceMotion = useReducedMotion();
 
-  const filteredMembers =
-    activeSide === 'all'
-      ? family
-      : family.filter((member) => member.side === activeSide);
+  const brideMembers = useMemo(() => family.filter((m) => m.side === 'bride'), [family]);
+  const groomMembers = useMemo(() => family.filter((m) => m.side === 'groom'), [family]);
 
   return (
-    <section className="py-14 sm:py-20 px-4 md:px-8 max-w-5xl mx-auto">
-      {/* Section Heading */}
-      <motion.div
-        className="text-center mb-10 sm:mb-14"
-        variants={getHeadingVariants(!!shouldReduceMotion)}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.3 }}
-      >
-        <span className="text-[#B82358] text-xs font-serif uppercase tracking-[0.3em] font-semibold">
-          With Gratitude
-        </span>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#8C1643] font-medium mt-1">
-          The Families
-        </h2>
-        <SectionDivider />
+    <section className="relative py-20 sm:py-24 px-4 md:px-8 bg-[#EDE0CE] border-t border-[#C5A052]/35 overflow-hidden">
+      <RoyalPaperTexture opacity={0.14} />
 
-        {/* Filter Pills (Vibrant Royal Rani for Active State) */}
-        <div className="flex items-center justify-center gap-2 mt-6">
-          <button
-            onClick={() => setActiveSide('all')}
-            className={`px-4 py-1.5 rounded-full text-xs font-serif uppercase tracking-wider font-semibold transition-all cursor-pointer ${
-              activeSide === 'all'
-                ? 'bg-gradient-to-r from-[#C92C65] to-[#B82358] text-[#FFFFFF] shadow-[0_4px_14px_rgba(184,35,88,0.28)]'
-                : 'bg-[#FFFFFF] text-[#4F383F] hover:border-[#B82358]/50 hover:text-[#8C1643] border border-[#EADBC8]'
+      <div className="relative z-10 max-w-5xl mx-auto">
+        {/* Section Heading */}
+        <motion.div
+          className="text-center mb-12 sm:mb-14"
+          variants={getHeadingVariants(!!shouldReduceMotion)}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+        >
+          <span className="font-cinzel text-[11px] uppercase tracking-[0.3em] text-[#A17C43] font-semibold">
+            With Gratitude
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-cormorant text-[#54172C] font-semibold mt-1.5">
+            The Families
+          </h2>
+          <SectionDivider />
+
+          {/* Preserved Interactive Filter Controls in Royal Burgundy & Antique Gold */}
+          <div className="flex flex-wrap items-center justify-center gap-2.5 mt-6">
+            {(
+              [
+                { key: 'all', label: 'Both Families' },
+                { key: 'bride', label: "Bride's Family" },
+                { key: 'groom', label: "Groom's Family" },
+              ] as const
+            ).map((tab) => {
+              const active = activeSide === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setActiveSide(tab.key)}
+                  className={`px-4 py-1.5 rounded-full font-montserrat text-[10px] sm:text-[11px] uppercase tracking-[0.16em] font-semibold transition-all cursor-pointer border ${
+                    active
+                      ? 'bg-[#54172C] text-[#FFF6E9] border-[#C5A052]/80 shadow-[0_6px_16px_rgba(84,23,44,0.24)]'
+                      : 'bg-[#FFF6E9]/85 text-[#49352E] border-[#C5A052]/45 hover:border-[#721F37]/60 hover:text-[#721F37]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        </motion.div>
+
+        {/* Two Symmetrical Royal Family Columns */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeSide}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.4, ease: MOTION_EASINGS.ceremonial }}
+            className={`grid gap-6 sm:gap-8 ${
+              activeSide === 'all' ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 max-w-xl mx-auto'
             }`}
           >
-            All
-          </button>
-          <button
-            onClick={() => setActiveSide('bride')}
-            className={`px-4 py-1.5 rounded-full text-xs font-serif uppercase tracking-wider font-semibold transition-all cursor-pointer ${
-              activeSide === 'bride'
-                ? 'bg-gradient-to-r from-[#C92C65] to-[#B82358] text-[#FFFFFF] shadow-[0_4px_14px_rgba(184,35,88,0.28)]'
-                : 'bg-[#FFFFFF] text-[#4F383F] hover:border-[#B82358]/50 hover:text-[#8C1643] border border-[#EADBC8]'
-            }`}
-          >
-            Bride&apos;s Side
-          </button>
-          <button
-            onClick={() => setActiveSide('groom')}
-            className={`px-4 py-1.5 rounded-full text-xs font-serif uppercase tracking-wider font-semibold transition-all cursor-pointer ${
-              activeSide === 'groom'
-                ? 'bg-gradient-to-r from-[#C92C65] to-[#B82358] text-[#FFFFFF] shadow-[0_4px_14px_rgba(184,35,88,0.28)]'
-                : 'bg-[#FFFFFF] text-[#4F383F] hover:border-[#B82358]/50 hover:text-[#8C1643] border border-[#EADBC8]'
-            }`}
-          >
-            Groom&apos;s Side
-          </button>
-        </div>
-      </motion.div>
-
-      {/* Family Cards Grid */}
-      <motion.div
-        layout
-        className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"
-      >
-        <AnimatePresence mode="popLayout">
-          {filteredMembers.map((member, idx) => (
-            <motion.div
-              layout
-              key={member.name + member.relation + idx}
-              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 15 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 10 }}
-              transition={{
-                duration: shouldReduceMotion ? 0.01 : 0.45,
-                ease: MOTION_EASINGS.ceremonial,
-              }}
-              whileHover={shouldReduceMotion ? undefined : { y: -4, transition: { duration: 0.22 } }}
-              className="p-6 sm:p-7 rounded-2xl bg-[#FFFFFF] border border-[#EADBC8] shadow-[0_6px_20px_rgba(58,35,41,0.05)] hover:shadow-[0_12px_30px_rgba(140,22,67,0.09)] flex flex-col justify-between transition-shadow relative overflow-hidden"
-            >
-              {/* Subtle Celebration Gold corner hairlines */}
-              <div className="absolute top-0 right-0 w-7 h-7 pointer-events-none opacity-55 border-t border-r border-[#C8922A] rounded-tr-2xl" />
-              <div className="absolute bottom-0 left-0 w-7 h-7 pointer-events-none opacity-55 border-b border-l border-[#C8922A] rounded-bl-2xl" />
-
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-xs uppercase tracking-widest text-[#0E4D45] font-serif font-bold">
-                    {member.relation}
-                  </span>
-                  <span
-                    className={`text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FDF3EA] border border-[#EADBC8] font-serif font-semibold ${
-                      member.side === 'bride' ? 'text-[#B82358]' : 'text-[#0E4D45]'
-                    }`}
-                  >
-                    {member.side === 'bride' ? "Bride's Side" : "Groom's Side"}
-                  </span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#8C1643]">
-                  {member.name}
-                </h3>
-                {member.blessingMessage && (
-                  <p className="text-sm font-serif italic text-[#4F383F] mt-3 leading-relaxed">
-                    &ldquo;{member.blessingMessage}&rdquo;
-                  </p>
-                )}
-              </div>
-            </motion.div>
-          ))}
+            {(activeSide === 'all' || activeSide === 'bride') && brideMembers.length > 0 && (
+              <FamilyColumnPanel heading="Bride's Family" members={brideMembers} />
+            )}
+            {(activeSide === 'all' || activeSide === 'groom') && groomMembers.length > 0 && (
+              <FamilyColumnPanel heading="Groom's Family" members={groomMembers} />
+            )}
+          </motion.div>
         </AnimatePresence>
-      </motion.div>
+      </div>
     </section>
   );
 }

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { WeddingCountdown } from '@/components/interactive/countdown/WeddingCountdown';
+import { RoyalPaperTexture } from '../components/RoyalArchMotifs';
 
 interface PalaceCountdownSectionProps {
   eventDate: string;
@@ -15,8 +16,9 @@ export function PalaceCountdownSection({
   timezone = 'Asia/Kolkata',
 }: PalaceCountdownSectionProps) {
   return (
-    <section className="relative py-10 px-4 bg-gradient-to-b from-[#FFF9F2] via-[#FDF0E6] to-[#FFF9F2] border-y border-[#EADBC8]">
-      <div className="max-w-4xl mx-auto text-center">
+    <section className="relative py-12 sm:py-14 px-4 bg-gradient-to-b from-[#FFF6E9] via-[#F4E7D5] to-[#FFF6E9] border-y border-[#C5A052]/35 overflow-hidden">
+      <RoyalPaperTexture opacity={0.12} />
+      <div className="relative z-10 max-w-4xl mx-auto text-center">
         <WeddingCountdown
           eventDate={eventDate}
           eventStartTime={eventStartTime}
