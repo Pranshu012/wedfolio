@@ -14,11 +14,14 @@ interface PalaceOpeningEnvelopeProps {
   onOpenComplete?: () => void;
 }
 
-type CurtainState = 'closed' | 'parting-green' | 'parting-silk' | 'dismissed';
+type CurtainState = 'closed' | 'parting' | 'dismissed';
+
+/** Smooth draw curve: gentle start off the seam, unhurried steady sweep, soft cushioned rest */
+const CURTAIN_DRAW_EASE: [number, number, number, number] = [0.42, 0.05, 0.22, 1];
 
 /**
  * Repeatable botanical sage-leaf & vine artwork overlaid onto each green curtain door,
- * giving the embossed foliage texture seen in the opening gate ceremony across all viewports.
+ * gathering naturally with the fabric pleats across all viewports.
  */
 function BotanicalCurtainPanelArtwork({
   side,
@@ -42,9 +45,7 @@ function BotanicalCurtainPanelArtwork({
           patternUnits="userSpaceOnUse"
           patternTransform={side === 'right' ? 'scale(-1, 1)' : undefined}
         >
-          {/* Soft embossed olive-sage leaves and branching twigs */}
           <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-            {/* Main sweeping diagonal stem */}
             <path
               d="M 18 250 C 48 190, 96 140, 146 82 C 168 56, 190 32, 212 10"
               stroke="#3F4F32"
@@ -57,8 +58,6 @@ function BotanicalCurtainPanelArtwork({
               strokeOpacity="0.22"
               strokeWidth="1"
             />
-
-            {/* Secondary branching twigs */}
             <path
               d="M 62 192 C 38 164, 24 136, 14 102"
               stroke="#3F4F32"
@@ -77,8 +76,6 @@ function BotanicalCurtainPanelArtwork({
               strokeOpacity="0.22"
               strokeWidth="1.2"
             />
-
-            {/* Sculpted leaf clusters with subtle highlight & shadow fill */}
             <path
               d="M 62 192 C 42 186, 28 198, 26 214 C 44 214, 58 204, 62 192 Z"
               fill="#455537"
@@ -151,7 +148,6 @@ function BotanicalCurtainPanelArtwork({
               strokeOpacity="0.18"
               strokeWidth="0.8"
             />
-            {/* Delicate antique-gold botanical berries / buds */}
             <circle cx="75" cy="126" r="2.2" fill="#D49E32" fillOpacity="0.28" />
             <circle cx="164" cy="96" r="2" fill="#D49E32" fillOpacity="0.26" />
             <circle cx="38" cy="76" r="1.8" fill="#D49E32" fillOpacity="0.24" />
@@ -165,11 +161,10 @@ function BotanicalCurtainPanelArtwork({
 }
 
 /**
- * PalaceOpeningEnvelope — Responsive Two-Stage Slow Ceremonial Curtain Reveal.
- * Adapts seamlessly from 360px portrait mobile to 1920px+ landscape desktop:
- * - Portrait viewports use 2:3 silk tieback drapes + transparent fringed crown valance.
- * - Landscape PC/laptop viewports use native 16:9 widescreen silk stage curtains
- *   so tiebacks, pleats, and scalloped swags remain completely uncropped.
+ * PalaceOpeningEnvelope — Synchronized Fabric-Gather Two-Stage Curtain Reveal.
+ * Both botanical green curtains and inner champagne silk curtains draw open at the same
+ * unhurried pace (2.35s) with minimal overlap lag (0.65s), compressing pleats (`scaleX`)
+ * and swaying softly from the top curtain track (`skewX`) like drawn theatre fabric.
  */
 export function PalaceOpeningEnvelope({
   sealText = 'S & P',
@@ -179,26 +174,27 @@ export function PalaceOpeningEnvelope({
   const [curtainState, setCurtainState] = useState<CurtainState>('closed');
   const shouldReduceMotion = useReducedMotion();
   const uid = useId().replace(/:/g, '');
-  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const finishTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const clearTimers = useCallback(() => {
-    timersRef.current.forEach((id) => clearTimeout(id));
-    timersRef.current = [];
+  const clearTimer = useCallback(() => {
+    if (finishTimerRef.current) {
+      clearTimeout(finishTimerRef.current);
+      finishTimerRef.current = null;
+    }
   }, []);
 
-  // Cleanup timers on unmount
   useEffect(() => {
-    return () => clearTimers();
-  }, [clearTimers]);
+    return () => clearTimer();
+  }, [clearTimer]);
 
-  // If user prefers reduced motion, bypass the opening curtain ceremony automatically
+  // Bypass opening curtains cleanly when user prefers reduced motion
   useEffect(() => {
     if (shouldReduceMotion) {
       onOpenComplete?.();
     }
   }, [shouldReduceMotion, onOpenComplete]);
 
-  // Lock background page scroll while curtains are covering the viewport
+  // Lock page scroll while curtain overlay covers the screen
   useEffect(() => {
     if (curtainState === 'dismissed' || shouldReduceMotion) return;
     const prevOverflow = document.body.style.overflow;
@@ -208,37 +204,25 @@ export function PalaceOpeningEnvelope({
     };
   }, [curtainState, shouldReduceMotion]);
 
-  // Dismiss overlay immediately on skip
   const handleSkip = useCallback(() => {
     if (curtainState === 'dismissed') return;
-    clearTimers();
+    clearTimer();
     setCurtainState('dismissed');
     onOpenComplete?.();
-  }, [curtainState, clearTimers, onOpenComplete]);
+  }, [curtainState, clearTimer, onOpenComplete]);
 
-  // Slow, ceremonial 2-stage curtain parting (~5.15s total)
   const handleOpen = useCallback(() => {
     if (curtainState !== 'closed') return;
-    clearTimers();
+    clearTimer();
+    setCurtainState('parting');
 
-    // Stage 1: Crest fades & green botanical doors slowly sweep apart
-    setCurtainState('parting-green');
-
-    // Stage 2: After botanical doors clear the center, champagne silk curtains sweep open
-    const silkTimer = setTimeout(() => {
-      setCurtainState('parting-silk');
-    }, 2200);
-
-    // Stage 3: Unmount overlay cleanly once champagne drapes clear
-    const finishTimer = setTimeout(() => {
+    // Both curtains finish in locked rhythm (~3.3s total)
+    finishTimerRef.current = setTimeout(() => {
       setCurtainState('dismissed');
       onOpenComplete?.();
-    }, 5150);
+    }, 3300);
+  }, [curtainState, clearTimer, onOpenComplete]);
 
-    timersRef.current.push(silkTimer, finishTimer);
-  }, [curtainState, clearTimers, onOpenComplete]);
-
-  // Keyboard support (Enter/Space opens curtains, Escape skips)
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
@@ -249,8 +233,7 @@ export function PalaceOpeningEnvelope({
     }
   };
 
-  const isGreenParting = curtainState === 'parting-green' || curtainState === 'parting-silk';
-  const isSilkParting = curtainState === 'parting-silk';
+  const isParting = curtainState === 'parting';
 
   return (
     <AnimatePresence>
@@ -259,109 +242,120 @@ export function PalaceOpeningEnvelope({
           key="palace-curtain-gate"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.65, ease: MOTION_EASINGS.ceremonial }}
+          transition={{ duration: 0.45, ease: MOTION_EASINGS.ceremonial }}
           className="fixed inset-0 z-50 h-[100dvh] w-full overflow-hidden select-none"
           role="dialog"
           aria-modal="true"
           aria-label="Wedding Invitation Grand Curtain Entrance"
         >
           {/* ==============================================================
-              STAGE 2 (Inner Layer): Royal Champagne Satin Draped Curtain
-              Responsive Portrait (<1:1) & Landscape (>=1:1 PC) Pairing
+              STAGE 2 (Inner Layer): Royal Champagne Silk Curtains
+              Starts 0.65s after Green Curtain in synchronized 2.35s draw
              ============================================================== */}
           <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-            {/* Soft warm cream inner backdrop veil during initial reveal */}
+            {/* Soft backlit ivory mist that dissolves smoothly as silk parts */}
             <motion.div
-              initial={{ opacity: 0.85 }}
-              animate={isSilkParting ? { opacity: 0 } : { opacity: 0.85 }}
+              initial={{ opacity: 0.55 }}
+              animate={isParting ? { opacity: 0 } : { opacity: 0.55 }}
               transition={{
                 duration: 2.1,
-                delay: isSilkParting ? 0.35 : 0,
-                ease: MOTION_EASINGS.ceremonial,
+                delay: isParting ? 0.95 : 0,
+                ease: CURTAIN_DRAW_EASE,
               }}
               aria-hidden="true"
-              className="absolute inset-0 bg-[#FFF9F2]/40"
+              className="absolute inset-0 bg-[#FFF9F2]"
             />
 
-            {/* Left Half of Champagne Satin Tieback Curtain */}
+            {/* Left Half of Champagne Satin Curtain (Top-Left Pinned Drape Gather) */}
             <motion.div
-              initial={{ x: '0%', opacity: 1 }}
+              initial={{ x: '0%', scaleX: 1, skewX: 0, opacity: 1 }}
               animate={
-                isSilkParting
-                  ? { x: '-104%', opacity: [1, 1, 0] }
-                  : { x: '0%', opacity: 1 }
+                isParting
+                  ? {
+                      x: ['0%', '-10%', '-48%', '-102%'],
+                      scaleX: [1, 0.76, 0.46, 0.26],
+                      skewX: [0, 3.2, 2.0, 0],
+                      opacity: [1, 1, 0.9, 0],
+                    }
+                  : { x: '0%', scaleX: 1, skewX: 0, opacity: 1 }
               }
               transition={{
-                duration: 2.6,
-                ease: MOTION_EASINGS.ceremonial,
+                duration: 2.35,
+                delay: isParting ? 0.75 : 0,
+                ease: CURTAIN_DRAW_EASE,
               }}
+              style={{ transformOrigin: 'top left' }}
               aria-hidden="true"
-              className="absolute left-0 top-0 bottom-0 w-1/2 overflow-hidden shadow-[14px_0_42px_rgba(58,35,41,0.16)] will-change-transform"
+              className="absolute left-0 top-0 bottom-0 w-[calc(50%+1px)] overflow-hidden shadow-[14px_0_40px_rgba(58,35,41,0.18)] will-change-transform"
             >
-              {/* Portrait mobile image (2:3) */}
               <img
                 src={assetUrl('/themes/palace-garden/champagne-curtain.jpg')}
                 alt=""
                 style={{ width: '200%', height: '100%', maxWidth: 'none' }}
                 className="curtain-portrait-only absolute top-0 left-0 object-cover object-center"
               />
-              {/* Widescreen PC/laptop image (16:9) */}
               <img
                 src={assetUrl('/themes/palace-garden/champagne-curtain-desktop.jpg')}
                 alt=""
                 style={{ width: '200%', height: '100%', maxWidth: 'none' }}
                 className="curtain-landscape-only absolute top-0 left-0 object-cover object-center"
               />
-              {/* Soft warm gold sheen along parting seam */}
-              <div className="absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-[#FFF9F2]/25 to-transparent" />
+              {/* Soft gathered fold shadow along parting inner edge */}
+              <div className="absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-[#3A2329]/12 via-[#FFF9F2]/15 to-transparent" />
             </motion.div>
 
-            {/* Right Half of Champagne Satin Tieback Curtain */}
+            {/* Right Half of Champagne Satin Curtain (Top-Right Pinned Drape Gather) */}
             <motion.div
-              initial={{ x: '0%', opacity: 1 }}
+              initial={{ x: '0%', scaleX: 1, skewX: 0, opacity: 1 }}
               animate={
-                isSilkParting
-                  ? { x: '104%', opacity: [1, 1, 0] }
-                  : { x: '0%', opacity: 1 }
+                isParting
+                  ? {
+                      x: ['0%', '10%', '48%', '102%'],
+                      scaleX: [1, 0.76, 0.46, 0.26],
+                      skewX: [0, -3.2, -2.0, 0],
+                      opacity: [1, 1, 0.9, 0],
+                    }
+                  : { x: '0%', scaleX: 1, skewX: 0, opacity: 1 }
               }
               transition={{
-                duration: 2.6,
-                ease: MOTION_EASINGS.ceremonial,
+                duration: 2.35,
+                delay: isParting ? 0.75 : 0,
+                ease: CURTAIN_DRAW_EASE,
               }}
+              style={{ transformOrigin: 'top right' }}
               aria-hidden="true"
-              className="absolute right-0 top-0 bottom-0 w-1/2 overflow-hidden shadow-[-14px_0_42px_rgba(58,35,41,0.16)] will-change-transform"
+              className="absolute right-0 top-0 bottom-0 w-[calc(50%+1px)] overflow-hidden shadow-[-14px_0_40px_rgba(58,35,41,0.18)] will-change-transform"
             >
-              {/* Portrait mobile image (2:3) */}
               <img
                 src={assetUrl('/themes/palace-garden/champagne-curtain.jpg')}
                 alt=""
                 style={{ width: '200%', height: '100%', maxWidth: 'none' }}
                 className="curtain-portrait-only absolute top-0 right-0 object-cover object-center"
               />
-              {/* Widescreen PC/laptop image (16:9) */}
               <img
                 src={assetUrl('/themes/palace-garden/champagne-curtain-desktop.jpg')}
                 alt=""
                 style={{ width: '200%', height: '100%', maxWidth: 'none' }}
                 className="curtain-landscape-only absolute top-0 right-0 object-cover object-center"
               />
-              {/* Soft warm gold sheen along parting seam */}
-              <div className="absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-[#FFF9F2]/25 to-transparent" />
+              {/* Soft gathered fold shadow along parting inner edge */}
+              <div className="absolute left-0 top-0 bottom-0 w-10 bg-gradient-to-r from-[#3A2329]/12 via-[#FFF9F2]/15 to-transparent" />
             </motion.div>
 
-            {/* Portrait Top Crown Pelmet (matches 2:3 mobile curtain seamlessly without cropping) */}
+            {/* Portrait Top Crown Pelmet: gracefully lifts as curtains part */}
             <motion.div
-              initial={{ y: '0%', opacity: 1 }}
+              initial={{ y: '0%', scaleY: 1, opacity: 1 }}
               animate={
-                isSilkParting
-                  ? { y: '-105%', opacity: 0 }
-                  : { y: '0%', opacity: 1 }
+                isParting
+                  ? { y: '-102%', scaleY: 0.88, opacity: 0 }
+                  : { y: '0%', scaleY: 1, opacity: 1 }
               }
               transition={{
-                duration: 2.25,
-                delay: isSilkParting ? 0.35 : 0,
-                ease: MOTION_EASINGS.ceremonial,
+                duration: 1.95,
+                delay: isParting ? 1.15 : 0,
+                ease: CURTAIN_DRAW_EASE,
               }}
+              style={{ transformOrigin: 'top center' }}
               aria-hidden="true"
               className="curtain-portrait-only absolute top-0 inset-x-0 z-10 pointer-events-none"
             >
@@ -374,24 +368,34 @@ export function PalaceOpeningEnvelope({
           </div>
 
           {/* ==============================================================
-              STAGE 1 (Outer Layer): Textured Sage-Olive Botanical Doors
+              STAGE 1 (Outer Layer): Sage-Olive Botanical Fabric Curtains
+              Top-pinned drape compression (scaleX) & trailing hem sway (skewX)
              ============================================================== */}
-          {/* Left Botanical Door */}
+          {/* Left Botanical Curtain */}
           <motion.div
-            initial={{ x: '0%' }}
-            animate={isGreenParting ? { x: '-104%' } : { x: '0%' }}
+            initial={{ x: '0%', scaleX: 1, skewX: 0 }}
+            animate={
+              isParting
+                ? {
+                    x: ['0%', '-10%', '-48%', '-102%'],
+                    scaleX: [1, 0.74, 0.44, 0.24],
+                    skewX: [0, 3.8, 2.2, 0],
+                  }
+                : { x: '0%', scaleX: 1, skewX: 0 }
+            }
             transition={{
-              duration: 2.4,
-              delay: isGreenParting ? 0.25 : 0,
-              ease: MOTION_EASINGS.ceremonial,
+              duration: 2.35,
+              delay: isParting ? 0.14 : 0,
+              ease: CURTAIN_DRAW_EASE,
             }}
-            className="absolute left-0 top-0 bottom-0 w-[calc(50%+1px)] overflow-hidden z-20 shadow-[10px_0_38px_rgba(24,33,19,0.34)] will-change-transform"
+            className="absolute left-0 top-0 bottom-0 w-[calc(50%+1px)] overflow-hidden z-20 shadow-[12px_0_40px_rgba(24,33,19,0.36)] will-change-transform"
             style={{
+              transformOrigin: 'top left',
               background:
-                'repeating-linear-gradient(90deg, #526344 0px, #637552 24px, #70835F 44px, #576948 68px, #687A57 92px)',
+                'repeating-linear-gradient(90deg, #4B5B3E 0px, #637552 18px, #778A65 34px, #526444 54px, #687A57 74px, #4B5B3E 92px)',
             }}
           >
-            {/* Subtle vertical sheen overlay for silk depth */}
+            {/* Dynamic silk fold shading overlay */}
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
@@ -403,26 +407,36 @@ export function PalaceOpeningEnvelope({
 
             {/* Subtle inset antique-gold architectural border */}
             <div className="absolute inset-y-4 sm:inset-y-6 left-4 sm:left-8 right-2 border-t border-b border-l border-[#D49E32]/28 pointer-events-none" />
-            {/* Center seam antique-gold piping */}
+            {/* Inner seam shadow & antique-gold piping */}
+            <div className="absolute right-0 top-0 bottom-0 w-4 bg-gradient-to-l from-[#1E2917]/25 to-transparent pointer-events-none" />
             <div className="absolute right-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#C8922A] via-[#F3D37A] to-[#A9781D]" />
           </motion.div>
 
-          {/* Right Botanical Door */}
+          {/* Right Botanical Curtain */}
           <motion.div
-            initial={{ x: '0%' }}
-            animate={isGreenParting ? { x: '104%' } : { x: '0%' }}
+            initial={{ x: '0%', scaleX: 1, skewX: 0 }}
+            animate={
+              isParting
+                ? {
+                    x: ['0%', '10%', '48%', '102%'],
+                    scaleX: [1, 0.74, 0.44, 0.24],
+                    skewX: [0, -3.8, -2.2, 0],
+                  }
+                : { x: '0%', scaleX: 1, skewX: 0 }
+            }
             transition={{
-              duration: 2.4,
-              delay: isGreenParting ? 0.25 : 0,
-              ease: MOTION_EASINGS.ceremonial,
+              duration: 2.35,
+              delay: isParting ? 0.14 : 0,
+              ease: CURTAIN_DRAW_EASE,
             }}
-            className="absolute right-0 top-0 bottom-0 w-[calc(50%+1px)] overflow-hidden z-20 shadow-[-10px_0_38px_rgba(24,33,19,0.34)] will-change-transform"
+            className="absolute right-0 top-0 bottom-0 w-[calc(50%+1px)] overflow-hidden z-20 shadow-[-12px_0_40px_rgba(24,33,19,0.36)] will-change-transform"
             style={{
+              transformOrigin: 'top right',
               background:
-                'repeating-linear-gradient(90deg, #687A57 0px, #576948 24px, #70835F 44px, #637552 68px, #526344 92px)',
+                'repeating-linear-gradient(90deg, #4B5B3E 0px, #687A57 18px, #526444 38px, #778A65 58px, #637552 74px, #4B5B3E 92px)',
             }}
           >
-            {/* Subtle vertical sheen overlay for silk depth */}
+            {/* Dynamic silk fold shading overlay */}
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
@@ -434,26 +448,26 @@ export function PalaceOpeningEnvelope({
 
             {/* Subtle inset antique-gold architectural border */}
             <div className="absolute inset-y-4 sm:inset-y-6 right-4 sm:right-8 left-2 border-t border-b border-r border-[#D49E32]/28 pointer-events-none" />
-            {/* Center seam antique-gold piping */}
+            {/* Inner seam shadow & antique-gold piping */}
+            <div className="absolute left-0 top-0 bottom-0 w-4 bg-gradient-to-r from-[#1E2917]/25 to-transparent pointer-events-none" />
             <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#C8922A] via-[#F3D37A] to-[#A9781D]" />
           </motion.div>
 
           {/* ==============================================================
-              CENTER CREST & SKIP CONTROLS (z-30)
+              CENTER CREST & CORD (z-30)
              ============================================================== */}
           <div className="relative z-30 w-full h-full flex items-center justify-center px-4 pointer-events-none">
-            {/* Hanging Cord + Scalloped Crest */}
             <motion.div
               initial={{ opacity: 1, scale: 1, y: 0 }}
               animate={
-                isGreenParting
-                  ? { opacity: 0, scale: 0.92, y: -16 }
+                isParting
+                  ? { opacity: 0, scale: 0.9, y: -14 }
                   : { opacity: 1, scale: 1, y: 0 }
               }
-              transition={{ duration: 0.65, ease: MOTION_EASINGS.ceremonial }}
+              transition={{ duration: 0.55, ease: MOTION_EASINGS.ceremonial }}
               className="relative w-full h-full flex items-center justify-center pointer-events-none"
             >
-              {/* Continuous Braided Gold Cord from Viewport Top behind Crest Crown (Zero Gap on Any Screen Height) */}
+              {/* Continuous Braided Gold Cord from Viewport Top behind Crest Crown */}
               <div
                 aria-hidden="true"
                 className="absolute top-0 left-1/2 -translate-x-1/2 h-1/2 w-[3px] z-0 pointer-events-none"
@@ -467,12 +481,12 @@ export function PalaceOpeningEnvelope({
                 />
               </div>
 
-              {/* Interactive Scalloped Parchment Medallion Button (Fluid Responsive Clamp Geometry) */}
+              {/* Interactive Scalloped Parchment Medallion Button */}
               <motion.button
                 type="button"
                 onClick={handleOpen}
                 onKeyDown={handleKeyDown}
-                disabled={isGreenParting}
+                disabled={isParting}
                 whileHover={{ scale: 1.035 }}
                 whileTap={{ scale: 0.97 }}
                 aria-label={`Open ${coupleNames} wedding invitation (${sealText})`}
@@ -509,7 +523,6 @@ export function PalaceOpeningEnvelope({
                     </linearGradient>
                   </defs>
 
-                  {/* Outer Scalloped Silhouette */}
                   <path
                     d="
                       M 110 8
@@ -536,7 +549,6 @@ export function PalaceOpeningEnvelope({
                     strokeWidth="2.4"
                   />
 
-                  {/* Inner Delicate Filigree Border */}
                   <path
                     d="
                       M 110 20
