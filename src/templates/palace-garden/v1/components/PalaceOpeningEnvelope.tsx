@@ -470,12 +470,12 @@ export function PalaceOpeningEnvelope({
                 onClick={handleOpen}
                 whileHover={isParting ? undefined : { scale: 1.015 }}
                 transition={{ duration: 0.35, ease: MOTION_EASINGS.ceremonial }}
-                className="pointer-events-auto relative z-10 w-[min(86vw,60dvh,372px)] aspect-[220/280] flex items-center justify-center cursor-pointer"
+                className="pointer-events-auto relative z-10 w-[min(74vw,48dvh,296px)] aspect-[220/280] flex items-center justify-center cursor-pointer"
               >
                 {/* Sculpted Pearl-Gold Crown Finial Sphere */}
                 <span
                   aria-hidden="true"
-                  className="absolute top-[0.8%] left-1/2 -translate-x-1/2 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border border-[#9E7B34]/70 shadow-[0_2px_6px_rgba(24,4,11,0.45)] z-30"
+                  className="absolute top-[0.8%] left-1/2 -translate-x-1/2 w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full border border-[#9E7B34]/70 shadow-[0_2px_6px_rgba(24,4,11,0.45)] z-30"
                   style={{
                     background:
                       'radial-gradient(circle at 35% 30%, #FFFDF8 0%, #F0DFB8 45%, #B89143 100%)',
@@ -614,18 +614,18 @@ export function PalaceOpeningEnvelope({
                   <CoupleMonogram
                     tone="burgundy"
                     decorative
-                    className="w-9 h-9 min-[390px]:w-10 min-[390px]:h-10 sm:w-12 sm:h-12 mb-1"
+                    className="w-8 h-8 sm:w-10 sm:h-10 mb-1"
                   />
 
                   {/* 2. Jain Invocation (Cinzel, #A17C43) */}
-                  <p className="font-cinzel text-[7px] min-[390px]:text-[8px] sm:text-[9px] tracking-[0.14em] uppercase font-semibold text-[#A17C43] leading-snug">
+                  <p className="font-cinzel text-[6.5px] min-[390px]:text-[7px] sm:text-[7.5px] tracking-[0.12em] uppercase font-semibold text-[#A17C43] leading-snug">
                     || SHREE VITARAGAYA NAMAH ||
                   </p>
 
                   {/* Delicate Antique-Gold Lotus Ornament Divider */}
                   <div
                     aria-hidden="true"
-                    className="flex items-center justify-center gap-2 w-full max-w-[140px] sm:max-w-[165px] my-1.5"
+                    className="flex items-center justify-center gap-1.5 w-full max-w-[115px] sm:max-w-[135px] my-1"
                   >
                     <span className="flex-1 h-px bg-gradient-to-r from-transparent to-[#C5A052]/80" />
                     <svg viewBox="0 0 30 18" className="w-6 h-3.5 text-[#C5A052] flex-shrink-0" fill="none">
@@ -662,16 +662,16 @@ export function PalaceOpeningEnvelope({
                   </div>
 
                   {/* 3. Couple Names (Cormorant Garamond, #721F37) */}
-                  <h2 className="font-cormorant text-[22px] min-[390px]:text-[25px] sm:text-[30px] font-bold text-[#721F37] tracking-wide leading-tight whitespace-nowrap">
+                  <h2 className="font-cormorant text-[20px] min-[390px]:text-[22px] sm:text-[25px] font-bold text-[#721F37] tracking-wide leading-tight whitespace-nowrap">
                     {coupleNames}
                   </h2>
 
                   {/* 4. Supporting Date Text (Montserrat, #49352E) */}
-                  <p className="font-montserrat text-[8px] min-[390px]:text-[9px] sm:text-[9.5px] tracking-[0.2em] uppercase font-medium text-[#49352E] mt-1 mb-3.5">
+                  <p className="font-montserrat text-[7.5px] sm:text-[8.5px] tracking-[0.18em] uppercase font-medium text-[#49352E] mt-1 mb-2.5">
                     {dateParts.fullDate}
                   </p>
 
-                  {/* 5. Double-Bezel Sculpted Royal Burgundy Pill CTA Button */}
+                  {/* 5. Compact Double-Bezel Engraved Royal Burgundy Pill CTA Button */}
                   <button
                     type="button"
                     onClick={(e) => {
@@ -681,14 +681,14 @@ export function PalaceOpeningEnvelope({
                     onKeyDown={handleKeyDown}
                     disabled={isParting}
                     aria-label={`Open ${coupleNames} wedding invitation`}
-                    className="group/cta inline-flex rounded-full p-[2px] bg-gradient-to-b from-[#E8D4A4] via-[#C5A052] to-[#98722B] shadow-[0_8px_22px_rgba(68,14,31,0.34)] transition-all duration-200 hover:brightness-105 hover:shadow-[0_12px_28px_rgba(68,14,31,0.42)] active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A052] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF6E9]"
+                    className="group/cta inline-flex rounded-full p-[1.5px] bg-gradient-to-b from-[#D9BE7E] via-[#B58A3A] to-[#8C6622] shadow-[0_6px_16px_rgba(68,14,31,0.3)] transition-all duration-200 hover:brightness-105 hover:shadow-[0_10px_22px_rgba(68,14,31,0.38)] active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A052] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF6E9]"
                   >
-                    <span className="rounded-full p-[2px] bg-[#FFF6E9]">
-                      <span className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-gradient-to-b from-[#7E213C] via-[#5B1328] to-[#410A1A] border border-[#C5A052]/60 shadow-[inset_0_1px_1px_rgba(255,246,233,0.22)] px-3.5 min-[390px]:px-4 sm:px-5 py-1.5 sm:py-2 font-montserrat text-[8px] min-[390px]:text-[8.5px] sm:text-[9.5px] font-medium uppercase tracking-[0.15em] sm:tracking-[0.18em] text-[#FFF6E9] whitespace-nowrap">
+                    <span className="rounded-full p-[1.5px] bg-[#F5E4BE]">
+                      <span className="inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-b from-[#6E1A32] via-[#4E0D20] to-[#360714] border border-[#C5A052]/80 shadow-[inset_0_1px_1px_rgba(255,246,233,0.22)] px-3 min-[390px]:px-3.5 sm:px-4 py-1 sm:py-1.5 font-montserrat text-[7.5px] min-[390px]:text-[8px] sm:text-[8.5px] font-medium uppercase tracking-[0.13em] sm:tracking-[0.15em] text-[#FFF6E9] whitespace-nowrap">
                         <span>Open Your Invitation</span>
                         <ArrowRight
-                          strokeWidth={1.5}
-                          className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#E8D4A4] transition-transform duration-200 group-hover/cta:translate-x-0.5 flex-shrink-0"
+                          strokeWidth={1.35}
+                          className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#E8D4A4] transition-transform duration-200 group-hover/cta:translate-x-0.5 flex-shrink-0"
                           aria-hidden="true"
                         />
                       </span>
