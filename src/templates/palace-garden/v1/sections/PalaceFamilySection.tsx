@@ -22,17 +22,16 @@ function stripHonorificPrefixes(name: string): string {
 
 function getPanelVariants(reduce: boolean, panelIndex: number): Variants {
   return {
-    hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 24, scale: 0.975 },
+    hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 16, scale: 0.985 },
     visible: {
       opacity: 1,
       y: 0,
       scale: 1,
       transition: {
-        duration: reduce ? 0.01 : 0.65,
-        delay: reduce ? 0 : panelIndex * 0.12,
+        duration: reduce ? 0.01 : 0.36,
+        delay: reduce ? 0 : panelIndex * 0.06,
         ease: MOTION_EASINGS.ceremonial,
-        when: 'beforeChildren',
-        staggerChildren: reduce ? 0 : 0.08,
+        staggerChildren: reduce ? 0 : 0.04,
       },
     },
   };
@@ -40,26 +39,26 @@ function getPanelVariants(reduce: boolean, panelIndex: number): Variants {
 
 function getInnerItemVariants(reduce: boolean): Variants {
   return {
-    hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 12 },
+    hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 8 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: reduce ? 0.01 : 0.48,
+        duration: reduce ? 0.01 : 0.28,
         ease: MOTION_EASINGS.ceremonial,
       },
     },
   };
 }
 
-function getPathDrawVariants(reduce: boolean, delay = 0.15): Variants {
+function getPathDrawVariants(reduce: boolean, delay = 0.05): Variants {
   return {
     hidden: reduce ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 },
     visible: {
       pathLength: 1,
       opacity: 1,
       transition: {
-        duration: reduce ? 0.01 : 0.75,
+        duration: reduce ? 0.01 : 0.45,
         delay: reduce ? 0 : delay,
         ease: MOTION_EASINGS.ceremonial,
       },
@@ -96,14 +95,14 @@ function DelicateCornerOrnament({
         stroke="#A78648"
         strokeOpacity="0.58"
         strokeWidth="1"
-        variants={getPathDrawVariants(shouldReduceMotion, 0.12)}
+        variants={getPathDrawVariants(shouldReduceMotion, 0.05)}
       />
       <motion.path
         d="M26 8 C19 8 13 12 11 18 C10 21 8 24 8 28"
         stroke="#A78648"
         strokeOpacity="0.42"
         strokeWidth="0.85"
-        variants={getPathDrawVariants(shouldReduceMotion, 0.22)}
+        variants={getPathDrawVariants(shouldReduceMotion, 0.1)}
       />
       <motion.circle
         cx="11.5"
@@ -117,7 +116,7 @@ function DelicateCornerOrnament({
           visible: {
             scale: 1,
             opacity: 1,
-            transition: { duration: 0.4, delay: shouldReduceMotion ? 0 : 0.3, ease: MOTION_EASINGS.ceremonial },
+            transition: { duration: 0.25, delay: shouldReduceMotion ? 0 : 0.14, ease: MOTION_EASINGS.ceremonial },
           },
         }}
       />
@@ -192,7 +191,7 @@ function FamilyColumnPanel({
             visible: {
               opacity: 1,
               scaleX: 1,
-              transition: { duration: shouldReduceMotion ? 0.01 : 0.55, ease: MOTION_EASINGS.ceremonial },
+              transition: { duration: shouldReduceMotion ? 0.01 : 0.32, ease: MOTION_EASINGS.ceremonial },
             },
           }}
           className="flex items-center justify-center gap-2.5 w-24 my-5 sm:my-6 origin-center"
@@ -343,9 +342,9 @@ export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
             key={activeSide}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.14 }}
-            exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -10, scale: 0.985 }}
-            transition={{ duration: shouldReduceMotion ? 0.01 : 0.3, ease: MOTION_EASINGS.ceremonial }}
+            viewport={{ once: true, amount: 0.08 }}
+            exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6, scale: 0.99 }}
+            transition={{ duration: shouldReduceMotion ? 0.01 : 0.16, ease: MOTION_EASINGS.ceremonial }}
             className={`grid gap-6 sm:gap-8 items-stretch ${
               activeSide === 'all' ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 max-w-md mx-auto'
             }`}
