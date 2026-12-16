@@ -68,7 +68,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         date: '2027-01-28',
         startTime: '11:30 AM – Haldi Ceremony',
         venueName: 'Gomatesh Parisar, Kalinjara',
-        directionsUrl: 'https://maps.app.goo.gl/vf93c3q5rTo6rbci8',
+        directionsUrl: 'https://maps.app.goo.gl/KChaRi1Vi34A7NxdA',
         description:
           'A beautiful morning filled with haldi, laughter, family blessings and joyful moments as the wedding celebrations begin.',
       },
@@ -78,7 +78,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         date: '2027-01-29',
         startTime: '6:30 PM – Mehndi Rasam & Sangeet Sandhya',
         venueName: 'Our Residence, Kalinjara',
-        directionsUrl: 'https://maps.app.goo.gl/vf93c3q5rTo6rbci8',
+        directionsUrl: 'https://maps.app.goo.gl/KChaRi1Vi34A7NxdA',
         description:
           'An evening of beautiful mehndi, music, laughter and unforgettable family memories.',
       },
@@ -89,7 +89,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         startTime: '6:30 PM – Mamaji Ka Mayra',
         activities: ['6:30 PM – Mamaji Ka Mayra', '7:15 PM – Binola'],
         venueName: 'Our Residence, Kalinjara',
-        directionsUrl: 'https://maps.app.goo.gl/vf93c3q5rTo6rbci8',
+        directionsUrl: 'https://maps.app.goo.gl/KChaRi1Vi34A7NxdA',
         description:
           "Celebrating the special bond of family, Mama's love and the beautiful traditions that bring everyone together.",
       },
@@ -109,7 +109,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         date: '2027-02-01',
         startTime: '4:30 PM onwards – Reception & Blessings',
         venueName: 'Gomatesh Parisar, Kalinjara',
-        directionsUrl: 'https://maps.app.goo.gl/vf93c3q5rTo6rbci8',
+        directionsUrl: 'https://maps.app.goo.gl/KChaRi1Vi34A7NxdA',
         description:
           'An evening of love, blessings and celebrations with our favourite people as we begin our new chapter together.',
       },

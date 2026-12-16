@@ -58,11 +58,11 @@ describe('Public Wedding Snapshot Schema Validation', () => {
     const byId = new Map(
       SHREYA_PRANSHU_FALLBACK.content.schedule.map((e) => [e.id, e])
     );
-    assert.equal(byId.get('haldi')?.directionsUrl, 'https://maps.app.goo.gl/vf93c3q5rTo6rbci8');
-    assert.equal(byId.get('mehendi-sangeet')?.directionsUrl, 'https://maps.app.goo.gl/vf93c3q5rTo6rbci8');
-    assert.equal(byId.get('mamaji-mayra')?.directionsUrl, 'https://maps.app.goo.gl/vf93c3q5rTo6rbci8');
+    assert.equal(byId.get('haldi')?.directionsUrl, 'https://maps.app.goo.gl/KChaRi1Vi34A7NxdA');
+    assert.equal(byId.get('mehendi-sangeet')?.directionsUrl, 'https://maps.app.goo.gl/KChaRi1Vi34A7NxdA');
+    assert.equal(byId.get('mamaji-mayra')?.directionsUrl, 'https://maps.app.goo.gl/KChaRi1Vi34A7NxdA');
     assert.equal(byId.get('shubh-vivah')?.directionsUrl, 'https://maps.app.goo.gl/tNE9oLkLeHanGZeh7');
-    assert.equal(byId.get('reception')?.directionsUrl, 'https://maps.app.goo.gl/vf93c3q5rTo6rbci8');
+    assert.equal(byId.get('reception')?.directionsUrl, 'https://maps.app.goo.gl/KChaRi1Vi34A7NxdA');
   });
 });
 
