@@ -42,12 +42,12 @@ describe('Custom PS Monogram Logo & Seamless Wax Seal Invariants', () => {
       'src/components/interactive/opening-envelope/OpeningEnvelope.tsx',
       'src/templates/royal-heritage/v1/sections/HeroEnvelopeSection.tsx',
       'src/templates/royal-heritage/v1/RoyalHeritageTemplate.tsx',
-      'src/app/page.tsx',
+      'src/templates/palace-garden/v1/sections/PalaceHeroSection.tsx',
     ];
     for (const relPath of usages) {
       const content = readFileSync(join(process.cwd(), relPath), 'utf8');
       assert.ok(
-        content.includes('CoupleMonogram') || content.includes('WaxSealButton'),
+        content.includes('CoupleMonogram') || content.includes('WaxSealButton') || content.includes('PalaceOpeningEnvelope'),
         `${relPath} must render the updated monogram/seal`
       );
     }

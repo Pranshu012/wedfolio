@@ -1,10 +1,39 @@
 import type { Metadata } from 'next';
+import { assetUrl } from '@/lib/utils';
 import './globals.css';
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.GITHUB_ACTIONS ? 'https://pranshu012.github.io' : 'http://localhost:3000');
+
+const shareThumbnailPath = assetUrl('/share-thumbnail.jpg');
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
-  title: 'Wedfolio | Royal Wedding Creations',
-  description: 'A premium, multi-tenant wedding website creation platform.',
+  metadataBase: new URL(siteUrl),
+  title: 'Shreya & Pranshu | Wedding Invitation',
+  description:
+    'Join Shreya & Pranshu on 31 January 2027 in Kalinjara, Rajasthan. View the wedding celebrations, story, gallery, and venue details.',
+  openGraph: {
+    title: 'Shreya & Pranshu — Wedding Invitation',
+    description: 'Join Shreya & Pranshu on 31 January 2027 • Kalinjara, Rajasthan.',
+    type: 'website',
+    url: assetUrl('/'),
+    images: [
+      {
+        url: shareThumbnailPath,
+        width: 682,
+        height: 682,
+        alt: 'Shreya & Pranshu Wedding Invitation',
+        type: 'image/jpeg',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Shreya & Pranshu — Wedding Invitation',
+    description: 'Join Shreya & Pranshu on 31 January 2027 • Kalinjara, Rajasthan.',
+    images: [shareThumbnailPath],
+  },
 };
 
 export default function RootLayout({

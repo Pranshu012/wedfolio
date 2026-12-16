@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation';
 import { getPublishedWeddingBySlug } from '@/modules/publishing/services/public-wedding.service';
 import { createClient } from '@/lib/supabase/server';
 import { WeddingViewClient } from './WeddingViewClient';
-import { parseWeddingDateParts } from '@/lib/date-utils';
+import { assetUrl } from '@/lib/utils';
+import { buildWeddingMetadata } from '@/modules/publishing/services/wedding-metadata';
 
 interface WeddingPageProps {
   params: Promise<{
@@ -20,28 +21,7 @@ export async function generateMetadata({
   params,
 }: WeddingPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const wedding = await getPublishedWeddingBySlug(slug);
-
-  if (!wedding) {
-    return {
-      title: 'Wedding Not Found | Wedfolio',
-      description: 'The requested wedding website could not be located.',
-    };
-  }
-
-  const coupleNames = `${wedding.content.couple.bride.fullName} & ${wedding.content.couple.groom.fullName}`;
-  const formattedDate = parseWeddingDateParts(wedding.content.eventDate).fullDate;
-
-  return {
-    title: `${coupleNames} | ${wedding.content.weddingTitle}`,
-    description: `Join ${coupleNames} on ${formattedDate}. View the wedding celebrations, story, gallery, and venue details.`,
-    openGraph: {
-      title: `${coupleNames} — Wedding Invitation`,
-      description: `Join ${coupleNames} on ${formattedDate}.`,
-      type: 'website',
-      url: `/w/${slug}`,
-    },
-  };
+  return buildWeddingMetadata(slug, assetUrl(`/w/${slug}`));
 }
 
 export default async function WeddingPage({ params }: WeddingPageProps) {
