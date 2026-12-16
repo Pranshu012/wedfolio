@@ -57,8 +57,11 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
           transition={{ duration: 0.6, ease: MOTION_EASINGS.ceremonial }}
           className="mb-5 sm:mb-6"
         >
-          <span className="text-[#B58A3B] text-xs sm:text-sm font-cormorant tracking-[0.22em] sm:tracking-[0.28em] uppercase font-semibold">
-            || Shree Vitaragaya Namah ||
+          <span
+            lang="sa"
+            className="text-[#B58A3B] text-base sm:text-lg font-devanagari tracking-normal font-semibold"
+          >
+            श्री वीतरागाय नमः
           </span>
         </motion.div>
 
