@@ -7,10 +7,23 @@ import { MOTION_EASINGS } from '@/lib/design-system/motion';
 
 interface SectionDividerProps {
   className?: string;
+  animated?: boolean;
 }
 
-export function SectionDivider({ className = '' }: SectionDividerProps) {
+export function SectionDivider({ className = '', animated = true }: SectionDividerProps) {
   const shouldReduceMotion = useReducedMotion();
+
+  if (!animated) {
+    return (
+      <div className={`flex items-center justify-center my-4 ${className}`} aria-hidden="true">
+        <img
+          src={assetUrl('/themes/palace-garden/section-divider.svg')}
+          alt=""
+          className="w-48 sm:w-64 h-auto opacity-80"
+        />
+      </div>
+    );
+  }
 
   return (
     <motion.div
