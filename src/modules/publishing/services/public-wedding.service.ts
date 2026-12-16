@@ -51,28 +51,14 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
     },
     family: [
       {
-        name: 'Dr. Rajesh & Mrs. Sunita Sharma',
+        name: 'Sunil & Reeta Jain',
         relation: 'Parents of the Bride',
         side: 'bride',
-        blessingMessage: 'Overjoyed to share this celebration with family and friends.',
       },
       {
-        name: 'Aarav Sharma',
-        relation: 'Brother of the Bride',
-        side: 'bride',
-        blessingMessage: 'Wishing Shreya and Pranshu a lifetime of happiness together.',
-      },
-      {
-        name: 'Mr. Anil & Mrs. Rekha Gupta',
+        name: 'Neelam & Sangeeta Jain',
         relation: 'Parents of the Groom',
         side: 'groom',
-        blessingMessage: 'Delighted to welcome Shreya into our family with warmth and blessings.',
-      },
-      {
-        name: 'Rohan Gupta',
-        relation: 'Brother of the Groom',
-        side: 'groom',
-        blessingMessage: 'Celebrating my brother and Shreya as they begin this chapter together.',
       },
     ],
     schedule: [
