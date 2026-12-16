@@ -24,7 +24,7 @@ export function VenueEditorModal({
   // Form states
   const [name, setName] = useState(initialVenue?.name || '');
   const [address, setAddress] = useState(initialVenue?.address || '');
-  const [city, setCity] = useState(initialVenue?.city || 'Jaipur');
+  const [city, setCity] = useState(initialVenue?.city || 'Kalinjara');
   const [state, setState] = useState(initialVenue?.state || 'Rajasthan');
   const [googleMapsEmbedUrl, setGoogleMapsEmbedUrl] = useState(
     initialVenue?.googleMapsEmbedUrl || ''
@@ -175,7 +175,7 @@ export function VenueEditorModal({
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g. The Royal Palace & Heritage Gardens"
+                      placeholder="e.g. Gomatesh Parisar"
                       className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#D4AF37] bg-white text-stone-900"
                     />
                   </div>
@@ -189,7 +189,7 @@ export function VenueEditorModal({
                       required
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
-                      placeholder="e.g. Heritage Palace Estate, Palace Road, Civil Lines"
+                      placeholder="e.g. Kalinjara, Rajasthan, India"
                       className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#D4AF37] bg-white text-stone-900"
                     />
                   </div>
@@ -204,7 +204,7 @@ export function VenueEditorModal({
                         required
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
-                        placeholder="Jaipur"
+                        placeholder="Kalinjara"
                         className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#D4AF37] bg-white text-stone-900"
                       />
                     </div>

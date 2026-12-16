@@ -111,15 +111,16 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
     ],
     isVenueEnabled: true,
     venue: {
-      name: 'The Royal Palace & Heritage Gardens',
-      address: 'Heritage Palace Estate, Palace Road, Civil Lines',
-      city: 'Jaipur',
+      name: 'Gomatesh Parisar',
+      address: 'Kalinjara, Rajasthan, India',
+      city: 'Kalinjara',
       state: 'Rajasthan',
-      googleMapsEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d113911.08272998782!2d75.71960244795325!3d26.912433644265415!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db479f9d19727%3A0x68818205f7332fb7!2sCity%20Palace%2C%20Jaipur!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin',
-      directionsUrl: 'https://maps.google.com/?q=City+Palace+Jaipur',
+      googleMapsEmbedUrl:
+        'https://www.google.com/maps?q=23.3507186,74.3088879&z=16&hl=en&output=embed',
+      directionsUrl: 'https://maps.app.goo.gl/h376rwP5wXJUighd9',
       coordinates: {
-        lat: 26.9258,
-        lng: 75.8237,
+        lat: 23.3507186,
+        lng: 74.3088879,
       },
     },
     gallery: [

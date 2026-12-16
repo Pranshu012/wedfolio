@@ -34,7 +34,11 @@ export default async function Image({ params }: Props) {
   const weddingTitle = wedding?.content.weddingTitle || 'The Royal Wedding';
   const rawEventDate = wedding?.content.eventDate || '2027-01-31';
   const eventDate = parseWeddingDateParts(rawEventDate).fullDate;
-  const city = wedding?.content.venue?.city || 'Jaipur, Rajasthan';
+  const city = wedding?.content.venue?.city
+    ? wedding.content.venue.state
+      ? `${wedding.content.venue.city}, ${wedding.content.venue.state}`
+      : wedding.content.venue.city
+    : 'Kalinjara, Rajasthan';
 
   let monogramDataUrl: string | null = null;
   try {

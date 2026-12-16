@@ -40,7 +40,7 @@ export default function HomePage() {
             Shreya &amp; Pranshu
           </h2>
           <p className="text-xs font-serif italic text-[#0E4D45] mt-1 font-medium">
-            31 January 2027 • Jaipur, Rajasthan
+            31 January 2027 • Kalinjara, Rajasthan
           </p>
 
           <Link

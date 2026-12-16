@@ -28,6 +28,17 @@ export function PalaceVenueSection({ venue, isEnabled = true }: PalaceVenueSecti
 
   if (!isEnabled || !venue) return null;
 
+  const formattedAddress =
+    venue.city && venue.address.toLowerCase().includes(venue.city.toLowerCase())
+      ? venue.address
+      : `${venue.address}${venue.city ? `, ${venue.city}` : ''}${venue.state ? `, ${venue.state}` : ''}`;
+
+  const resolvedEmbedUrl =
+    venue.googleMapsEmbedUrl ||
+    (venue.coordinates
+      ? `https://www.google.com/maps?q=${venue.coordinates.lat},${venue.coordinates.lng}&z=16&hl=en&output=embed`
+      : `https://www.google.com/maps?q=${encodeURIComponent(`${venue.name}, ${formattedAddress}`)}&z=16&hl=en&output=embed`);
+
   return (
     <section
       ref={sectionRef}
@@ -93,9 +104,7 @@ export function PalaceVenueSection({ venue, isEnabled = true }: PalaceVenueSecti
             </h3>
 
             <p className="font-montserrat text-xs sm:text-sm text-[#49352E] mt-2.5 leading-relaxed max-w-md">
-              {venue.address}
-              {venue.city ? `, ${venue.city}` : ''}
-              {venue.state ? `, ${venue.state}` : ''}
+              {formattedAddress}
             </p>
 
             {/* Antique-Gold Decorative Divider */}
@@ -106,15 +115,13 @@ export function PalaceVenueSection({ venue, isEnabled = true }: PalaceVenueSecti
             </div>
 
             {/* Compact Framed Google Maps Panel (Does Not Dominate Section) */}
-            <div className="w-full max-w-xl h-[210px] sm:h-[245px] rounded-lg overflow-hidden border border-[#C5A052]/55 bg-[#EDE0CE]/50 shadow-inner relative">
+            <div className="w-full max-w-xl h-[230px] sm:h-[260px] rounded-lg overflow-hidden border border-[#C5A052]/55 bg-[#EDE0CE]/50 shadow-inner relative">
               <iframe
                 title={`Map location for ${venue.name}`}
-                src={
-                  venue.googleMapsEmbedUrl ||
-                  'https://maps.google.com/maps?q=Bengaluru&t=&z=12&ie=UTF8&iwloc=&output=embed'
-                }
+                src={resolvedEmbedUrl}
                 className="w-full h-full border-0"
                 loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
               />
             </div>
@@ -128,7 +135,7 @@ export function PalaceVenueSection({ venue, isEnabled = true }: PalaceVenueSecti
                 className="mt-6 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-b from-[#721F37] to-[#54172C] hover:brightness-110 active:scale-[0.98] text-[#FFF6E9] border border-[#C5A052]/75 font-montserrat text-[10px] sm:text-[11px] uppercase tracking-[0.18em] font-semibold transition-all shadow-[0_8px_22px_rgba(84,23,44,0.28)]"
               >
                 <Navigation className="w-3.5 h-3.5 text-[#C5A052]" />
-                <span>Open in Google Maps</span>
+                <span>GET DIRECTIONS</span>
                 <ExternalLink className="w-3 h-3 text-[#E8D4A4] ml-0.5" />
               </a>
             )}
