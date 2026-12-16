@@ -53,6 +53,17 @@ describe('Public Wedding Snapshot Schema Validation', () => {
     assert.ok(venue.googleMapsEmbedUrl.includes('74.3088879'));
     assert.ok(venue.googleMapsEmbedUrl.startsWith('https://'));
   });
+
+  it('assigns accurate Google Maps directions URLs to every wedding function', () => {
+    const byId = new Map(
+      SHREYA_PRANSHU_FALLBACK.content.schedule.map((e) => [e.id, e])
+    );
+    assert.equal(byId.get('haldi')?.directionsUrl, 'https://maps.app.goo.gl/vf93c3q5rTo6rbci8');
+    assert.equal(byId.get('mehendi-sangeet')?.directionsUrl, 'https://maps.app.goo.gl/vf93c3q5rTo6rbci8');
+    assert.equal(byId.get('mamaji-mayra')?.directionsUrl, 'https://maps.app.goo.gl/vf93c3q5rTo6rbci8');
+    assert.equal(byId.get('shubh-vivah')?.directionsUrl, 'https://maps.app.goo.gl/tNE9oLkLeHanGZeh7');
+    assert.equal(byId.get('reception')?.directionsUrl, 'https://maps.app.goo.gl/vf93c3q5rTo6rbci8');
+  });
 });
 
 describe('Template Versioning Invariants', () => {

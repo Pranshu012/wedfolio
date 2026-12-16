@@ -68,6 +68,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         date: '2027-01-28',
         startTime: '11:30 AM – Haldi Ceremony',
         venueName: 'Gomatesh Parisar, Kalinjara',
+        directionsUrl: 'https://maps.app.goo.gl/vf93c3q5rTo6rbci8',
         description:
           'A beautiful morning filled with haldi, laughter, family blessings and joyful moments as the wedding celebrations begin.',
       },
@@ -77,6 +78,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         date: '2027-01-29',
         startTime: '6:30 PM – Mehndi Rasam & Sangeet Sandhya',
         venueName: 'Our Residence, Kalinjara',
+        directionsUrl: 'https://maps.app.goo.gl/vf93c3q5rTo6rbci8',
         description:
           'An evening of beautiful mehndi, music, laughter and unforgettable family memories.',
       },
@@ -87,6 +89,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         startTime: '6:30 PM – Mamaji Ka Mayra',
         activities: ['6:30 PM – Mamaji Ka Mayra', '7:15 PM – Binola'],
         venueName: 'Our Residence, Kalinjara',
+        directionsUrl: 'https://maps.app.goo.gl/vf93c3q5rTo6rbci8',
         description:
           "Celebrating the special bond of family, Mama's love and the beautiful traditions that bring everyone together.",
       },
@@ -96,6 +99,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         date: '2027-01-31',
         startTime: '6:15 PM – Shubh Lagna',
         venueName: 'Gokul Vatika, Sabla',
+        directionsUrl: 'https://maps.app.goo.gl/tNE9oLkLeHanGZeh7',
         description:
           'Two hearts, two families and one beautiful forever. Join us as we celebrate the beginning of our new journey together.',
       },
@@ -105,6 +109,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         date: '2027-02-01',
         startTime: '4:30 PM onwards – Reception & Blessings',
         venueName: 'Gomatesh Parisar, Kalinjara',
+        directionsUrl: 'https://maps.app.goo.gl/vf93c3q5rTo6rbci8',
         description:
           'An evening of love, blessings and celebrations with our favourite people as we begin our new chapter together.',
       },

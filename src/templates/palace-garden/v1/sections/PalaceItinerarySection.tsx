@@ -2,7 +2,7 @@
 
 import React, { useRef } from 'react';
 import { motion, useScroll, useSpring, useTransform, useReducedMotion, type Variants } from 'motion/react';
-import { Calendar, Clock, MapPin } from 'lucide-react';
+import { Calendar, Clock, MapPin, Navigation } from 'lucide-react';
 import type { PublicEventScheduleItem } from '@/modules/publishing/domain/public-snapshot.schema';
 import { formatEventDayHeader } from '@/lib/date-utils';
 import { BurgundyJacquardBackdrop, CornerFloralMotif } from '../components/RoyalArchMotifs';
@@ -373,6 +373,21 @@ export function PalaceItinerarySection({ schedule }: PalaceItinerarySectionProps
                           <MapPin className="w-3.5 h-3.5 text-[#B58A3B] mt-0.5 flex-shrink-0" />
                           <span>{event.venueName}</span>
                         </div>
+
+                        {event.directionsUrl && (
+                          <div className="pt-1.5">
+                            <a
+                              href={event.directionsUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Get directions to ${event.venueName} for ${event.name}`}
+                              className="group/dir inline-flex items-center gap-2 px-3.5 py-2 min-h-[36px] rounded-full bg-[#64152F] text-[#FFF6E9] border border-[#C5A052]/65 hover:border-[#E8D4A4] hover:bg-[#721F37] hover:shadow-[0_4px_14px_rgba(197,160,82,0.28)] active:scale-[0.98] font-montserrat text-[10px] sm:text-[11px] uppercase tracking-[0.16em] font-semibold transition-all duration-200"
+                            >
+                              <Navigation className="w-3 h-3 text-[#C5A052] group-hover/dir:text-[#E8D4A4] transition-colors duration-200 flex-shrink-0" />
+                              <span>Get Directions</span>
+                            </a>
+                          </div>
+                        )}
                       </motion.div>
                     </div>
                   </motion.div>

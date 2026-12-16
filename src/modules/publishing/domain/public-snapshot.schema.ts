@@ -28,6 +28,7 @@ export const PublicEventScheduleItemSchema = z.object({
   endTime: z.string().optional(),
   activities: z.array(z.string()).optional(),
   venueName: z.string().min(1, 'Venue name is required'),
+  directionsUrl: z.string().url('Must be a valid URL').optional(),
   description: z.string().optional(),
   dressCode: z.string().optional(),
 });
