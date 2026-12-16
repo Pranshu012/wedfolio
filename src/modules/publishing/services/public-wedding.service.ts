@@ -84,7 +84,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
       },
       {
         id: 'mamaji-mayra',
-        name: 'Mamaji Ka Mayra & Binola',
+        name: 'Mayra and Binola',
         date: '2027-01-30',
         startTime: '6:30 PM – Mamaji Ka Mayra',
         activities: ['6:30 PM – Mamaji Ka Mayra', '7:15 PM – Binola'],

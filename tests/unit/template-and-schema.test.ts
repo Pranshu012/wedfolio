@@ -60,7 +60,7 @@ describe('Public Wedding Snapshot Schema Validation', () => {
     );
     assert.equal(byId.get('haldi')?.directionsUrl, 'https://maps.app.goo.gl/KChaRi1Vi34A7NxdA');
     assert.equal(byId.get('mehendi-sangeet')?.directionsUrl, 'https://maps.app.goo.gl/KChaRi1Vi34A7NxdA');
-    assert.equal(byId.get('mamaji-mayra')?.name, 'Mamaji Ka Mayra & Binola');
+    assert.equal(byId.get('mamaji-mayra')?.name, 'Mayra and Binola');
     assert.equal(byId.get('mamaji-mayra')?.directionsUrl, 'https://maps.app.goo.gl/KChaRi1Vi34A7NxdA');
     assert.equal(byId.get('shubh-vivah')?.directionsUrl, 'https://maps.app.goo.gl/tNE9oLkLeHanGZeh7');
     assert.equal(byId.get('reception')?.directionsUrl, 'https://maps.app.goo.gl/KChaRi1Vi34A7NxdA');
