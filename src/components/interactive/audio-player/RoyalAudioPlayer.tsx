@@ -47,6 +47,7 @@ export function RoyalAudioPlayer({
       setIsPlaying(true);
       setIsMuted(audio.muted);
       setHasError(false);
+      cleanupUnlockListeners();
     };
 
     const handlePause = () => {
@@ -54,6 +55,7 @@ export function RoyalAudioPlayer({
     };
 
     const cleanupUnlockListeners = () => {
+      window.removeEventListener('pointerdown', handleFirstGesture, true);
       window.removeEventListener('click', handleFirstGesture, true);
       window.removeEventListener('touchend', handleFirstGesture, true);
       window.removeEventListener('keydown', handleFirstGesture, true);
@@ -95,11 +97,17 @@ export function RoyalAudioPlayer({
       attemptAutoPlay();
     }
 
+    const handleCanPlay = () => {
+      attemptAutoPlay();
+    };
+
     audio.addEventListener('error', handleError);
     audio.addEventListener('ended', handleEnded);
     audio.addEventListener('playing', handlePlaying);
     audio.addEventListener('pause', handlePause);
+    audio.addEventListener('canplay', handleCanPlay);
 
+    window.addEventListener('pointerdown', handleFirstGesture, true);
     window.addEventListener('click', handleFirstGesture, true);
     window.addEventListener('touchend', handleFirstGesture, true);
     window.addEventListener('keydown', handleFirstGesture, true);
@@ -114,6 +122,7 @@ export function RoyalAudioPlayer({
       audio.removeEventListener('ended', handleEnded);
       audio.removeEventListener('playing', handlePlaying);
       audio.removeEventListener('pause', handlePause);
+      audio.removeEventListener('canplay', handleCanPlay);
       audio.pause();
     };
   }, [normalizedAudioUrl]);
@@ -154,7 +163,7 @@ export function RoyalAudioPlayer({
     return (
       <aside
         aria-label="Background Wedding Music"
-        className={cn('fixed z-40 select-none', className)}
+        className={cn('fixed z-[60] select-none', className)}
         style={{
           bottom: 'max(1rem, env(safe-area-inset-bottom, 1rem))',
           right: 'max(1rem, env(safe-area-inset-right, 1rem))',
@@ -181,13 +190,13 @@ export function RoyalAudioPlayer({
   return (
     <aside
       aria-label="Background Wedding Music"
-      className={cn('fixed z-40 select-none', className)}
+      className={cn('fixed z-[60] select-none', className)}
       style={{
         bottom: 'max(1rem, env(safe-area-inset-bottom, 1rem))',
         right: 'max(1rem, env(safe-area-inset-right, 1rem))',
       }}
     >
-      <audio ref={audioRef} src={normalizedAudioUrl} loop preload="auto" />
+      <audio ref={audioRef} src={normalizedAudioUrl} autoPlay loop playsInline preload="auto" />
 
       <button
         ref={buttonRef}
