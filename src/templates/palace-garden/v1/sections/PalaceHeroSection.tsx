@@ -52,7 +52,7 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.65, delay: 0.1, ease: MOTION_EASINGS.ceremonial }}
-          className="my-0.5 flex items-center justify-center"
+          className="mt-0.5 mb-3 sm:mb-4 flex items-center justify-center"
         >
           <img
             src={assetUrl('/themes/palace-garden/jain-symbol-gold.svg')}
@@ -66,7 +66,7 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: MOTION_EASINGS.ceremonial }}
-          className="text-[#0E4D45] text-[11px] sm:text-sm uppercase tracking-[0.2em] sm:tracking-[0.25em] font-serif mt-2 font-semibold"
+          className="text-[#0E4D45] text-[11px] sm:text-sm uppercase tracking-[0.2em] sm:tracking-[0.25em] font-serif mt-2.5 sm:mt-3 font-semibold"
         >
           Together with their families
         </motion.p>
