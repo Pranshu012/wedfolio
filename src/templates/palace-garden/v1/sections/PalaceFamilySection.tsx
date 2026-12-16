@@ -20,45 +20,47 @@ function stripHonorificPrefixes(name: string): string {
   return name.replace(/\b(?:Mr|Mrs|Ms|Dr|Prof|Shri|Smt)\.?\s+/gi, '').trim();
 }
 
-function getPanelVariants(reduce: boolean, panelIndex: number): Variants {
+function getPanelVariants(reduce: boolean, panelIndex: number, fastSwitch = false): Variants {
+  const startX = panelIndex === 0 ? -28 : 28;
   return {
-    hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 16, scale: 0.985 },
+    hidden: reduce ? { opacity: 1 } : { opacity: 0, x: startX, y: fastSwitch ? 14 : 30, scale: 0.95 },
     visible: {
       opacity: 1,
+      x: 0,
       y: 0,
       scale: 1,
       transition: {
-        duration: reduce ? 0.01 : 0.36,
-        delay: reduce ? 0 : panelIndex * 0.06,
+        duration: reduce ? 0.01 : fastSwitch ? 0.3 : 0.65,
+        delay: reduce ? 0 : fastSwitch ? panelIndex * 0.04 : panelIndex * 0.1,
         ease: MOTION_EASINGS.ceremonial,
-        staggerChildren: reduce ? 0 : 0.04,
+        staggerChildren: reduce ? 0 : fastSwitch ? 0.025 : 0.05,
       },
     },
   };
 }
 
-function getInnerItemVariants(reduce: boolean): Variants {
+function getInnerItemVariants(reduce: boolean, fastSwitch = false): Variants {
   return {
-    hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 8 },
+    hidden: reduce ? { opacity: 1 } : { opacity: 0, y: fastSwitch ? 8 : 16 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: reduce ? 0.01 : 0.28,
+        duration: reduce ? 0.01 : fastSwitch ? 0.24 : 0.52,
         ease: MOTION_EASINGS.ceremonial,
       },
     },
   };
 }
 
-function getPathDrawVariants(reduce: boolean, delay = 0.05): Variants {
+function getPathDrawVariants(reduce: boolean, delay = 0.1): Variants {
   return {
     hidden: reduce ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 },
     visible: {
       pathLength: 1,
       opacity: 1,
       transition: {
-        duration: reduce ? 0.01 : 0.45,
+        duration: reduce ? 0.01 : 0.72,
         delay: reduce ? 0 : delay,
         ease: MOTION_EASINGS.ceremonial,
       },
@@ -129,11 +131,13 @@ function FamilyColumnPanel({
   heading,
   members,
   panelIndex = 0,
+  fastSwitch = false,
   shouldReduceMotion = false,
 }: {
   heading: string;
   members: PublicFamilyMember[];
   panelIndex?: number;
+  fastSwitch?: boolean;
   shouldReduceMotion?: boolean;
 }) {
   const sortedMembers = useMemo(
@@ -141,11 +145,11 @@ function FamilyColumnPanel({
     [members]
   );
 
-  const innerItemVariants = getInnerItemVariants(shouldReduceMotion);
+  const innerItemVariants = getInnerItemVariants(shouldReduceMotion, fastSwitch);
 
   return (
     <motion.div
-      variants={getPanelVariants(shouldReduceMotion, panelIndex)}
+      variants={getPanelVariants(shouldReduceMotion, panelIndex, fastSwitch)}
       whileHover={
         shouldReduceMotion
           ? undefined
@@ -165,6 +169,28 @@ function FamilyColumnPanel({
       <DelicateCornerOrnament position="top-right" shouldReduceMotion={shouldReduceMotion} />
       <DelicateCornerOrnament position="bottom-left" shouldReduceMotion={shouldReduceMotion} />
       <DelicateCornerOrnament position="bottom-right" shouldReduceMotion={shouldReduceMotion} />
+
+      {/* Subtle Antique-Gold Shimmer Sweep Across Card Once on Reveal */}
+      {!shouldReduceMotion && (
+        <motion.div
+          aria-hidden="true"
+          variants={{
+            hidden: { x: '-140%', opacity: 0 },
+            visible: {
+              x: '220%',
+              opacity: [0, 0.42, 0],
+              transition: {
+                duration: 1.05,
+                delay: 0.25 + panelIndex * 0.1,
+                ease: MOTION_EASINGS.ceremonial,
+              },
+            },
+          }}
+          className="pointer-events-none absolute inset-0 rounded-xl overflow-hidden"
+        >
+          <div className="w-1/2 h-full bg-gradient-to-r from-transparent via-[#FFFDF8]/65 to-transparent -skew-x-12" />
+        </motion.div>
+      )}
 
       <div className="relative z-10 text-center flex flex-col items-center">
         {/* Card Section Label: WITH BLESSINGS OF */}
@@ -191,7 +217,7 @@ function FamilyColumnPanel({
             visible: {
               opacity: 1,
               scaleX: 1,
-              transition: { duration: shouldReduceMotion ? 0.01 : 0.32, ease: MOTION_EASINGS.ceremonial },
+              transition: { duration: shouldReduceMotion ? 0.01 : 0.55, ease: MOTION_EASINGS.ceremonial },
             },
           }}
           className="flex items-center justify-center gap-2.5 w-24 my-5 sm:my-6 origin-center"
@@ -242,13 +268,14 @@ function FamilyColumnPanel({
 export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeSide, setActiveSide] = useState<'all' | 'bride' | 'groom'>('all');
+  const [hasSwitchedTab, setHasSwitchedTab] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start end', 'end start'],
   });
-  const archBackdropY = useTransform(scrollYProgress, [0, 1], [22, -22]);
+  const archBackdropY = useTransform(scrollYProgress, [0, 1], [30, -30]);
 
   const brideMembers = useMemo(() => family.filter((m) => m.side === 'bride'), [family]);
   const groomMembers = useMemo(() => family.filter((m) => m.side === 'groom'), [family]);
@@ -280,7 +307,7 @@ export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
           }}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, margin: '0px 0px -12% 0px' }}
         >
           <motion.span
             variants={getInnerItemVariants(!!shouldReduceMotion)}
@@ -313,7 +340,10 @@ export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
                 <button
                   key={tab.key}
                   type="button"
-                  onClick={() => setActiveSide(tab.key)}
+                  onClick={() => {
+                    setHasSwitchedTab(true);
+                    setActiveSide(tab.key);
+                  }}
                   className={`relative px-4 py-1.5 rounded-full font-lato text-[10px] sm:text-[11px] uppercase tracking-[0.16em] font-bold transition-colors duration-200 cursor-pointer ${
                     active ? 'text-[#FBF3E6]' : 'text-[#70263A]/80 hover:text-[#70263A]'
                   }`}
@@ -341,10 +371,11 @@ export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
           <motion.div
             key={activeSide}
             initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.08 }}
+            animate={hasSwitchedTab ? 'visible' : undefined}
+            whileInView={hasSwitchedTab ? undefined : 'visible'}
+            viewport={hasSwitchedTab ? undefined : { once: true, margin: '0px 0px -14% 0px' }}
             exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6, scale: 0.99 }}
-            transition={{ duration: shouldReduceMotion ? 0.01 : 0.16, ease: MOTION_EASINGS.ceremonial }}
+            transition={{ duration: shouldReduceMotion ? 0.01 : 0.14, ease: MOTION_EASINGS.ceremonial }}
             className={`grid gap-6 sm:gap-8 items-stretch ${
               activeSide === 'all' ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 max-w-md mx-auto'
             }`}
@@ -354,6 +385,7 @@ export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
                 heading="Bride's Family"
                 members={brideMembers}
                 panelIndex={0}
+                fastSwitch={hasSwitchedTab}
                 shouldReduceMotion={!!shouldReduceMotion}
               />
             )}
@@ -362,6 +394,7 @@ export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
                 heading="Groom's Family"
                 members={groomMembers}
                 panelIndex={1}
+                fastSwitch={hasSwitchedTab}
                 shouldReduceMotion={!!shouldReduceMotion}
               />
             )}

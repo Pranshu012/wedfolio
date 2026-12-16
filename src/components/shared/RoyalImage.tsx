@@ -13,6 +13,8 @@ interface RoyalAvatarProps {
   roleTitle?: string;
   shape?: 'circle' | 'arch';
   themeVariant?: 'royal' | 'palace';
+  animatePortrait?: boolean;
+  animationDelay?: number;
 }
 
 function resolveMediaSrc(src?: string): string | undefined {
@@ -31,8 +33,11 @@ export function RoyalAvatar({
   roleTitle,
   shape = 'arch',
   themeVariant = 'royal',
+  animatePortrait = false,
+  animationDelay = 0,
 }: RoyalAvatarProps) {
   const [hasError, setHasError] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   const resolvedSrc = resolveMediaSrc(src);
   const showFallback = !resolvedSrc || hasError;
@@ -56,12 +61,31 @@ export function RoyalAvatar({
       />
 
       {!showFallback ? (
-        <img
-          src={resolvedSrc}
-          alt={alt}
-          onError={() => setHasError(true)}
-          className={`w-full h-full object-cover object-top ${shapeClass} transition-transform duration-700 group-hover:scale-[1.03] opacity-100`}
-        />
+        animatePortrait && !shouldReduceMotion ? (
+          <motion.img
+            src={resolvedSrc}
+            alt={alt}
+            onError={() => setHasError(true)}
+            animate={{
+              scale: [1, 1.055, 1],
+              y: [0, -3, 0],
+            }}
+            transition={{
+              duration: 7.5,
+              delay: animationDelay,
+              repeat: Infinity,
+              ease: 'easeInOut',
+            }}
+            className={`w-full h-full object-cover object-top ${shapeClass} opacity-100 will-change-transform`}
+          />
+        ) : (
+          <img
+            src={resolvedSrc}
+            alt={alt}
+            onError={() => setHasError(true)}
+            className={`w-full h-full object-cover object-top ${shapeClass} transition-transform duration-700 group-hover:scale-[1.03] opacity-100`}
+          />
+        )
       ) : null}
 
       {showFallback && (
