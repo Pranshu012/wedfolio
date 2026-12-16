@@ -145,20 +145,112 @@ export function PalaceMandalaScratchReveal({
 
   const resolvedInstruction = foilInstruction || foilInstructionLine1 || 'Scratch to reveal';
 
-  // Restrained antique-gold champagne motes on completion
+  // Track celebratory burst timeouts so unmount never fires orphaned showers
+  const burstTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  useEffect(() => {
+    const timers = burstTimersRef.current;
+    return () => {
+      timers.forEach((id) => clearTimeout(id));
+      timers.length = 0;
+    };
+  }, []);
+
+  // Royal floral petal & antique-gold shower on scratch reveal
   const triggerRestrainedCelebration = useCallback(() => {
     if (shouldReduceMotion) return;
+
+    const colors = [
+      '#B58A3B', // Antique Gold
+      '#E5CA88', // Champagne Gold
+      '#781B32', // Deep Burgundy
+      '#B8405E', // Royal Rose
+      '#E89BA8', // Soft Blush Rose
+      '#FFF6E9', // Ivory Blossom
+    ];
+
+    let shapes: confetti.Shape[] = ['circle', 'square'];
+    try {
+      if (typeof confetti.shapeFromPath === 'function') {
+        const petalShape = confetti.shapeFromPath({
+          path: 'M12 2 C17.5 6.5, 19.5 14, 12 22 C4.5 14, 6.5 6.5, 12 2 Z',
+        });
+        const blossomShape = confetti.shapeFromPath({
+          path: 'M12 1 C14.4 5.2, 14.2 8.6, 12 10.2 C9.8 8.6, 9.6 5.2, 12 1 Z M22.5 8.8 C18.4 10.8, 15 11.2, 13.2 9.8 C14.4 7.4, 18.2 6.8, 22.5 8.8 Z M18.6 20.6 C15.2 17.8, 13.6 14.4, 14 12.2 C16.6 12, 18.8 15.6, 18.6 20.6 Z M5.4 20.6 C5.2 15.6, 7.4 12, 10 12.2 C10.4 14.4, 8.8 17.8, 5.4 20.6 Z M1.5 8.8 C5.8 6.8, 9.6 7.4, 10.8 9.8 C9 11.2, 5.6 10.8, 1.5 8.8 Z',
+        });
+        shapes = [petalShape, petalShape, blossomShape, 'circle'];
+      }
+    } catch {
+      shapes = ['circle', 'square'];
+    }
+
+    // 1. Primary floral bloom upward & outward from the mandala medallion
     confetti({
-      particleCount: 14,
-      spread: 38,
-      startVelocity: 13,
-      ticks: 55,
-      gravity: 0.95,
-      origin: { y: 0.54 },
-      colors: ['#B58A3B', '#E5CA88', '#781B32', '#FFF9F2'],
-      shapes: ['circle'],
-      scalar: 0.72,
+      particleCount: 56,
+      spread: 88,
+      startVelocity: 26,
+      ticks: 160,
+      gravity: 0.6,
+      decay: 0.93,
+      origin: { x: 0.5, y: 0.52 },
+      colors,
+      shapes,
+      scalar: 1.15,
+      disableForReducedMotion: true,
     });
+
+    // 2. Layered side drifts + overhead floating flower shower
+    const t1 = setTimeout(() => {
+      confetti({
+        particleCount: 30,
+        angle: 64,
+        spread: 62,
+        startVelocity: 22,
+        ticks: 175,
+        gravity: 0.5,
+        decay: 0.93,
+        drift: 0.35,
+        origin: { x: 0.35, y: 0.46 },
+        colors,
+        shapes,
+        scalar: 1.2,
+        disableForReducedMotion: true,
+      });
+      confetti({
+        particleCount: 30,
+        angle: 116,
+        spread: 62,
+        startVelocity: 22,
+        ticks: 175,
+        gravity: 0.5,
+        decay: 0.93,
+        drift: -0.35,
+        origin: { x: 0.65, y: 0.46 },
+        colors,
+        shapes,
+        scalar: 1.2,
+        disableForReducedMotion: true,
+      });
+    }, 180);
+
+    const t2 = setTimeout(() => {
+      confetti({
+        particleCount: 36,
+        angle: 270,
+        spread: 115,
+        startVelocity: 11,
+        ticks: 195,
+        gravity: 0.4,
+        decay: 0.94,
+        origin: { x: 0.5, y: 0.22 },
+        colors,
+        shapes,
+        scalar: 1.15,
+        disableForReducedMotion: true,
+      });
+    }, 340);
+
+    burstTimersRef.current.push(t1, t2);
   }, [shouldReduceMotion]);
 
   const handleRevealAll = useCallback(() => {
