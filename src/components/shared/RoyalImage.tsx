@@ -33,7 +33,6 @@ export function RoyalAvatar({
   themeVariant = 'royal',
 }: RoyalAvatarProps) {
   const [hasError, setHasError] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
 
   const resolvedSrc = resolveMediaSrc(src);
   const showFallback = !resolvedSrc || hasError;
@@ -60,11 +59,8 @@ export function RoyalAvatar({
         <img
           src={resolvedSrc}
           alt={alt}
-          onLoad={() => setIsLoaded(true)}
           onError={() => setHasError(true)}
-          className={`w-full h-full object-cover object-top ${shapeClass} transition-all duration-700 group-hover:scale-[1.03] ${
-            isLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-          }`}
+          className={`w-full h-full object-cover object-top ${shapeClass} transition-transform duration-700 group-hover:scale-[1.03] opacity-100`}
         />
       ) : null}
 
@@ -128,7 +124,6 @@ export function RoyalGalleryImage({
   frameClassName = 'aspect-[4/5]',
 }: RoyalGalleryImageProps) {
   const [hasError, setHasError] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const isPalace = themeVariant === 'palace';
   const resolvedSrc = resolveMediaSrc(src) || src;
@@ -192,11 +187,8 @@ export function RoyalGalleryImage({
           <img
             src={resolvedSrc}
             alt={alt}
-            onLoad={() => setIsLoaded(true)}
             onError={() => setHasError(true)}
-            className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
-              isLoaded ? 'opacity-100' : 'opacity-0'
-            }`}
+            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] opacity-100"
           />
         )}
 
