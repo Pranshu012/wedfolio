@@ -13,7 +13,7 @@ export function PalaceGallerySection({ items }: PalaceGallerySectionProps) {
     <PalacePhotoDeck
       items={items}
       title="Captured Moments"
-      subtitle="Swipe right through our cherished memories."
+      subtitle="Swipe left through our cherished memories."
     />
   );
 }

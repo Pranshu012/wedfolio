@@ -4,13 +4,14 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   motion,
   AnimatePresence,
+  animate,
   useMotionValue,
   useTransform,
   useReducedMotion,
   type PanInfo,
   type Variants,
 } from 'motion/react';
-import { ChevronLeft, ChevronRight, ArrowRight, X, Expand } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowLeft, X, Expand } from 'lucide-react';
 import type { PublicGalleryItem } from '@/modules/publishing/domain/public-snapshot.schema';
 import { assetUrl } from '@/lib/utils';
 import { MOTION_EASINGS, getHeadingVariants } from '@/lib/design-system/motion';
@@ -25,9 +26,9 @@ interface PalacePhotoDeckProps {
 
 const STACK_OFFSETS = [
   { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1, zIndex: 40 },
-  { x: 14, y: 8, rotate: 3.4, scale: 0.955, opacity: 0.94, zIndex: 30 },
-  { x: -12, y: 15, rotate: -3.0, scale: 0.91, opacity: 0.86, zIndex: 20 },
-  { x: 9, y: 21, rotate: 2.0, scale: 0.865, opacity: 0.72, zIndex: 10 },
+  { x: 12, y: 8, rotate: 3.0, scale: 0.955, opacity: 0.94, zIndex: 30 },
+  { x: -10, y: 15, rotate: -2.6, scale: 0.91, opacity: 0.85, zIndex: 20 },
+  { x: 8, y: 21, rotate: 1.8, scale: 0.865, opacity: 0.72, zIndex: 10 },
 ] as const;
 
 const cardExitVariants: Variants = {
@@ -35,12 +36,13 @@ const cardExitVariants: Variants = {
     custom.reduce
       ? { opacity: 0, transition: { duration: 0.2 } }
       : {
-          x: (custom.dir >= 0 ? 1 : -1) * 340,
-          y: -14,
-          rotate: (custom.dir >= 0 ? 1 : -1) * 18,
+          // dir >= 0 (next photo, swiped right-to-left) glides cleanly out left; dir < 0 glides right
+          x: custom.dir >= 0 ? -340 : 340,
+          y: -8,
+          rotate: custom.dir >= 0 ? -12 : 12,
           opacity: 0,
           scale: 0.94,
-          transition: { duration: 0.36, ease: MOTION_EASINGS.ceremonial },
+          transition: { duration: 0.38, ease: MOTION_EASINGS.ceremonial },
         },
 };
 
@@ -56,8 +58,9 @@ interface DeckCardProps {
   cardIndex: number;
   total: number;
   stackDepth: number;
+  swipeDirection: 1 | -1;
   shouldReduceMotion: boolean;
-  onSwipeNext: (direction?: 1 | -1) => void;
+  onNavigate: (direction: 1 | -1) => void;
   onOpenLightbox: (index: number) => void;
 }
 
@@ -66,14 +69,18 @@ function DeckCard({
   cardIndex,
   total,
   stackDepth,
+  swipeDirection,
   shouldReduceMotion,
-  onSwipeNext,
+  onNavigate,
   onOpenLightbox,
 }: DeckCardProps) {
   const isFront = stackDepth === 0;
   const target = STACK_OFFSETS[Math.min(stackDepth, STACK_OFFSETS.length - 1)];
+
+  // Drag lives strictly on the inner wrapper so it never conflicts with outer stack animate/exit transforms
   const dragX = useMotionValue(0);
-  const dragRotate = useTransform(dragX, [-240, 0, 240], [-14, 0, 14]);
+  const dragRotate = useTransform(dragX, [-260, 0, 260], [-12, 0, 12]);
+  const dragOpacity = useTransform(dragX, [-280, -140, 0, 140, 280], [0.65, 0.94, 1, 0.94, 0.65]);
   const wasDraggedRef = useRef(false);
 
   const handleDragStart = () => {
@@ -81,13 +88,17 @@ function DeckCard({
   };
 
   const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    const swipedRight = info.offset.x > 65 || info.velocity.x > 320;
-    const swipedLeft = info.offset.x < -65 || info.velocity.x < -320;
+    // Natural right-to-left swipe (negative offset / velocity) reveals the NEXT photo
+    const swipedNext = info.offset.x < -48 || info.velocity.x < -250;
+    const swipedPrev = info.offset.x > 48 || info.velocity.x > 250;
 
-    if (swipedRight) {
-      onSwipeNext(1);
-    } else if (swipedLeft) {
-      onSwipeNext(-1);
+    if (swipedNext) {
+      // Do NOT snap dragX back to 0 — let outer cardExitVariants fly out smoothly from current finger offset
+      onNavigate(1);
+    } else if (swipedPrev) {
+      onNavigate(-1);
+    } else {
+      animate(dragX, 0, { type: 'spring', stiffness: 320, damping: 28 });
     }
 
     setTimeout(() => {
@@ -97,27 +108,29 @@ function DeckCard({
 
   const handleCardClick = () => {
     if (!isFront) {
-      onSwipeNext(1);
+      onNavigate(1);
       return;
     }
     if (wasDraggedRef.current) return;
     onOpenLightbox(cardIndex);
   };
 
+  const initialProps = shouldReduceMotion
+    ? { opacity: 0 }
+    : isFront && swipeDirection < 0
+      ? { x: -240, y: 0, rotate: -10, scale: 0.96, opacity: 0 }
+      : {
+          x: target.x,
+          y: target.y + 10,
+          scale: target.scale * 0.96,
+          rotate: target.rotate,
+          opacity: 0,
+        };
+
   return (
     <motion.figure
       variants={cardExitVariants}
-      initial={
-        shouldReduceMotion
-          ? { opacity: 0 }
-          : {
-              x: target.x,
-              y: target.y + 12,
-              scale: target.scale * 0.94,
-              rotate: target.rotate,
-              opacity: 0,
-            }
-      }
+      initial={initialProps}
       animate={{
         x: target.x,
         y: target.y,
@@ -128,71 +141,77 @@ function DeckCard({
       exit="exit"
       transition={{
         type: 'spring',
-        stiffness: 260,
-        damping: 24,
+        stiffness: 210,
+        damping: 26,
+        mass: 0.9,
       }}
-      drag={isFront ? 'x' : false}
-      dragConstraints={{ left: 0, right: 0 }}
-      dragElastic={0.85}
-      onDragStart={handleDragStart}
-      onDragEnd={handleDragEnd}
-      whileDrag={{ cursor: 'grabbing', scale: 1.015 }}
-      onClick={handleCardClick}
-      style={{
-        zIndex: target.zIndex,
-        x: isFront ? dragX : undefined,
-        rotate: isFront && !shouldReduceMotion ? dragRotate : undefined,
-        touchAction: isFront ? 'pan-y' : 'auto',
-      }}
-      className={`group absolute inset-0 flex flex-col rounded-2xl border bg-[#FFFDF9] p-2.5 sm:p-3 select-none ${
-        isFront
-          ? 'cursor-grab active:cursor-grabbing border-[#C5A052]/85 shadow-[0_22px_50px_rgba(84,23,44,0.18)]'
-          : 'cursor-pointer border-[#C5A052]/60 shadow-[0_12px_28px_rgba(84,23,44,0.10)]'
-      }`}
+      style={{ zIndex: target.zIndex }}
+      className="absolute inset-0 will-change-transform"
     >
-      {/* Subtle Inner Heirloom Rim */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-1.5 rounded-xl border border-[#E8D4A4]/75 z-10"
-      />
-
-      {/* Photograph Viewport */}
-      <div className="relative flex-1 w-full overflow-hidden rounded-xl bg-[#EDE0CE]/60 border border-[#E8D4A4]/60">
-        <img
-          src={resolveGallerySrc(item.url)}
-          alt={item.caption || `Shreya & Pranshu Photo ${cardIndex + 1}`}
-          draggable={false}
-          className="w-full h-full object-cover object-top pointer-events-none transition-transform duration-500 group-hover:scale-[1.02]"
+      <motion.div
+        drag={isFront ? 'x' : false}
+        onDragStart={handleDragStart}
+        onDragEnd={handleDragEnd}
+        whileDrag={{ cursor: 'grabbing', scale: 1.01 }}
+        onClick={handleCardClick}
+        style={{
+          x: isFront ? dragX : 0,
+          rotate: isFront && !shouldReduceMotion ? dragRotate : 0,
+          opacity: isFront && !shouldReduceMotion ? dragOpacity : 1,
+          touchAction: isFront ? 'pan-y' : 'auto',
+        }}
+        className={`group relative w-full h-full flex flex-col rounded-2xl border bg-[#FFFDF9] p-2.5 sm:p-3 select-none will-change-transform ${
+          isFront
+            ? 'cursor-grab active:cursor-grabbing border-[#C5A052]/85 shadow-[0_18px_42px_rgba(84,23,44,0.16)]'
+            : 'cursor-pointer border-[#C5A052]/60 shadow-[0_10px_24px_rgba(84,23,44,0.09)]'
+        }`}
+      >
+        {/* Subtle Inner Heirloom Rim */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-1.5 rounded-xl border border-[#E8D4A4]/75 z-10"
         />
 
-        {/* Subtle Darkening Wash on Buried Stack Cards */}
-        {!isFront && (
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[#FFF6E9]/20 pointer-events-none"
+        {/* Photograph Viewport */}
+        <div className="relative flex-1 w-full overflow-hidden rounded-xl bg-[#EDE0CE]/60 border border-[#E8D4A4]/60">
+          <img
+            src={resolveGallerySrc(item.url)}
+            alt={item.caption || `Shreya & Pranshu Photo ${cardIndex + 1}`}
+            loading="eager"
+            decoding="async"
+            draggable={false}
+            className="w-full h-full object-cover object-top pointer-events-none transition-transform duration-500 group-hover:scale-[1.02]"
           />
-        )}
 
-        {/* Top-Right Expand Hint on Front Card */}
-        {isFront && (
-          <span
-            aria-hidden="true"
-            className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-[#390C1C]/65 border border-[#C5A052]/70 text-[#FFF6E9] flex items-center justify-center opacity-80 group-hover:opacity-100 transition-opacity backdrop-blur-sm"
-          >
-            <Expand className="w-3.5 h-3.5" />
+          {/* Subtle Veil on Buried Stack Cards */}
+          {!isFront && (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[#FFF6E9]/18 pointer-events-none"
+            />
+          )}
+
+          {/* Top-Right Expand Hint on Front Card */}
+          {isFront && (
+            <span
+              aria-hidden="true"
+              className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-[#390C1C]/65 border border-[#C5A052]/70 text-[#FFF6E9] flex items-center justify-center opacity-80 group-hover:opacity-100 transition-opacity backdrop-blur-sm"
+            >
+              <Expand className="w-3.5 h-3.5" />
+            </span>
+          )}
+        </div>
+
+        {/* Archival Bottom Caption & Counter Strip */}
+        <figcaption className="relative z-10 pt-2.5 pb-0.5 px-1.5 flex items-center justify-between gap-2 text-left">
+          <span className="font-cormorant italic text-sm sm:text-base text-[#54172C] font-medium truncate">
+            {item.caption || 'Cherished Memory'}
           </span>
-        )}
-      </div>
-
-      {/* Archival Bottom Caption & Counter Strip */}
-      <figcaption className="relative z-10 pt-2.5 pb-0.5 px-1.5 flex items-center justify-between gap-2 text-left">
-        <span className="font-cormorant italic text-sm sm:text-base text-[#54172C] font-medium truncate">
-          {item.caption || 'Cherished Memory'}
-        </span>
-        <span className="font-cinzel text-[10px] tracking-[0.2em] text-[#A17C43] uppercase font-semibold flex-shrink-0">
-          {String(cardIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-        </span>
-      </figcaption>
+          <span className="font-cinzel text-[10px] tracking-[0.2em] text-[#A17C43] uppercase font-semibold flex-shrink-0">
+            {String(cardIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+          </span>
+        </figcaption>
+      </motion.div>
     </motion.figure>
   );
 }
@@ -200,7 +219,7 @@ function DeckCard({
 export function PalacePhotoDeck({
   items,
   title = 'Captured Moments',
-  subtitle = 'Swipe right through our cherished memories.',
+  subtitle = 'Swipe left through our cherished memories.',
 }: PalacePhotoDeckProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [swipeDirection, setSwipeDirection] = useState<1 | -1>(1);
@@ -279,7 +298,7 @@ export function PalacePhotoDeck({
 
         {/* Stacked Photo Card Deck */}
         <motion.div
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 24 }}
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65, ease: MOTION_EASINGS.ceremonial }}
@@ -288,7 +307,7 @@ export function PalacePhotoDeck({
           <div
             className="relative w-[min(80vw,310px)] sm:w-[350px] md:w-[380px] aspect-[4/5] my-2"
             role="region"
-            aria-label="Couple Photo Deck — swipe right to browse photos"
+            aria-label="Couple Photo Deck — swipe right to left for next photo"
           >
             <AnimatePresence custom={{ dir: swipeDirection, reduce: !!shouldReduceMotion }}>
               {visibleCards.map(({ item, idx, depth }) => (
@@ -298,33 +317,35 @@ export function PalacePhotoDeck({
                   cardIndex={idx}
                   total={total}
                   stackDepth={depth}
+                  swipeDirection={swipeDirection}
                   shouldReduceMotion={!!shouldReduceMotion}
-                  onSwipeNext={advanceDeck}
+                  onNavigate={advanceDeck}
                   onOpenLightbox={setLightboxIndex}
                 />
               ))}
             </AnimatePresence>
           </div>
 
-          {/* Interactive Deck Controls & Swipe Right Cue */}
+          {/* Interactive Deck Controls (Right-to-Left Next Photo + Previous) */}
           <div className="mt-8 flex items-center justify-center gap-3 sm:gap-4">
             <button
               type="button"
-              onClick={() => advanceDeck(-1)}
-              aria-label="Previous photo"
-              className="w-10 h-10 rounded-full border border-[#C5A052]/70 bg-[#FFFDF9] text-[#721F37] hover:border-[#721F37] hover:bg-[#FFF6E9] flex items-center justify-center transition-all shadow-sm active:scale-95 cursor-pointer"
+              onClick={() => advanceDeck(1)}
+              aria-label="Swipe left for next photo"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-b from-[#721F37] to-[#54172C] hover:brightness-110 active:scale-[0.97] text-[#FFF6E9] border border-[#C5A052]/80 shadow-[0_8px_22px_rgba(84,23,44,0.24)] font-montserrat text-[10px] sm:text-[11px] uppercase tracking-[0.18em] font-semibold transition-all cursor-pointer"
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ArrowLeft className="w-3.5 h-3.5 text-[#E8D4A4]" />
+              <span>Next Photo</span>
             </button>
 
             <button
               type="button"
-              onClick={() => advanceDeck(1)}
-              aria-label="Swipe right to next photo"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-b from-[#721F37] to-[#54172C] hover:brightness-110 active:scale-[0.97] text-[#FFF6E9] border border-[#C5A052]/80 shadow-[0_8px_22px_rgba(84,23,44,0.24)] font-montserrat text-[10px] sm:text-[11px] uppercase tracking-[0.18em] font-semibold transition-all cursor-pointer"
+              onClick={() => advanceDeck(-1)}
+              aria-label="Previous photo"
+              title="Previous photo"
+              className="w-10 h-10 rounded-full border border-[#C5A052]/70 bg-[#FFFDF9] text-[#721F37] hover:border-[#721F37] hover:bg-[#FFF6E9] flex items-center justify-center transition-all shadow-sm active:scale-95 cursor-pointer"
             >
-              <span>Swipe Right</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#E8D4A4]" />
+              <ChevronRight className="w-4 h-4" />
             </button>
           </div>
 
