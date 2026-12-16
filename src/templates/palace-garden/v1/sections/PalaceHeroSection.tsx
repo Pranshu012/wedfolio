@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState, useCallback } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import { PalaceHeroIllustration } from '../components/PalaceHeroIllustration';
 import { PalaceOpeningEnvelope } from '../components/PalaceOpeningEnvelope';
@@ -17,9 +17,14 @@ interface PalaceHeroSectionProps {
 
 export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
   const heroRef = useRef<HTMLElement>(null);
+  const [isInvitationOpened, setIsInvitationOpened] = useState(false);
   const coupleNames = `${content.couple.bride.fullName} & ${content.couple.groom.fullName}`;
   const dateParts = parseWeddingDateParts(content.eventDate);
   const shouldReduceMotion = useReducedMotion();
+
+  const handleInvitationOpened = useCallback(() => {
+    setIsInvitationOpened(true);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -43,6 +48,7 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
         weddingTitle={content.weddingTitle}
         coupleNames={coupleNames}
         eventDate={content.eventDate}
+        onOpenComplete={handleInvitationOpened}
       />
 
       {/* 4. Central Content Area (Warm Ivory, Deep Burgundy #851B3D, Deep Teal #125144, Gold #B58A3B) */}
@@ -125,6 +131,7 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
           className="w-full flex justify-center mt-10 sm:mt-[60px]"
         >
           <PalaceMandalaScratchReveal
+            isReady={isInvitationOpened}
             dateLine1={dateParts.dateLine1}
             dateLine2={dateParts.dateLine2}
             supportingText="The day we begin forever."

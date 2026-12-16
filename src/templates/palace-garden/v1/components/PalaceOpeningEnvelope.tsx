@@ -12,6 +12,7 @@ interface PalaceOpeningEnvelopeProps {
   weddingTitle: string;
   coupleNames: string;
   eventDate?: string;
+  autoOpenDelayMs?: number;
   onOpenComplete?: () => void;
 }
 
@@ -139,17 +140,23 @@ function BurgundyJacquardArtwork({
  */
 export function PalaceOpeningEnvelope({
   coupleNames,
+  autoOpenDelayMs = 12000,
   onOpenComplete,
 }: PalaceOpeningEnvelopeProps) {
   const [curtainState, setCurtainState] = useState<CurtainState>('closed');
   const shouldReduceMotion = useReducedMotion();
   const uid = useId().replace(/:/g, '');
   const finishTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const autoOpenTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const clearTimer = useCallback(() => {
     if (finishTimerRef.current) {
       clearTimeout(finishTimerRef.current);
       finishTimerRef.current = null;
+    }
+    if (autoOpenTimerRef.current) {
+      clearTimeout(autoOpenTimerRef.current);
+      autoOpenTimerRef.current = null;
     }
   }, []);
 
@@ -192,6 +199,23 @@ export function PalaceOpeningEnvelope({
       onOpenComplete?.();
     }, 3000);
   }, [curtainState, clearTimer, onOpenComplete]);
+
+  // Automatically open the curtain after 12s if the guest hasn't clicked Tap to Open yet
+  useEffect(() => {
+    if (curtainState !== 'closed' || shouldReduceMotion || autoOpenDelayMs <= 0) {
+      return;
+    }
+    autoOpenTimerRef.current = setTimeout(() => {
+      handleOpen();
+    }, autoOpenDelayMs);
+
+    return () => {
+      if (autoOpenTimerRef.current) {
+        clearTimeout(autoOpenTimerRef.current);
+        autoOpenTimerRef.current = null;
+      }
+    };
+  }, [curtainState, shouldReduceMotion, autoOpenDelayMs, handleOpen]);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') {

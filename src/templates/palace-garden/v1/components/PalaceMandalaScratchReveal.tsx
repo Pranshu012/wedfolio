@@ -17,6 +17,8 @@ export interface PalaceMandalaScratchRevealProps {
   foilTagline?: string;
   foilInstructionLine1?: string;
   foilInstructionLine2?: string;
+  isReady?: boolean;
+  autoRevealDelayMs?: number;
   onRevealed?: () => void;
   className?: string;
 }
@@ -128,13 +130,17 @@ export function PalaceMandalaScratchReveal({
   supportingLabel = 'OUR WEDDING DATE',
   foilInstruction,
   foilInstructionLine1 = 'Scratch to reveal',
+  isReady = true,
+  autoRevealDelayMs = 12000,
   onRevealed,
   className,
 }: PalaceMandalaScratchRevealProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [isRevealed, setIsRevealed] = useState(false);
   const [isScratching, setIsScratching] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [isInView, setIsInView] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
   const resolvedInstruction = foilInstruction || foilInstructionLine1 || 'Scratch to reveal';
@@ -233,6 +239,39 @@ export function PalaceMandalaScratchReveal({
     initCanvas();
   }, [initCanvas]);
 
+  // Track when scratch medallion is visible so the auto-reveal countdown only starts once seen
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setIsInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsInView(true);
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  // Automatically reveal the wedding date after 12s once the curtain has opened & card is visible
+  useEffect(() => {
+    if (!isReady || !isInView || isRevealed || isScratching || autoRevealDelayMs <= 0) {
+      return;
+    }
+    const timer = setTimeout(() => {
+      handleRevealAll();
+    }, autoRevealDelayMs);
+
+    return () => clearTimeout(timer);
+  }, [isReady, isInView, isRevealed, isScratching, autoRevealDelayMs, handleRevealAll]);
+
   // Reveal automatically once ~48% of the inner foil circle has been scratched
   const checkScratchPercentage = () => {
     const canvas = canvasRef.current;
@@ -325,6 +364,7 @@ export function PalaceMandalaScratchReveal({
 
   return (
     <section
+      ref={sectionRef}
       aria-label="Wedding Date Reveal"
       className={cn(
         'relative flex flex-col items-center justify-center text-center w-full max-w-[330px] min-[390px]:max-w-[365px] sm:max-w-[430px] mx-auto px-5 pt-5 pb-7 sm:px-8 sm:pt-6 sm:pb-8 rounded-2xl bg-[#FFFDF8]/92 border border-[#B58A3B]/35 shadow-[0_8px_24px_rgba(84,59,48,0.06)] overflow-hidden select-none',
