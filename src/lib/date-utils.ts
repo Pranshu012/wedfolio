@@ -67,6 +67,31 @@ export function parseWeddingDateParts(eventDate: string): WeddingDateParts {
   };
 }
 
+const WEEKDAY_NAMES = [
+  'Sunday',
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+] as const;
+
+/**
+ * Formats a YYYY-MM-DD date string to "THURSDAY – 28 JANUARY 2027" without timezone drift.
+ */
+export function formatEventDayHeader(eventDate: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(eventDate.trim());
+  if (!match) return eventDate;
+  const year = Number(match[1]);
+  const monthIndex = Math.max(0, Math.min(11, Number(match[2]) - 1));
+  const day = Number(match[3]);
+  const utcDay = new Date(Date.UTC(year, monthIndex, day)).getUTCDay();
+  const weekday = WEEKDAY_NAMES[utcDay].toUpperCase();
+  const month = MONTH_NAMES[monthIndex].toUpperCase();
+  return `${weekday} – ${String(day).padStart(2, '0')} ${month} ${year}`;
+}
+
 /**
  * Formats 24h "HH:mm" into "06:00 PM".
  */

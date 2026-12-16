@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lato:wght@400;700&family=Montserrat:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lato:wght@400;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -79,6 +79,10 @@ h1, h2, h3, h4, .font-heading {
 
 .font-devanagari {
   font-family: 'Noto Serif Devanagari', 'Kohinoor Devanagari', Georgia, serif;
+}
+
+.font-lora {
+  font-family: 'Lora', Georgia, serif;
 }
 
 @keyframes royalPlaqueShimmer {
