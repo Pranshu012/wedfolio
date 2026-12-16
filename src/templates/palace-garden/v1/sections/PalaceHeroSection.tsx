@@ -45,81 +45,81 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
         eventDate={content.eventDate}
       />
 
-      {/* 4. Central Content Area (Sunlit Alabaster, Royal Rani Crimson, Emerald & Gold) */}
+      {/* 4. Central Content Area (Warm Ivory, Deep Burgundy #851B3D, Deep Teal #125144, Gold #B58A3B) */}
       <motion.div
         style={shouldReduceMotion ? undefined : { y: copyParallaxY }}
-        className="relative z-20 px-4 max-w-2xl mx-auto flex flex-col items-center mt-2 sm:mt-4 [text-shadow:0_1px_10px_rgba(255,249,242,0.92)] md:[text-shadow:none]"
+        className="relative z-20 px-5 sm:px-6 max-w-4xl mx-auto flex flex-col items-center mt-2 sm:mt-4 [text-shadow:0_1px_10px_rgba(255,249,242,0.92)] md:[text-shadow:none]"
       >
-        {/* Sacred Traditional Invocation in Antique Gold */}
+        {/* Sacred Traditional Invocation in Antique Gold (#B58A3B) */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: MOTION_EASINGS.ceremonial }}
-          className="mb-2 sm:mb-3 px-4 sm:px-0"
+          className="mb-5 sm:mb-6"
         >
-          <span className="text-[#9E6D16] sm:text-[#B88322] text-[11px] sm:text-sm font-serif tracking-[0.2em] sm:tracking-[0.3em] uppercase font-semibold">
+          <span className="text-[#B58A3B] text-xs sm:text-sm font-cormorant tracking-[0.22em] sm:tracking-[0.28em] uppercase font-semibold">
             || Shree Vitaragaya Namah ||
           </span>
         </motion.div>
 
-        {/* Sacred Antique-Gold Jain Symbol */}
+        {/* Original Sacred Antique-Gold Jain Symbol SVG Asset */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.65, delay: 0.1, ease: MOTION_EASINGS.ceremonial }}
-          className="mt-0.5 mb-3 sm:mb-4 flex items-center justify-center"
+          className="flex items-center justify-center"
         >
           <img
             src={assetUrl('/themes/palace-garden/jain-symbol-gold.svg')}
             alt="Sacred Jain Symbol"
-            className="w-6 h-7 sm:w-8 sm:h-9 object-contain"
+            className="w-7 h-8 sm:w-9 sm:h-10 object-contain"
           />
         </motion.div>
 
-        {/* Families Eyebrow in Jewel Peacock Emerald */}
+        {/* Families Eyebrow in Deep Teal (#125144, Lato) */}
         <motion.p
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: MOTION_EASINGS.ceremonial }}
-          className="text-[#0E4D45] text-[11px] sm:text-sm uppercase tracking-[0.2em] sm:tracking-[0.25em] font-serif mt-2.5 sm:mt-3 font-semibold"
+          className="text-[#125144] text-[11px] sm:text-[13px] uppercase tracking-[0.2em] sm:tracking-[0.24em] font-lato mt-8 sm:mt-10 font-bold"
         >
           Together with their families
         </motion.p>
 
-        {/* Grand Couple Names in Vibrant Royal Rani Crimson */}
+        {/* Grand Couple Names in Deep Burgundy (#851B3D, Cormorant Garamond, 42-48px mobile / 76-84px desktop) */}
         <motion.h1
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.3, ease: MOTION_EASINGS.ceremonial }}
-          className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-[#8C1643] tracking-wide mt-2 sm:mt-3 px-2 drop-shadow-[0_2px_10px_rgba(140,22,67,0.08)]"
+          className="text-[42px] min-[390px]:text-[46px] sm:text-[62px] md:text-[76px] lg:text-[80px] leading-[1.08] font-cormorant font-bold text-[#851B3D] tracking-[0.01em] sm:tracking-[0.02em] mt-4 sm:mt-5 px-1 drop-shadow-[0_2px_8px_rgba(133,27,61,0.06)]"
         >
           {coupleNames}
         </motion.h1>
 
-        {/* Editorial Hero Heading & Subtitle */}
+        {/* Editorial Hero Tagline (#851B3D) & Supporting Sentence (#55443C, Lato) */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.42, ease: MOTION_EASINGS.ceremonial }}
-          className="mt-3 sm:mt-4 px-4 max-w-md mx-auto flex flex-col items-center"
+          className="mt-5 sm:mt-6 max-w-md mx-auto flex flex-col items-center"
         >
-          <p className="text-xs sm:text-sm font-serif uppercase tracking-[0.24em] text-[#B82358] font-semibold">
+          <p className="text-xs sm:text-sm font-cormorant uppercase tracking-[0.22em] sm:tracking-[0.25em] text-[#851B3D] font-bold">
             The Beginning of Forever
           </p>
-          <p className="text-sm sm:text-base font-serif italic text-[#4F383F] mt-1 font-normal leading-relaxed">
+          <p className="text-sm sm:text-[15px] font-lato text-[#55443C] mt-3 sm:mt-4 font-normal leading-relaxed">
             A celebration of love and togetherness.
           </p>
         </motion.div>
 
-        {/* Antique Gold Ornamental Divider */}
-        <SectionDivider className="my-3 sm:my-4" />
+        {/* Antique Gold Ornamental Divider (Tightened top/bottom margin) */}
+        <SectionDivider className="mt-4 mb-0 sm:mt-5 sm:mb-0" />
 
-        {/* 4. Royal Ornamental Gold Mandala Scratch-to-Reveal Wedding Date */}
+        {/* 4. Royal Ornamental Gold Mandala Scratch-to-Reveal Wedding Date (36-44px mobile / 55-65px desktop gap) */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.65, ease: MOTION_EASINGS.ceremonial }}
-          className="w-full flex justify-center mt-1 sm:mt-2"
+          className="w-full flex justify-center mt-10 sm:mt-[60px]"
         >
           <PalaceMandalaScratchReveal
             dateLine1={dateParts.dateLine1}

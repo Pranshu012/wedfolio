@@ -327,7 +327,7 @@ export function PalaceMandalaScratchReveal({
     <section
       aria-label="Wedding Date Reveal"
       className={cn(
-        'relative flex flex-col items-center justify-center text-center my-4 sm:my-6 w-full max-w-[330px] min-[390px]:max-w-[365px] sm:max-w-[430px] mx-auto px-6 py-8 sm:px-9 sm:py-10 rounded-2xl bg-[#FFFDF8]/92 border border-[#B58A3B]/35 shadow-[0_8px_24px_rgba(84,59,48,0.06)] overflow-hidden select-none',
+        'relative flex flex-col items-center justify-center text-center w-full max-w-[330px] min-[390px]:max-w-[365px] sm:max-w-[430px] mx-auto px-5 pt-5 pb-7 sm:px-8 sm:pt-6 sm:pb-8 rounded-2xl bg-[#FFFDF8]/92 border border-[#B58A3B]/35 shadow-[0_8px_24px_rgba(84,59,48,0.06)] overflow-hidden select-none',
         className
       )}
     >
@@ -338,7 +338,7 @@ export function PalaceMandalaScratchReveal({
       {/* Centered Editorial Content Stack */}
       <div className="relative z-10 flex flex-col items-center justify-center text-center w-full">
         {/* 1. Delicate Gold Lotus SVG Ornament */}
-        <GoldLotusOrnament className="w-8 h-5 sm:w-9 sm:h-6 text-[#B58A3B] mb-3" />
+        <GoldLotusOrnament className="w-7 h-4.5 sm:w-8 sm:h-5 text-[#B58A3B] mb-2" />
 
         {/* 2. Small Heading: A SPECIAL MOMENT (Lato, Antique Gold) */}
         <span className="font-lato text-[10px] sm:text-[11px] uppercase tracking-[0.28em] font-bold text-[#B58A3B]">
