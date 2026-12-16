@@ -107,7 +107,7 @@ export default async function Image({ params }: Props) {
               marginBottom: '10px',
             }}
           >
-            || Shree Vitaragaya Namah ||
+            || Shree Adinathaya Namah ||
           </div>
 
           {/* Subtitle in Peacock Emerald */}
