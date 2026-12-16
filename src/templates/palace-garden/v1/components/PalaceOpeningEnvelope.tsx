@@ -6,7 +6,6 @@ import { ArrowRight } from 'lucide-react';
 import { MOTION_EASINGS } from '@/lib/design-system/motion';
 import { CoupleMonogram } from '@/components/shared/CoupleMonogram';
 import { assetUrl } from '@/lib/utils';
-import { parseWeddingDateParts } from '@/lib/date-utils';
 
 interface PalaceOpeningEnvelopeProps {
   sealText?: string;
@@ -140,14 +139,12 @@ function BurgundyJacquardArtwork({
  */
 export function PalaceOpeningEnvelope({
   coupleNames,
-  eventDate = '2027-01-31',
   onOpenComplete,
 }: PalaceOpeningEnvelopeProps) {
   const [curtainState, setCurtainState] = useState<CurtainState>('closed');
   const shouldReduceMotion = useReducedMotion();
   const uid = useId().replace(/:/g, '');
   const finishTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const dateParts = parseWeddingDateParts(eventDate);
 
   const clearTimer = useCallback(() => {
     if (finishTimerRef.current) {
@@ -657,16 +654,11 @@ export function PalaceOpeningEnvelope({
                   </div>
 
                   {/* 3. Couple Names (Cormorant Garamond, #721F37) */}
-                  <h2 className="font-cormorant text-[20px] min-[390px]:text-[22px] sm:text-[25px] font-bold text-[#721F37] tracking-wide leading-tight whitespace-nowrap">
+                  <h2 className="font-cormorant text-[20px] min-[390px]:text-[22px] sm:text-[25px] font-bold text-[#721F37] tracking-wide leading-tight whitespace-nowrap mb-4 sm:mb-5">
                     {coupleNames}
                   </h2>
 
-                  {/* 4. Supporting Date Text (Montserrat, #49352E) */}
-                  <p className="font-montserrat text-[7.5px] sm:text-[8.5px] tracking-[0.18em] uppercase font-medium text-[#49352E] mt-1 mb-2.5">
-                    {dateParts.fullDate}
-                  </p>
-
-                  {/* 5. Compact Double-Bezel Engraved Royal Burgundy Pill CTA Button */}
+                  {/* 4. Compact Double-Bezel Engraved Royal Burgundy Pill CTA Button */}
                   <button
                     type="button"
                     onClick={(e) => {
@@ -679,8 +671,8 @@ export function PalaceOpeningEnvelope({
                     className="group/cta inline-flex rounded-full p-[1.5px] bg-gradient-to-b from-[#D9BE7E] via-[#B58A3A] to-[#8C6622] shadow-[0_6px_16px_rgba(68,14,31,0.3)] transition-all duration-200 hover:brightness-105 hover:shadow-[0_10px_22px_rgba(68,14,31,0.38)] active:scale-[0.97] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A052] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF6E9]"
                   >
                     <span className="rounded-full p-[1.5px] bg-[#F5E4BE]">
-                      <span className="inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-b from-[#6E1A32] via-[#4E0D20] to-[#360714] border border-[#C5A052]/80 shadow-[inset_0_1px_1px_rgba(255,246,233,0.22)] px-3 min-[390px]:px-3.5 sm:px-4 py-1 sm:py-1.5 font-montserrat text-[7.5px] min-[390px]:text-[8px] sm:text-[8.5px] font-medium uppercase tracking-[0.13em] sm:tracking-[0.15em] text-[#FFF6E9] whitespace-nowrap">
-                        <span>Open Your Invitation</span>
+                      <span className="inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-b from-[#6E1A32] via-[#4E0D20] to-[#360714] border border-[#C5A052]/80 shadow-[inset_0_1px_1px_rgba(255,246,233,0.22)] px-3.5 min-[390px]:px-4 sm:px-5 py-1 sm:py-1.5 font-montserrat text-[7.5px] min-[390px]:text-[8px] sm:text-[8.5px] font-medium uppercase tracking-[0.15em] sm:tracking-[0.18em] text-[#FFF6E9] whitespace-nowrap">
+                        <span>Open Invitation</span>
                         <ArrowRight
                           strokeWidth={1.35}
                           className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#E8D4A4] transition-transform duration-200 group-hover/cta:translate-x-0.5 flex-shrink-0"
