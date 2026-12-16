@@ -263,6 +263,7 @@ export function PalacePhotoDeck({
   const [activeIndex, setActiveIndex] = useState(0);
   const [swipeDirection, setSwipeDirection] = useState<1 | -1>(1);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [lightboxDirection, setLightboxDirection] = useState<1 | -1>(1);
   const shouldReduceMotion = useReducedMotion();
 
   const total = items.length;
@@ -279,6 +280,16 @@ export function PalacePhotoDeck({
     });
   }, [items]);
 
+  // Prevent background page scrolling while full-screen photo viewer is open on mobile
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [lightboxIndex]);
+
   const advanceDeck = useCallback(
     (direction: 1 | -1 = 1) => {
       if (total <= 1) return;
@@ -292,11 +303,13 @@ export function PalacePhotoDeck({
 
   const handleLightboxNext = useCallback(() => {
     if (lightboxIndex === null) return;
+    setLightboxDirection(1);
     setLightboxIndex((lightboxIndex + 1) % total);
   }, [lightboxIndex, total]);
 
   const handleLightboxPrev = useCallback(() => {
     if (lightboxIndex === null) return;
+    setLightboxDirection(-1);
     setLightboxIndex((lightboxIndex - 1 + total) % total);
   }, [lightboxIndex, total]);
 
@@ -432,58 +445,124 @@ export function PalacePhotoDeck({
           role="dialog"
           aria-modal="true"
           aria-label="Full screen photo viewer"
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#1C040C]/92 backdrop-blur-md p-4"
+          className="fixed inset-0 z-[90] flex flex-col items-center justify-between bg-[#1C040C]/95 backdrop-blur-md px-3 py-4 sm:p-6 overflow-hidden"
           onClick={() => setLightboxIndex(null)}
         >
-          <button
-            type="button"
-            onClick={() => setLightboxIndex(null)}
-            className="absolute top-5 right-5 p-2 rounded-full bg-[#54172C] border border-[#C5A052] text-[#FFF6E9] hover:scale-110 transition-transform cursor-pointer"
-            aria-label="Close Lightbox"
-          >
-            <X className="w-6 h-6" />
-          </button>
-
-          {total > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleLightboxPrev();
-                }}
-                className="absolute left-3 md:left-8 p-2.5 md:p-3 rounded-full bg-[#54172C] border border-[#C5A052] text-[#FFF6E9] hover:scale-110 transition-transform cursor-pointer"
-                aria-label="Previous Photo"
-              >
-                <ChevronLeft className="w-6 h-6" />
-              </button>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleLightboxNext();
-                }}
-                className="absolute right-3 md:right-8 p-2.5 md:p-3 rounded-full bg-[#54172C] border border-[#C5A052] text-[#FFF6E9] hover:scale-110 transition-transform cursor-pointer"
-                aria-label="Next Photo"
-              >
-                <ChevronRight className="w-6 h-6" />
-              </button>
-            </>
-          )}
-
+          {/* Top Header Bar: Counter + Close Button (always above image layer) */}
           <div
-            className="relative max-w-4xl max-h-[85vh] w-full flex flex-col items-center"
+            className="relative z-30 w-full max-w-4xl flex items-center justify-between gap-3 shrink-0"
             onClick={(e) => e.stopPropagation()}
           >
-            <img
-              src={resolveGallerySrc(items[lightboxIndex].url)}
-              alt={items[lightboxIndex].caption || 'Royal Wedding Photo'}
-              className="max-w-full max-h-[75vh] object-contain rounded-lg border border-[#C5A052]/65 shadow-2xl"
-            />
+            <span className="font-cinzel text-xs tracking-[0.22em] text-[#E8D4A4] uppercase font-semibold px-3 py-1.5 rounded-full bg-[#54172C]/80 border border-[#C5A052]/50">
+              {String(lightboxIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+            </span>
+
+            <button
+              type="button"
+              onClick={() => setLightboxIndex(null)}
+              className="p-2.5 rounded-full bg-[#54172C] border border-[#C5A052] text-[#FFF6E9] hover:scale-110 active:scale-95 transition-transform cursor-pointer shadow-lg"
+              aria-label="Close Lightbox"
+            >
+              <X className="w-5 h-5 sm:w-6 sm:h-6" />
+            </button>
+          </div>
+
+          {/* Center Swipeable Image Stage */}
+          <div className="relative flex-1 w-full max-w-5xl min-h-0 flex items-center justify-center my-2 sm:my-4">
+            {/* Desktop / Tablet Side Arrows (explicit z-30 so image container never overlaps them) */}
+            {total > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleLightboxPrev();
+                  }}
+                  className="hidden sm:flex absolute left-2 md:left-4 z-30 p-2.5 md:p-3 rounded-full bg-[#54172C]/95 border border-[#C5A052] text-[#FFF6E9] hover:scale-110 active:scale-95 transition-transform cursor-pointer shadow-lg"
+                  aria-label="Previous Photo"
+                >
+                  <ChevronLeft className="w-6 h-6" />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleLightboxNext();
+                  }}
+                  className="hidden sm:flex absolute right-2 md:right-4 z-30 p-2.5 md:p-3 rounded-full bg-[#54172C]/95 border border-[#C5A052] text-[#FFF6E9] hover:scale-110 active:scale-95 transition-transform cursor-pointer shadow-lg"
+                  aria-label="Next Photo"
+                >
+                  <ChevronRight className="w-6 h-6" />
+                </button>
+              </>
+            )}
+
+            <motion.div
+              key={lightboxIndex}
+              drag={total > 1 ? 'x' : false}
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.55}
+              dragMomentum={false}
+              dragDirectionLock
+              onDragEnd={(_, info) => {
+                if (info.offset.x < -36 || info.velocity.x < -160) {
+                  handleLightboxNext();
+                } else if (info.offset.x > 36 || info.velocity.x > 160) {
+                  handleLightboxPrev();
+                }
+              }}
+              initial={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0.25, x: lightboxDirection >= 0 ? 52 : -52, scale: 0.98 }
+              }
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              transition={{ duration: 0.24, ease: MOTION_EASINGS.ceremonial }}
+              style={{ touchAction: 'none' }}
+              className="relative z-10 max-w-full max-h-full flex items-center justify-center px-1 sm:px-16 cursor-grab active:cursor-grabbing select-none"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <img
+                src={resolveGallerySrc(items[lightboxIndex].url)}
+                alt={items[lightboxIndex].caption || 'Royal Wedding Photo'}
+                draggable={false}
+                className="max-w-full max-h-[64vh] sm:max-h-[72vh] w-auto object-contain rounded-lg border border-[#C5A052]/70 shadow-2xl pointer-events-none"
+              />
+            </motion.div>
+          </div>
+
+          {/* Bottom Caption & Dedicated Mobile Prev/Next Navigation Bar */}
+          <div
+            className="relative z-30 w-full max-w-lg flex flex-col items-center gap-3 shrink-0 pb-[env(safe-area-inset-bottom)]"
+            onClick={(e) => e.stopPropagation()}
+          >
             {items[lightboxIndex].caption && (
-              <p className="mt-4 text-[#E8D4A4] font-cormorant text-lg italic text-center">
+              <p className="text-[#E8D4A4] font-cormorant text-base sm:text-lg italic text-center px-2">
                 {items[lightboxIndex].caption}
               </p>
+            )}
+
+            {total > 1 && (
+              <div className="flex sm:hidden items-center justify-center gap-5 w-full">
+                <button
+                  type="button"
+                  onClick={handleLightboxPrev}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#54172C] border border-[#C5A052] text-[#FFF6E9] active:scale-95 transition-transform font-montserrat text-[11px] uppercase tracking-[0.15em] font-medium cursor-pointer shadow-md"
+                  aria-label="Previous Photo"
+                >
+                  <ChevronLeft className="w-4 h-4 text-[#E8D4A4]" />
+                  <span>Prev</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleLightboxNext}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#54172C] border border-[#C5A052] text-[#FFF6E9] active:scale-95 transition-transform font-montserrat text-[11px] uppercase tracking-[0.15em] font-medium cursor-pointer shadow-md"
+                  aria-label="Next Photo"
+                >
+                  <span>Next</span>
+                  <ChevronRight className="w-4 h-4 text-[#E8D4A4]" />
+                </button>
+              </div>
             )}
           </div>
         </div>
