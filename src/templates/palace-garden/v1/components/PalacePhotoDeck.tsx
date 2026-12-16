@@ -5,6 +5,7 @@ import {
   motion,
   AnimatePresence,
   animate,
+  useIsPresent,
   useMotionValue,
   useTransform,
   useReducedMotion,
@@ -26,24 +27,36 @@ interface PalacePhotoDeckProps {
 
 const STACK_OFFSETS = [
   { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1, zIndex: 40 },
-  { x: 12, y: 8, rotate: 3.0, scale: 0.955, opacity: 0.94, zIndex: 30 },
-  { x: -10, y: 15, rotate: -2.6, scale: 0.91, opacity: 0.85, zIndex: 20 },
-  { x: 8, y: 21, rotate: 1.8, scale: 0.865, opacity: 0.72, zIndex: 10 },
+  { x: 12, y: 8, rotate: 2.8, scale: 0.955, opacity: 0.94, zIndex: 30 },
+  { x: -10, y: 15, rotate: -2.4, scale: 0.91, opacity: 0.85, zIndex: 20 },
+  { x: 8, y: 21, rotate: 1.6, scale: 0.865, opacity: 0.72, zIndex: 10 },
 ] as const;
 
 const cardExitVariants: Variants = {
-  exit: (custom: { dir: number; reduce: boolean }) =>
-    custom.reduce
-      ? { opacity: 0, transition: { duration: 0.2 } }
-      : {
-          // dir >= 0 (next photo, swiped right-to-left) glides cleanly out left; dir < 0 glides right
-          x: custom.dir >= 0 ? -340 : 340,
-          y: -8,
-          rotate: custom.dir >= 0 ? -12 : 12,
-          opacity: 0,
-          scale: 0.94,
-          transition: { duration: 0.38, ease: MOTION_EASINGS.ceremonial },
-        },
+  exit: (custom: { dir: number; reduce: boolean }) => {
+    if (custom.reduce) {
+      return { opacity: 0, transition: { duration: 0.18 } };
+    }
+    // Forward swipe: only the front card leaves -> glide cleanly off to the left above the deck
+    if (custom.dir >= 0) {
+      return {
+        x: -360,
+        y: -6,
+        rotate: -10,
+        opacity: 0,
+        scale: 0.95,
+        zIndex: 50,
+        transition: { duration: 0.34, ease: MOTION_EASINGS.ceremonial },
+      };
+    }
+    // Backward navigation: the 4th buried card exits quietly in place at the bottom of the stack
+    return {
+      opacity: 0,
+      scale: 0.84,
+      zIndex: 5,
+      transition: { duration: 0.2, ease: MOTION_EASINGS.easeOut },
+    };
+  },
 };
 
 function resolveGallerySrc(src: string): string {
@@ -74,31 +87,44 @@ function DeckCard({
   onNavigate,
   onOpenLightbox,
 }: DeckCardProps) {
-  const isFront = stackDepth === 0;
+  const isPresent = useIsPresent();
+  const isFront = stackDepth === 0 && isPresent;
   const target = STACK_OFFSETS[Math.min(stackDepth, STACK_OFFSETS.length - 1)];
 
-  // Drag lives strictly on the inner wrapper so it never conflicts with outer stack animate/exit transforms
+  // Drag lives strictly on the inner wrapper with dragMomentum disabled so release never fights exit/snap springs
   const dragX = useMotionValue(0);
-  const dragRotate = useTransform(dragX, [-260, 0, 260], [-12, 0, 12]);
-  const dragOpacity = useTransform(dragX, [-280, -140, 0, 140, 280], [0.65, 0.94, 1, 0.94, 0.65]);
+  const dragRotate = useTransform(dragX, [-260, 0, 260], [-10, 0, 10]);
+  const dragOpacity = useTransform(dragX, [-300, 0, 300], [0.82, 1, 0.82]);
   const wasDraggedRef = useRef(false);
+
+  const resetDragPosition = useCallback(() => {
+    animate(dragX, 0, { type: 'spring', stiffness: 420, damping: 32 });
+  }, [dragX]);
+
+  // Ensure a card pushed back into the stack never retains a stale drag offset
+  useEffect(() => {
+    if (isPresent && stackDepth > 0 && dragX.get() !== 0) {
+      resetDragPosition();
+    }
+  }, [isPresent, stackDepth, dragX, resetDragPosition]);
 
   const handleDragStart = () => {
     wasDraggedRef.current = true;
   };
 
   const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    // Natural right-to-left swipe (negative offset / velocity) reveals the NEXT photo
-    const swipedNext = info.offset.x < -48 || info.velocity.x < -250;
-    const swipedPrev = info.offset.x > 48 || info.velocity.x > 250;
+    // Natural right-to-left swipe (negative offset / velocity) advances to NEXT photo
+    const swipedNext = info.offset.x < -36 || info.velocity.x < -160;
+    const swipedPrev = info.offset.x > 36 || info.velocity.x > 160;
 
     if (swipedNext) {
-      // Do NOT snap dragX back to 0 — let outer cardExitVariants fly out smoothly from current finger offset
+      // Leave dragX at release offset; outer cardExitVariants glides smoothly offscreen
       onNavigate(1);
     } else if (swipedPrev) {
+      resetDragPosition();
       onNavigate(-1);
     } else {
-      animate(dragX, 0, { type: 'spring', stiffness: 320, damping: 28 });
+      resetDragPosition();
     }
 
     setTimeout(() => {
@@ -106,7 +132,13 @@ function DeckCard({
     }, 90);
   };
 
+  const handlePointerCancel = () => {
+    resetDragPosition();
+    wasDraggedRef.current = false;
+  };
+
   const handleCardClick = () => {
+    if (!isPresent) return;
     if (!isFront) {
       onNavigate(1);
       return;
@@ -117,11 +149,11 @@ function DeckCard({
 
   const initialProps = shouldReduceMotion
     ? { opacity: 0 }
-    : isFront && swipeDirection < 0
-      ? { x: -240, y: 0, rotate: -10, scale: 0.96, opacity: 0 }
+    : stackDepth === 0 && swipeDirection < 0
+      ? { x: -300, y: 0, rotate: -8, scale: 0.96, opacity: 0 }
       : {
           x: target.x,
-          y: target.y + 10,
+          y: target.y + 8,
           scale: target.scale * 0.96,
           rotate: target.rotate,
           opacity: 0,
@@ -141,28 +173,35 @@ function DeckCard({
       exit="exit"
       transition={{
         type: 'spring',
-        stiffness: 210,
-        damping: 26,
-        mass: 0.9,
+        stiffness: 320,
+        damping: 28,
+        mass: 0.72,
       }}
-      style={{ zIndex: target.zIndex }}
-      className="absolute inset-0 will-change-transform"
+      style={{
+        zIndex: isPresent ? target.zIndex : swipeDirection >= 0 ? 50 : 5,
+        pointerEvents: isPresent ? 'auto' : 'none',
+      }}
+      className={`absolute inset-0 ${isFront ? 'will-change-transform' : ''}`}
     >
       <motion.div
         drag={isFront ? 'x' : false}
+        dragMomentum={false}
+        dragElastic={0.85}
+        dragDirectionLock
         onDragStart={handleDragStart}
         onDragEnd={handleDragEnd}
+        onPointerCancel={handlePointerCancel}
         whileDrag={{ cursor: 'grabbing', scale: 1.01 }}
         onClick={handleCardClick}
         style={{
-          x: isFront ? dragX : 0,
+          x: dragX,
           rotate: isFront && !shouldReduceMotion ? dragRotate : 0,
           opacity: isFront && !shouldReduceMotion ? dragOpacity : 1,
           touchAction: isFront ? 'pan-y' : 'auto',
         }}
-        className={`group relative w-full h-full flex flex-col rounded-2xl border bg-[#FFFDF9] p-2.5 sm:p-3 select-none will-change-transform ${
+        className={`group relative w-full h-full flex flex-col rounded-2xl border bg-[#FFFDF9] p-2.5 sm:p-3 select-none ${
           isFront
-            ? 'cursor-grab active:cursor-grabbing border-[#C5A052]/85 shadow-[0_18px_42px_rgba(84,23,44,0.16)]'
+            ? 'will-change-transform cursor-grab active:cursor-grabbing border-[#C5A052]/85 shadow-[0_18px_42px_rgba(84,23,44,0.16)]'
             : 'cursor-pointer border-[#C5A052]/60 shadow-[0_10px_24px_rgba(84,23,44,0.09)]'
         }`}
       >
@@ -178,9 +217,9 @@ function DeckCard({
             src={resolveGallerySrc(item.url)}
             alt={item.caption || `Shreya & Pranshu Photo ${cardIndex + 1}`}
             loading="eager"
-            decoding="async"
+            decoding="sync"
             draggable={false}
-            className="w-full h-full object-cover object-top pointer-events-none transition-transform duration-500 group-hover:scale-[1.02]"
+            className="w-full h-full object-cover object-top pointer-events-none"
           />
 
           {/* Subtle Veil on Buried Stack Cards */}
@@ -195,7 +234,7 @@ function DeckCard({
           {isFront && (
             <span
               aria-hidden="true"
-              className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-[#390C1C]/65 border border-[#C5A052]/70 text-[#FFF6E9] flex items-center justify-center opacity-80 group-hover:opacity-100 transition-opacity backdrop-blur-sm"
+              className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-[#390C1C]/80 border border-[#C5A052]/70 text-[#FFF6E9] flex items-center justify-center opacity-85 group-hover:opacity-100 transition-opacity"
             >
               <Expand className="w-3.5 h-3.5" />
             </span>
@@ -227,6 +266,18 @@ export function PalacePhotoDeck({
   const shouldReduceMotion = useReducedMotion();
 
   const total = items.length;
+
+  // Preload & decode every gallery photo upfront so card flips never stall waiting on decode
+  useEffect(() => {
+    if (typeof window === 'undefined' || !items?.length) return;
+    items.forEach((item) => {
+      const img = new window.Image();
+      img.src = resolveGallerySrc(item.url);
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {});
+      }
+    });
+  }, [items]);
 
   const advanceDeck = useCallback(
     (direction: 1 | -1 = 1) => {
