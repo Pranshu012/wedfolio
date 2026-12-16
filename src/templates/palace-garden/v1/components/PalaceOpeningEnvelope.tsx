@@ -672,7 +672,7 @@ export function PalaceOpeningEnvelope({
                   >
                     <span className="rounded-full p-[1.5px] bg-[#F5E4BE]">
                       <span className="inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-b from-[#6E1A32] via-[#4E0D20] to-[#360714] border border-[#C5A052]/80 shadow-[inset_0_1px_1px_rgba(255,246,233,0.22)] px-3.5 min-[390px]:px-4 sm:px-5 py-1 sm:py-1.5 font-montserrat text-[7.5px] min-[390px]:text-[8px] sm:text-[8.5px] font-medium uppercase tracking-[0.15em] sm:tracking-[0.18em] text-[#FFF6E9] whitespace-nowrap">
-                        <span>Open Invitation</span>
+                        <span>Tap to Open</span>
                         <ArrowRight
                           strokeWidth={1.35}
                           className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#E8D4A4] transition-transform duration-200 group-hover/cta:translate-x-0.5 flex-shrink-0"
