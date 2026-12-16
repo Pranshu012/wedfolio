@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { InteractiveGallery } from '@/components/interactive/photo-gallery/InteractiveGallery';
+import { PalacePhotoDeck } from '../components/PalacePhotoDeck';
 import type { PublicGalleryItem } from '@/modules/publishing/domain/public-snapshot.schema';
 
 interface PalaceGallerySectionProps {
@@ -10,13 +10,10 @@ interface PalaceGallerySectionProps {
 
 export function PalaceGallerySection({ items }: PalaceGallerySectionProps) {
   return (
-    <div className="py-2">
-      <InteractiveGallery
-        items={items}
-        title="Captured Moments"
-        subtitle="A curated collection of our cherished memories."
-        themeVariant="palace"
-      />
-    </div>
+    <PalacePhotoDeck
+      items={items}
+      title="Captured Moments"
+      subtitle="Swipe right through our cherished memories."
+    />
   );
 }
