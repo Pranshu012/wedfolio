@@ -1,5 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { assetUrl } from '../../src/lib/utils.ts';
 import {
   PublicInteractiveConfigSchema,
@@ -40,9 +42,11 @@ describe('Background Audio Configuration & Asset Resolution', () => {
     assert.equal(config.musicTitle, 'Raag Yaman Sitar Recital');
   });
 
-  it('verifies SHREYA_PRANSHU_FALLBACK interactive configuration triggers coming soon state cleanly', () => {
+  it('verifies SHREYA_PRANSHU_FALLBACK interactive configuration points to existing Mangal Rang audio asset', () => {
     const parsed = PublicWeddingSnapshotSchema.parse(SHREYA_PRANSHU_FALLBACK.content);
-    assert.equal(parsed.interactive.backgroundMusicUrl, undefined);
-    assert.equal(parsed.interactive.musicTitle, 'Royal Shehnai & Sitar Harmony');
+    assert.equal(parsed.interactive.backgroundMusicUrl, '/audio/mangal-rang.mp3');
+    assert.equal(parsed.interactive.musicTitle, 'Mangal Rang');
+    assert.ok(existsSync(join(process.cwd(), 'public/audio/mangal-rang.mp3')));
+    assert.ok(assetUrl(parsed.interactive.backgroundMusicUrl).endsWith('/audio/mangal-rang.mp3'));
   });
 });

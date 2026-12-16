@@ -151,8 +151,8 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
     interactive: {
       envelopeSealText: 'S & P',
       scratchDateText: 'Save The Date: 31 January 2027',
-      backgroundMusicUrl: undefined,
-      musicTitle: 'Royal Shehnai & Sitar Harmony',
+      backgroundMusicUrl: '/audio/mangal-rang.mp3',
+      musicTitle: 'Mangal Rang',
     },
   },
 };
