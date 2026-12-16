@@ -12,7 +12,7 @@ import {
   type PanInfo,
   type Variants,
 } from 'motion/react';
-import { ChevronLeft, ChevronRight, ArrowLeft, X, Expand } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowRight, X, Expand } from 'lucide-react';
 import type { PublicGalleryItem } from '@/modules/publishing/domain/public-snapshot.schema';
 import { assetUrl } from '@/lib/utils';
 import { MOTION_EASINGS, getHeadingVariants } from '@/lib/design-system/motion';
@@ -390,18 +390,8 @@ export function PalacePhotoDeck({
             </AnimatePresence>
           </div>
 
-          {/* Interactive Deck Controls (Right-to-Left Next Photo + Previous) */}
+          {/* Interactive Deck Controls (Previous on Left + Next Photo on Right) */}
           <div className="mt-8 flex items-center justify-center gap-3 sm:gap-4">
-            <button
-              type="button"
-              onClick={() => advanceDeck(1)}
-              aria-label="Swipe left for next photo"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-b from-[#721F37] to-[#54172C] hover:brightness-110 active:scale-[0.97] text-[#FFF6E9] border border-[#C5A052]/80 shadow-[0_8px_22px_rgba(84,23,44,0.24)] font-montserrat text-[10px] sm:text-[11px] uppercase tracking-[0.18em] font-semibold transition-all cursor-pointer"
-            >
-              <ArrowLeft className="w-3.5 h-3.5 text-[#E8D4A4]" />
-              <span>Next Photo</span>
-            </button>
-
             <button
               type="button"
               onClick={() => advanceDeck(-1)}
@@ -409,7 +399,17 @@ export function PalacePhotoDeck({
               title="Previous photo"
               className="w-10 h-10 rounded-full border border-[#C5A052]/70 bg-[#FFFDF9] text-[#721F37] hover:border-[#721F37] hover:bg-[#FFF6E9] flex items-center justify-center transition-all shadow-sm active:scale-95 cursor-pointer"
             >
-              <ChevronRight className="w-4 h-4" />
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => advanceDeck(1)}
+              aria-label="Next photo"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-b from-[#721F37] to-[#54172C] hover:brightness-110 active:scale-[0.97] text-[#FFF6E9] border border-[#C5A052]/80 shadow-[0_8px_22px_rgba(84,23,44,0.24)] font-montserrat text-[10px] sm:text-[11px] uppercase tracking-[0.18em] font-semibold transition-all cursor-pointer"
+            >
+              <span>Next Photo</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#E8D4A4]" />
             </button>
           </div>
 
