@@ -1,11 +1,11 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import React, { useState, useMemo, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion, type Variants } from 'motion/react';
 import type { PublicFamilyMember } from '@/modules/publishing/domain/public-snapshot.schema';
 import { SectionDivider } from '../components/SectionDivider';
-import { RoyalPaperTexture } from '../components/RoyalArchMotifs';
-import { MOTION_EASINGS, getHeadingVariants } from '@/lib/design-system/motion';
+import { PalaceEdgeArches, RoyalPaperTexture } from '../components/RoyalArchMotifs';
+import { MOTION_EASINGS } from '@/lib/design-system/motion';
 
 interface PalaceFamilySectionProps {
   family: PublicFamilyMember[];
@@ -20,13 +20,62 @@ function stripHonorificPrefixes(name: string): string {
   return name.replace(/\b(?:Mr|Mrs|Ms|Dr|Prof|Shri|Smt)\.?\s+/gi, '').trim();
 }
 
+function getPanelVariants(reduce: boolean, panelIndex: number): Variants {
+  return {
+    hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 24, scale: 0.975 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        duration: reduce ? 0.01 : 0.65,
+        delay: reduce ? 0 : panelIndex * 0.12,
+        ease: MOTION_EASINGS.ceremonial,
+        when: 'beforeChildren',
+        staggerChildren: reduce ? 0 : 0.08,
+      },
+    },
+  };
+}
+
+function getInnerItemVariants(reduce: boolean): Variants {
+  return {
+    hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 12 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: reduce ? 0.01 : 0.48,
+        ease: MOTION_EASINGS.ceremonial,
+      },
+    },
+  };
+}
+
+function getPathDrawVariants(reduce: boolean, delay = 0.15): Variants {
+  return {
+    hidden: reduce ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 },
+    visible: {
+      pathLength: 1,
+      opacity: 1,
+      transition: {
+        duration: reduce ? 0.01 : 0.75,
+        delay: reduce ? 0 : delay,
+        ease: MOTION_EASINGS.ceremonial,
+      },
+    },
+  };
+}
+
 /**
- * Delicate muted antique-gold (#A78648) corner ornament for symmetrical family cards.
+ * Delicate muted antique-gold (#A78648) animated corner ornament for symmetrical family cards.
  */
 function DelicateCornerOrnament({
   position,
+  shouldReduceMotion = false,
 }: {
   position: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
+  shouldReduceMotion?: boolean;
 }) {
   const transforms: Record<typeof position, string> = {
     'top-left': 'top-3 left-3',
@@ -42,19 +91,36 @@ function DelicateCornerOrnament({
       fill="none"
       className={`pointer-events-none select-none absolute w-7 h-7 sm:w-8 sm:h-8 ${transforms[position]}`}
     >
-      <path
+      <motion.path
         d="M36 4 H10 C6.5 4 4 6.5 4 10 V36"
         stroke="#A78648"
-        strokeOpacity="0.55"
+        strokeOpacity="0.58"
         strokeWidth="1"
+        variants={getPathDrawVariants(shouldReduceMotion, 0.12)}
       />
-      <path
+      <motion.path
         d="M26 8 C19 8 13 12 11 18 C10 21 8 24 8 28"
         stroke="#A78648"
-        strokeOpacity="0.4"
+        strokeOpacity="0.42"
         strokeWidth="0.85"
+        variants={getPathDrawVariants(shouldReduceMotion, 0.22)}
       />
-      <circle cx="11.5" cy="11.5" r="2.2" stroke="#A78648" strokeOpacity="0.7" strokeWidth="0.9" />
+      <motion.circle
+        cx="11.5"
+        cy="11.5"
+        r="2.2"
+        stroke="#A78648"
+        strokeOpacity="0.7"
+        strokeWidth="0.9"
+        variants={{
+          hidden: shouldReduceMotion ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 },
+          visible: {
+            scale: 1,
+            opacity: 1,
+            transition: { duration: 0.4, delay: shouldReduceMotion ? 0 : 0.3, ease: MOTION_EASINGS.ceremonial },
+          },
+        }}
+      />
       <circle cx="11.5" cy="11.5" r="0.9" fill="#A78648" fillOpacity="0.85" />
     </svg>
   );
@@ -76,48 +142,65 @@ function FamilyColumnPanel({
     [members]
   );
 
+  const innerItemVariants = getInnerItemVariants(shouldReduceMotion);
+
   return (
     <motion.div
-      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20, scale: 0.985 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.18 }}
-      transition={{
-        duration: shouldReduceMotion ? 0.01 : 0.65,
-        delay: shouldReduceMotion ? 0 : panelIndex * 0.1,
-        ease: MOTION_EASINGS.ceremonial,
-      }}
-      className="relative h-full flex flex-col justify-center py-10 px-7 sm:py-12 sm:px-10 rounded-xl bg-[#FBF3E6] border border-[#A78648]/45 shadow-[0_6px_20px_rgba(112,38,58,0.05)] overflow-hidden"
+      variants={getPanelVariants(shouldReduceMotion, panelIndex)}
+      whileHover={
+        shouldReduceMotion
+          ? undefined
+          : {
+              y: -3,
+              transition: { duration: 0.25, ease: MOTION_EASINGS.ceremonial },
+            }
+      }
+      className="relative h-full flex flex-col justify-center py-10 px-7 sm:py-12 sm:px-10 rounded-xl bg-[#FBF3E6] border border-[#A78648]/45 hover:border-[#A78648]/75 shadow-[0_8px_24px_rgba(112,38,58,0.06)] hover:shadow-[0_14px_32px_rgba(112,38,58,0.1)] transition-[border-color,box-shadow] duration-300 overflow-hidden"
     >
-      {/* Subtle Inner Hairline & Symmetrical Muted-Gold Corner Ornaments */}
+      {/* Subtle Inner Hairline & Animated Symmetrical Muted-Gold Corner Ornaments */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-2.5 border border-[#A78648]/22 rounded-lg"
       />
-      <DelicateCornerOrnament position="top-left" />
-      <DelicateCornerOrnament position="top-right" />
-      <DelicateCornerOrnament position="bottom-left" />
-      <DelicateCornerOrnament position="bottom-right" />
+      <DelicateCornerOrnament position="top-left" shouldReduceMotion={shouldReduceMotion} />
+      <DelicateCornerOrnament position="top-right" shouldReduceMotion={shouldReduceMotion} />
+      <DelicateCornerOrnament position="bottom-left" shouldReduceMotion={shouldReduceMotion} />
+      <DelicateCornerOrnament position="bottom-right" shouldReduceMotion={shouldReduceMotion} />
 
       <div className="relative z-10 text-center flex flex-col items-center">
         {/* Card Section Label: WITH BLESSINGS OF */}
-        <span className="font-lato text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-[#A78648] font-bold">
+        <motion.span
+          variants={innerItemVariants}
+          className="font-lato text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-[#A78648] font-bold"
+        >
           WITH BLESSINGS OF
-        </span>
+        </motion.span>
 
         {/* Family Heading in Deep Burgundy (#70263A) */}
-        <h3 className="font-cormorant text-[28px] sm:text-[32px] font-semibold text-[#70263A] mt-2 leading-tight tracking-wide">
+        <motion.h3
+          variants={innerItemVariants}
+          className="font-cormorant text-[28px] sm:text-[32px] font-semibold text-[#70263A] mt-2 leading-tight tracking-wide"
+        >
           {heading}
-        </h3>
+        </motion.h3>
 
-        {/* Delicate Muted-Gold Ornamental Divider */}
-        <div
+        {/* Animated Delicate Muted-Gold Ornamental Divider */}
+        <motion.div
           aria-hidden="true"
-          className="flex items-center justify-center gap-2.5 w-24 my-5 sm:my-6"
+          variants={{
+            hidden: shouldReduceMotion ? { opacity: 1, scaleX: 1 } : { opacity: 0, scaleX: 0 },
+            visible: {
+              opacity: 1,
+              scaleX: 1,
+              transition: { duration: shouldReduceMotion ? 0.01 : 0.55, ease: MOTION_EASINGS.ceremonial },
+            },
+          }}
+          className="flex items-center justify-center gap-2.5 w-24 my-5 sm:my-6 origin-center"
         >
           <span className="flex-1 h-px bg-gradient-to-r from-transparent to-[#A78648]/65" />
           <span className="w-1.5 h-1.5 rotate-45 bg-[#A78648]/80" />
           <span className="flex-1 h-px bg-gradient-to-l from-transparent to-[#A78648]/65" />
-        </div>
+        </motion.div>
 
         <div className="space-y-6 w-full">
           {sortedMembers.map((member, idx) => {
@@ -125,14 +208,7 @@ function FamilyColumnPanel({
             return (
               <motion.div
                 key={cleanName + member.relation + idx}
-                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{
-                  duration: shouldReduceMotion ? 0.01 : 0.45,
-                  delay: shouldReduceMotion ? 0 : 0.08 + idx * 0.07,
-                  ease: MOTION_EASINGS.ceremonial,
-                }}
+                variants={innerItemVariants}
                 className="flex flex-col items-center"
               >
                 {idx > 0 && (
@@ -165,35 +241,67 @@ function FamilyColumnPanel({
 }
 
 export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
   const [activeSide, setActiveSide] = useState<'all' | 'bride' | 'groom'>('all');
   const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const archBackdropY = useTransform(scrollYProgress, [0, 1], [22, -22]);
 
   const brideMembers = useMemo(() => family.filter((m) => m.side === 'bride'), [family]);
   const groomMembers = useMemo(() => family.filter((m) => m.side === 'groom'), [family]);
 
   return (
-    <section className="relative py-20 sm:py-24 px-5 sm:px-6 md:px-8 bg-[#EDE0CE] border-t border-[#A78648]/30 overflow-hidden">
+    <section
+      ref={sectionRef}
+      className="relative py-20 sm:py-24 px-5 sm:px-6 md:px-8 bg-[#EDE0CE] border-t border-[#A78648]/30 overflow-hidden"
+    >
       <RoyalPaperTexture opacity={0.14} />
 
+      <motion.div
+        aria-hidden="true"
+        style={shouldReduceMotion ? undefined : { y: archBackdropY }}
+        className="pointer-events-none absolute inset-0"
+      >
+        <PalaceEdgeArches strokeColor="#A78648" opacity={0.14} />
+      </motion.div>
+
       <div className="relative z-10 max-w-5xl mx-auto">
-        {/* Section Heading */}
+        {/* Staged Section Heading */}
         <motion.div
           className="text-center mb-12 sm:mb-14"
-          variants={getHeadingVariants(!!shouldReduceMotion)}
+          variants={{
+            hidden: {},
+            visible: {
+              transition: { staggerChildren: shouldReduceMotion ? 0 : 0.08 },
+            },
+          }}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.25 }}
         >
-          <span className="font-lato text-[11px] uppercase tracking-[0.3em] text-[#A78648] font-bold">
+          <motion.span
+            variants={getInnerItemVariants(!!shouldReduceMotion)}
+            className="inline-block font-lato text-[11px] uppercase tracking-[0.3em] text-[#A78648] font-bold"
+          >
             With Gratitude
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-cormorant text-[#70263A] font-semibold mt-1.5">
+          </motion.span>
+          <motion.h2
+            variants={getInnerItemVariants(!!shouldReduceMotion)}
+            className="text-3xl sm:text-4xl md:text-5xl font-cormorant text-[#70263A] font-semibold mt-1.5"
+          >
             The Families
-          </h2>
+          </motion.h2>
           <SectionDivider />
 
-          {/* Preserved Interactive Filter Controls */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 mt-6">
+          {/* Interactive Filter Controls with Smooth Sliding Pill Indicator */}
+          <motion.div
+            variants={getInnerItemVariants(!!shouldReduceMotion)}
+            className="inline-flex flex-wrap items-center justify-center gap-1.5 mt-6 p-1 rounded-full bg-[#FBF3E6]/75 border border-[#A78648]/35 shadow-xs"
+          >
             {(
               [
                 { key: 'all', label: 'Both Families' },
@@ -207,27 +315,37 @@ export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
                   key={tab.key}
                   type="button"
                   onClick={() => setActiveSide(tab.key)}
-                  className={`px-4 py-1.5 rounded-full font-lato text-[10px] sm:text-[11px] uppercase tracking-[0.16em] font-bold transition-all cursor-pointer border ${
-                    active
-                      ? 'bg-[#70263A] text-[#FBF3E6] border-[#A78648]/80 shadow-xs'
-                      : 'bg-[#FBF3E6]/85 text-[#70263A]/85 border-[#A78648]/40 hover:border-[#70263A]/60 hover:text-[#70263A]'
+                  className={`relative px-4 py-1.5 rounded-full font-lato text-[10px] sm:text-[11px] uppercase tracking-[0.16em] font-bold transition-colors duration-200 cursor-pointer ${
+                    active ? 'text-[#FBF3E6]' : 'text-[#70263A]/80 hover:text-[#70263A]'
                   }`}
                 >
-                  {tab.label}
+                  {active && (
+                    <motion.span
+                      layoutId="familyTabActivePill"
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0.01 }
+                          : { type: 'spring', stiffness: 380, damping: 32 }
+                      }
+                      className="absolute inset-0 rounded-full bg-[#70263A] border border-[#A78648]/80 shadow-xs"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
                 </button>
               );
             })}
-          </div>
+          </motion.div>
         </motion.div>
 
         {/* Two Symmetrical Family Cards (Side by Side on Desktop, Stacked Vertically on Mobile) */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeSide}
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.4, ease: MOTION_EASINGS.ceremonial }}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.14 }}
+            exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -10, scale: 0.985 }}
+            transition={{ duration: shouldReduceMotion ? 0.01 : 0.3, ease: MOTION_EASINGS.ceremonial }}
             className={`grid gap-6 sm:gap-8 items-stretch ${
               activeSide === 'all' ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 max-w-md mx-auto'
             }`}
