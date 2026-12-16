@@ -39,12 +39,12 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
     couple: {
       bride: {
         fullName: 'Shreya',
-        bio: 'Warm-hearted, creative, and deeply cherished by family and friends.',
+        bio: 'Graceful, composed, and deeply rooted in family. She brings warmth, clarity, and a quiet strength to everything she does.',
         avatarUrl: '/static/shreya-portrait.webp',
       },
       groom: {
         fullName: 'Pranshu',
-        bio: 'Thoughtful, grounded, and devoted to family and shared journeys.',
+        bio: 'Full of energy and curiosity, he embraces new beginnings, takes initiative, and finds joy in exploring new possibilities.',
         avatarUrl: '/static/pranshu-portrait.webp',
       },
       story: 'It would mean so much to have you with us as we celebrate this special occasion. We look forward to sharing these moments with you.',
