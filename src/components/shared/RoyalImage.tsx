@@ -62,7 +62,7 @@ export function RoyalAvatar({
           alt={alt}
           onLoad={() => setIsLoaded(true)}
           onError={() => setHasError(true)}
-          className={`w-full h-full object-cover ${shapeClass} transition-all duration-700 group-hover:scale-[1.03] ${
+          className={`w-full h-full object-cover object-top ${shapeClass} transition-all duration-700 group-hover:scale-[1.03] ${
             isLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
           }`}
         />
