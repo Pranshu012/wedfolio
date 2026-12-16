@@ -84,7 +84,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
       },
       {
         id: 'mamaji-mayra',
-        name: 'Mamaji Ka Mayra',
+        name: 'Mamaji Ka Mayra & Binola',
         date: '2027-01-30',
         startTime: '6:30 PM – Mamaji Ka Mayra',
         activities: ['6:30 PM – Mamaji Ka Mayra', '7:15 PM – Binola'],
@@ -145,8 +145,8 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
       },
       {
         id: 'groom-uncle',
-        name: "Groom's Uncle",
-        relation: 'Family Contact',
+        name: 'Arun Jain',
+        relation: "Groom's Uncle",
         phone: '+917043168587',
         displayPhone: '+91 70431 68587',
       },
