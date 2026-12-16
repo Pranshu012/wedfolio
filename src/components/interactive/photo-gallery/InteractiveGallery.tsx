@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
-import { MOTION_EASINGS, getHeadingVariants } from '@/lib/design-system/motion';
+import { getHeadingVariants } from '@/lib/design-system/motion';
 import type { PublicGalleryItem } from '@/modules/publishing/domain/public-snapshot.schema';
 import { RoyalGalleryImage } from '@/components/shared/RoyalImage';
 import {
