@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { assetUrl } from '@/lib/utils';
+import { MOTION_EASINGS } from '@/lib/design-system/motion';
 
 interface RoyalAvatarProps {
   src?: string;
@@ -127,6 +129,7 @@ export function RoyalGalleryImage({
 }: RoyalGalleryImageProps) {
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
   const isPalace = themeVariant === 'palace';
   const resolvedSrc = resolveMediaSrc(src) || src;
 
@@ -134,8 +137,16 @@ export function RoyalGalleryImage({
   const numeral = romanNumerals[index] || String(index + 1);
 
   return (
-    <figure
+    <motion.figure
       onClick={onClick}
+      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 24, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: shouldReduceMotion ? 0.01 : 0.6,
+        delay: shouldReduceMotion ? 0 : (index % 4) * 0.08,
+        ease: MOTION_EASINGS.ceremonial,
+      }}
       className={`group relative flex flex-col cursor-pointer overflow-hidden rounded-xl transition-all duration-300 ${
         isPalace
           ? 'border border-[#C5A052]/65 bg-[#FFFDF9] p-2 shadow-[0_10px_28px_rgba(84,23,44,0.06)] hover:border-[#C5A052] hover:shadow-[0_16px_36px_rgba(84,23,44,0.12)]'
@@ -223,6 +234,6 @@ export function RoyalGalleryImage({
           </div>
         )
       )}
-    </figure>
+    </motion.figure>
   );
 }

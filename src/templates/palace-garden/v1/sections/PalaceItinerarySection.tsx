@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion, type Variants } from 'motion/react';
+import { motion, useScroll, useSpring, useTransform, useReducedMotion, type Variants } from 'motion/react';
 import { Calendar, Clock, MapPin, Sparkles } from 'lucide-react';
 import type { PublicEventScheduleItem } from '@/modules/publishing/domain/public-snapshot.schema';
 import { BurgundyJacquardBackdrop, CornerFloralMotif } from '../components/RoyalArchMotifs';
@@ -21,7 +21,12 @@ export function PalaceItinerarySection({ schedule }: PalaceItinerarySectionProps
     offset: ['start 85%', 'end 75%'],
   });
 
-  const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 24,
+    restDelta: 0.001,
+  });
+  const lineScaleY = useTransform(smoothProgress, [0, 1], [0, 1]);
 
   if (!schedule || schedule.length === 0) return null;
 

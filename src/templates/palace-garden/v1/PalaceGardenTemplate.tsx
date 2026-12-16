@@ -3,6 +3,7 @@
 import React from 'react';
 import type { WeddingTemplateProps } from '@/modules/templates/domain/template-contract';
 import { ParchmentBackground } from './components/ParchmentBackground';
+import { PalaceScrollProgress } from './components/PalaceScrollProgress';
 import { PalaceHeroSection } from './sections/PalaceHeroSection';
 import { PalaceCountdownSection } from './sections/PalaceCountdownSection';
 import { PalaceStorySection } from './sections/PalaceStorySection';
@@ -24,6 +25,9 @@ export function PalaceGardenTemplate({ content, theme, isEditor = false }: Weddi
         fontFamily: theme.fontBody || 'Cormorant Garamond, serif',
       }}
     >
+      {/* Subtle Top Scroll Progress Hairline */}
+      <PalaceScrollProgress />
+
       {/* 1. Hero Opening (Preserved Rajasthani Courtyard Backdrop & Burgundy Curtain Entrance) */}
       <PalaceHeroSection content={content} />
 

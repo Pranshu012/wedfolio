@@ -1,7 +1,7 @@
 'use client';
 
-import React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import { MapPin, Navigation, ExternalLink } from 'lucide-react';
 import type { PublicVenue } from '@/modules/publishing/domain/public-snapshot.schema';
 import { SectionDivider } from '../components/SectionDivider';
@@ -18,13 +18,29 @@ interface PalaceVenueSectionProps {
 }
 
 export function PalaceVenueSection({ venue, isEnabled = true }: PalaceVenueSectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const backdropParallaxY = useTransform(scrollYProgress, [0, 1], [28, -14]);
+
   if (!isEnabled || !venue) return null;
 
   return (
-    <section className="relative py-20 sm:py-24 px-4 md:px-8 bg-[#EDE0CE] border-t border-[#C5A052]/35 overflow-hidden">
+    <section
+      ref={sectionRef}
+      className="relative py-20 sm:py-24 px-4 md:px-8 bg-[#EDE0CE] border-t border-[#C5A052]/35 overflow-hidden"
+    >
       <RoyalPaperTexture opacity={0.14} />
-      <PalaceEntranceBackdrop />
+      <motion.div
+        aria-hidden="true"
+        style={shouldReduceMotion ? undefined : { y: backdropParallaxY }}
+        className="pointer-events-none absolute inset-0"
+      >
+        <PalaceEntranceBackdrop />
+      </motion.div>
 
       <div className="relative z-10 max-w-4xl mx-auto">
         {/* Section Header */}

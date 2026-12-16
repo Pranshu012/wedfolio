@@ -1,7 +1,7 @@
 'use client';
 
-import React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import { PalaceHeroIllustration } from '../components/PalaceHeroIllustration';
 import { PalaceOpeningEnvelope } from '../components/PalaceOpeningEnvelope';
 import { SectionDivider } from '../components/SectionDivider';
@@ -16,14 +16,26 @@ interface PalaceHeroSectionProps {
 }
 
 export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
+  const heroRef = useRef<HTMLElement>(null);
   const coupleNames = `${content.couple.bride.fullName} & ${content.couple.groom.fullName}`;
   const dateParts = parseWeddingDateParts(content.eventDate);
   const shouldReduceMotion = useReducedMotion();
 
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const bgParallaxY = useTransform(scrollYProgress, [0, 1], [0, 48]);
+  const bgParallaxScale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
+  const copyParallaxY = useTransform(scrollYProgress, [0, 1], [0, -16]);
+
   return (
-    <header className="relative min-h-[96vh] sm:min-h-screen flex flex-col items-center justify-start text-center pt-12 sm:pt-14 pb-24 sm:pb-32 overflow-hidden bg-[#FFF9F2]">
+    <header
+      ref={heroRef}
+      className="relative min-h-[96vh] sm:min-h-screen flex flex-col items-center justify-start text-center pt-12 sm:pt-14 pb-24 sm:pb-32 overflow-hidden bg-[#FFF9F2]"
+    >
       {/* 1. Continuous Editorial Rajasthani Palace Courtyard Background */}
-      <PalaceHeroIllustration />
+      <PalaceHeroIllustration parallaxY={bgParallaxY} parallaxScale={bgParallaxScale} />
 
       {/* 2. Interactive Royal Burgundy Curtain Entrance */}
       <PalaceOpeningEnvelope
@@ -34,7 +46,10 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
       />
 
       {/* 4. Central Content Area (Sunlit Alabaster, Royal Rani Crimson, Emerald & Gold) */}
-      <div className="relative z-20 px-4 max-w-2xl mx-auto flex flex-col items-center mt-2 sm:mt-4 [text-shadow:0_1px_10px_rgba(255,249,242,0.92)] md:[text-shadow:none]">
+      <motion.div
+        style={shouldReduceMotion ? undefined : { y: copyParallaxY }}
+        className="relative z-20 px-4 max-w-2xl mx-auto flex flex-col items-center mt-2 sm:mt-4 [text-shadow:0_1px_10px_rgba(255,249,242,0.92)] md:[text-shadow:none]"
+      >
         {/* Sacred Traditional Invocation in Antique Gold */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
@@ -115,7 +130,7 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
             foilInstructionLine2="our wedding date"
           />
         </motion.div>
-      </div>
+      </motion.div>
     </header>
   );
 }

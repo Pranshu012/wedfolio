@@ -1,9 +1,14 @@
 'use client';
 
 import React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion, type MotionValue } from 'motion/react';
 import { assetUrl } from '@/lib/utils';
 import { MOTION_EASINGS } from '@/lib/design-system/motion';
+
+interface PalaceHeroIllustrationProps {
+  parallaxY?: MotionValue<number>;
+  parallaxScale?: MotionValue<number>;
+}
 
 /**
  * Editorial Rajasthani Palace Courtyard Background System.
@@ -12,7 +17,7 @@ import { MOTION_EASINGS } from '@/lib/design-system/motion';
  * and lower terrace while maintaining a luminous Champagne Ivory central wash
  * for effortless typography and Mandala legibility across desktop and mobile.
  */
-export function PalaceHeroIllustration() {
+export function PalaceHeroIllustration({ parallaxY, parallaxScale }: PalaceHeroIllustrationProps = {}) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -22,7 +27,8 @@ export function PalaceHeroIllustration() {
         initial={shouldReduceMotion ? { opacity: 0.62 } : { opacity: 0 }}
         animate={{ opacity: 0.62 }}
         transition={{ duration: 1.25, ease: MOTION_EASINGS.ceremonial }}
-        className="hidden md:block absolute inset-0 w-full h-full"
+        style={shouldReduceMotion ? undefined : { y: parallaxY, scale: parallaxScale }}
+        className="hidden md:block absolute inset-0 w-full h-full will-change-transform"
       >
         <img
           src={assetUrl('/themes/palace-garden/palace-courtyard-desktop.jpg')}
@@ -37,7 +43,8 @@ export function PalaceHeroIllustration() {
         initial={shouldReduceMotion ? { opacity: 0.42 } : { opacity: 0 }}
         animate={{ opacity: 0.42 }}
         transition={{ duration: 1.25, ease: MOTION_EASINGS.ceremonial }}
-        className="block md:hidden absolute inset-0 w-full h-full"
+        style={shouldReduceMotion ? undefined : { y: parallaxY }}
+        className="block md:hidden absolute inset-0 w-full h-full will-change-transform"
       >
         <img
           src={assetUrl('/themes/palace-garden/palace-courtyard-mobile.jpg')}

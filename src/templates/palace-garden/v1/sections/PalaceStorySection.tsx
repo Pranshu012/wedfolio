@@ -45,19 +45,23 @@ export function PalaceStorySection({ couple }: PalaceStorySectionProps) {
         {/* Open Editorial Couple Composition (No Rectangular Cards) */}
         <div className="relative grid grid-cols-1 md:grid-cols-2 gap-14 md:gap-16 items-start">
           {/* Desktop Vertical Gold Hairline Separator */}
-          <div
+          <motion.div
             aria-hidden="true"
-            className="hidden md:flex flex-col items-center justify-center absolute left-1/2 top-8 bottom-8 -translate-x-1/2 pointer-events-none"
+            initial={shouldReduceMotion ? { opacity: 1, scaleY: 1 } : { opacity: 0, scaleY: 0 }}
+            whileInView={{ opacity: 1, scaleY: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.85, ease: MOTION_EASINGS.ceremonial }}
+            className="hidden md:flex flex-col items-center justify-center absolute left-1/2 top-8 bottom-8 -translate-x-1/2 origin-top pointer-events-none"
           >
             <div className="w-px flex-1 bg-gradient-to-b from-transparent via-[#C5A052]/55 to-transparent" />
             <span className="my-3 font-cormorant italic text-xl text-[#C5A052]">&amp;</span>
             <div className="w-px flex-1 bg-gradient-to-b from-transparent via-[#C5A052]/55 to-transparent" />
-          </div>
+          </motion.div>
 
           {/* The Bride: Shreya */}
           <motion.div
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 24, scale: 0.97 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.65, ease: MOTION_EASINGS.ceremonial }}
             className="flex flex-col items-center text-center px-4 sm:px-8"
@@ -90,10 +94,10 @@ export function PalaceStorySection({ couple }: PalaceStorySectionProps) {
 
           {/* The Groom: Pranshu */}
           <motion.div
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 24, scale: 0.97 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.65, delay: 0.1, ease: MOTION_EASINGS.ceremonial }}
+            transition={{ duration: 0.65, delay: 0.12, ease: MOTION_EASINGS.ceremonial }}
             className="flex flex-col items-center text-center px-4 sm:px-8"
           >
             <div className="mb-7 relative">

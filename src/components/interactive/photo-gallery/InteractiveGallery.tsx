@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { MOTION_EASINGS, getHeadingVariants } from '@/lib/design-system/motion';
 import type { PublicGalleryItem } from '@/modules/publishing/domain/public-snapshot.schema';
 import { RoyalGalleryImage } from '@/components/shared/RoyalImage';
 import {
@@ -23,6 +25,7 @@ export function InteractiveGallery({
   themeVariant = 'royal',
 }: InteractiveGalleryProps) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const shouldReduceMotion = useReducedMotion();
   const isPalace = themeVariant === 'palace';
 
   const handleNext = useCallback(() => {
@@ -68,7 +71,13 @@ export function InteractiveGallery({
 
       <div className={isPalace ? 'relative z-10 max-w-6xl mx-auto' : undefined}>
         {/* Section Header */}
-        <div className="text-center mb-12 sm:mb-16">
+        <motion.div
+          className="text-center mb-12 sm:mb-16"
+          variants={getHeadingVariants(!!shouldReduceMotion)}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+        >
           <span
             className={`text-[11px] uppercase tracking-[0.3em] font-semibold ${
               isPalace ? 'font-cinzel text-[#A17C43]' : 'font-serif text-[#D4AF37]'
@@ -105,7 +114,7 @@ export function InteractiveGallery({
           >
             {subtitle}
           </p>
-        </div>
+        </motion.div>
 
         {/* Asymmetrical Editorial Masonry Grid for Palace vs Classic Grid for Royal */}
         {isPalace ? (

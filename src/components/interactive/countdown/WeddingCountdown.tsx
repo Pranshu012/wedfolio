@@ -119,9 +119,17 @@ export function WeddingCountdown({
             { label: 'Hours', value: isClient ? timeLeft.hours : 0 },
             { label: 'Minutes', value: isClient ? timeLeft.minutes : 0 },
             { label: 'Seconds', value: isClient ? timeLeft.seconds : 0 },
-          ].map((item) => (
-            <div
+          ].map((item, idx) => (
+            <motion.div
               key={item.label}
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{
+                duration: shouldReduceMotion ? 0.01 : 0.5,
+                delay: shouldReduceMotion ? 0 : idx * 0.07,
+                ease: MOTION_EASINGS.ceremonial,
+              }}
               className={`flex flex-col items-center justify-center p-2.5 sm:p-5 rounded-xl relative overflow-hidden ${
                 isPalace
                   ? 'bg-[#FFFDF9] border border-[#C5A052]/55 shadow-[0_8px_24px_rgba(84,23,44,0.06)]'
@@ -152,7 +160,7 @@ export function WeddingCountdown({
               >
                 {item.label}
               </span>
-            </div>
+            </motion.div>
           ))}
         </div>
       )}

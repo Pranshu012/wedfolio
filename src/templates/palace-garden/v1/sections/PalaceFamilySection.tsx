@@ -19,9 +19,13 @@ function isParentRelation(relation: string): boolean {
 function FamilyColumnPanel({
   heading,
   members,
+  panelIndex = 0,
+  shouldReduceMotion = false,
 }: {
   heading: string;
   members: PublicFamilyMember[];
+  panelIndex?: number;
+  shouldReduceMotion?: boolean;
 }) {
   const sortedMembers = useMemo(
     () => [...members].sort((a, b) => Number(isParentRelation(b.relation)) - Number(isParentRelation(a.relation))),
@@ -29,7 +33,17 @@ function FamilyColumnPanel({
   );
 
   return (
-    <div className="relative p-7 sm:p-10 rounded-xl bg-[#FFF6E9] border border-[#C5A052]/65 shadow-[0_14px_34px_rgba(73,53,46,0.08)] overflow-hidden">
+    <motion.div
+      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 24, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.18 }}
+      transition={{
+        duration: shouldReduceMotion ? 0.01 : 0.65,
+        delay: shouldReduceMotion ? 0 : panelIndex * 0.1,
+        ease: MOTION_EASINGS.ceremonial,
+      }}
+      className="relative p-7 sm:p-10 rounded-xl bg-[#FFF6E9] border border-[#C5A052]/65 shadow-[0_14px_34px_rgba(73,53,46,0.08)] overflow-hidden"
+    >
       {/* Inner Pale-Gold Hairline & Delicate Corner Motifs */}
       <div
         aria-hidden="true"
@@ -54,7 +68,18 @@ function FamilyColumnPanel({
           {sortedMembers.map((member, idx) => {
             const isParent = isParentRelation(member.relation);
             return (
-              <div key={member.name + member.relation + idx} className="flex flex-col items-center">
+              <motion.div
+                key={member.name + member.relation + idx}
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0.01 : 0.48,
+                  delay: shouldReduceMotion ? 0 : 0.08 + idx * 0.07,
+                  ease: MOTION_EASINGS.ceremonial,
+                }}
+                className="flex flex-col items-center"
+              >
                 {idx > 0 && (
                   <div
                     aria-hidden="true"
@@ -85,12 +110,12 @@ function FamilyColumnPanel({
                 >
                   {member.name}
                 </p>
-              </div>
+              </motion.div>
             );
           })}
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -163,10 +188,20 @@ export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
             }`}
           >
             {(activeSide === 'all' || activeSide === 'bride') && brideMembers.length > 0 && (
-              <FamilyColumnPanel heading="Bride's Family" members={brideMembers} />
+              <FamilyColumnPanel
+                heading="Bride's Family"
+                members={brideMembers}
+                panelIndex={0}
+                shouldReduceMotion={!!shouldReduceMotion}
+              />
             )}
             {(activeSide === 'all' || activeSide === 'groom') && groomMembers.length > 0 && (
-              <FamilyColumnPanel heading="Groom's Family" members={groomMembers} />
+              <FamilyColumnPanel
+                heading="Groom's Family"
+                members={groomMembers}
+                panelIndex={1}
+                shouldReduceMotion={!!shouldReduceMotion}
+              />
             )}
           </motion.div>
         </AnimatePresence>
