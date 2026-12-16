@@ -44,14 +44,18 @@ describe('Palace Garden Royal Mandala Scratch Reveal Invariants', () => {
     assert.ok(componentSource.includes('z-20'));
   });
 
-  it('configures the required foil and revealed typography strings', () => {
-    assert.ok(componentSource.includes("foilTagline = 'A LITTLE SURPRISE AWAITS'"));
-    assert.ok(componentSource.includes("foilInstructionLine1 = 'Scratch to reveal'"));
-    assert.ok(componentSource.includes("foilInstructionLine2 = 'our wedding date'"));
-    assert.ok(componentSource.includes('OUR WEDDING DAY'));
+  it('configures the required foil and revealed typography strings and luxury palette', () => {
+    assert.ok(componentSource.includes("smallHeading = 'A SPECIAL MOMENT'"));
+    assert.ok(componentSource.includes("mainHeading = 'A Date to Remember'"));
+    assert.ok(componentSource.includes("'Scratch to reveal'"));
+    assert.ok(componentSource.includes("supportingLabel = 'OUR WEDDING DATE'"));
     assert.ok(componentSource.includes("dateLine1 = '31 January'"));
     assert.ok(componentSource.includes("dateLine2 = '2027'"));
     assert.ok(componentSource.includes("supportingText = 'The day we begin forever.'"));
+    assert.ok(componentSource.includes('#781B32'));
+    assert.ok(componentSource.includes('#B58A3B'));
+    assert.ok(componentSource.includes('#543B30'));
+    assert.ok(!componentSource.includes('🌸'));
   });
 
   it('enforces approximately 50% threshold for automatic scratch reveal', () => {

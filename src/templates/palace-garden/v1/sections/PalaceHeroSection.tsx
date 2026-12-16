@@ -125,9 +125,10 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
             dateLine1={dateParts.dateLine1}
             dateLine2={dateParts.dateLine2}
             supportingText="The day we begin forever."
-            foilTagline="A LITTLE SURPRISE AWAITS"
-            foilInstructionLine1="Scratch to reveal"
-            foilInstructionLine2="our wedding date"
+            smallHeading="A SPECIAL MOMENT"
+            mainHeading="A Date to Remember"
+            supportingLabel="OUR WEDDING DATE"
+            foilInstruction="Scratch to reveal"
           />
         </motion.div>
       </motion.div>
