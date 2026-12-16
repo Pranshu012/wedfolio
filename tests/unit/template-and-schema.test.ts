@@ -71,7 +71,7 @@ describe('Public Wedding Snapshot Schema Validation', () => {
     assert.equal(contacts.length, 3);
     assert.equal(contacts[0].phone, '+919588823762');
     assert.equal(contacts[1].phone, '+919413946669');
-    assert.equal(contacts[2].phone, '+917043168587');
+    assert.equal(contacts[2].phone, '+919784730831');
     assert.equal(contacts[0].name, 'Pranshu');
     assert.equal(contacts[1].name, 'Neelam Jain');
     assert.equal(contacts[2].name, 'Arun Jain');

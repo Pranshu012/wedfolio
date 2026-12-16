@@ -256,7 +256,20 @@ export function PalaceMandalaScratchReveal({
   const handleRevealAll = useCallback(() => {
     if (isRevealed) return;
     setIsRevealed(true);
-    triggerRestrainedCelebration();
+
+    // Only shower petals when the scratch medallion is actually visible in the viewport
+    const node = sectionRef.current;
+    const isVisibleInViewport =
+      typeof window === 'undefined' ||
+      !node ||
+      (() => {
+        const rect = node.getBoundingClientRect();
+        return rect.bottom > 0 && rect.top < window.innerHeight;
+      })();
+
+    if (isVisibleInViewport) {
+      triggerRestrainedCelebration();
+    }
     onRevealed?.();
 
     const canvas = canvasRef.current;
@@ -341,9 +354,7 @@ export function PalaceMandalaScratchReveal({
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setIsInView(true);
-        }
+        setIsInView(entries.some((entry) => entry.isIntersecting));
       },
       { threshold: 0.35 }
     );

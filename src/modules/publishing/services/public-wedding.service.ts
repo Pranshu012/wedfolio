@@ -147,8 +147,8 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         id: 'groom-uncle',
         name: 'Arun Jain',
         relation: "Groom's Uncle",
-        phone: '+917043168587',
-        displayPhone: '+91 70431 68587',
+        phone: '+919784730831',
+        displayPhone: '+91 97847 30831',
       },
     ],
     gallery: [
