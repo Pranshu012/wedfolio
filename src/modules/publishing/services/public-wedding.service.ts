@@ -125,37 +125,47 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
     gallery: [
       {
         url: '/static/gallery-1.webp',
-        caption: 'Celebration in pastel',
+        caption: 'Written in gold & grace',
         aspectRatio: '4:5',
       },
       {
         url: '/static/gallery-2.webp',
-        caption: 'Hand in hand into forever',
+        caption: 'Rhythm, laughter & celebration',
         aspectRatio: '4:5',
       },
       {
         url: '/static/gallery-3.webp',
-        caption: 'Warmth and laughter',
+        caption: 'Warmth & endless smiles',
         aspectRatio: '4:5',
       },
       {
         url: '/static/gallery-4.webp',
-        caption: 'Lakeside evening glow',
+        caption: 'Sunlit terrace afternoons',
         aspectRatio: '4:5',
       },
       {
         url: '/static/gallery-5.webp',
-        caption: 'Among the hills',
+        caption: 'Hand in hand into forever',
         aspectRatio: '4:5',
       },
       {
         url: '/static/gallery-6.webp',
-        caption: 'Walking side by side',
+        caption: 'Moments of quiet joy',
         aspectRatio: '4:5',
       },
       {
         url: '/static/gallery-7.webp',
-        caption: 'Joyful beginnings',
+        caption: 'Lakeside evening glow',
+        aspectRatio: '4:5',
+      },
+      {
+        url: '/static/gallery-8.webp',
+        caption: 'Together under green canopies',
+        aspectRatio: '4:5',
+      },
+      {
+        url: '/static/gallery-9.webp',
+        caption: 'Walking side by side',
         aspectRatio: '4:5',
       },
     ],
