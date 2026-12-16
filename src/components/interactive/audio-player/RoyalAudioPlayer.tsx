@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { Volume2, VolumeX, Play, Pause, Music2 } from 'lucide-react';
+import { Volume2, VolumeX } from 'lucide-react';
 import { assetUrl, cn } from '@/lib/utils';
 
 export interface RoyalAudioPlayerProps {
@@ -13,7 +13,7 @@ export interface RoyalAudioPlayerProps {
 
 export function RoyalAudioPlayer({
   audioUrl,
-  trackTitle = 'Royal Shehnai & Sitar Harmony',
+  trackTitle = 'Mangal Rang',
   variant = 'royal',
   className,
 }: RoyalAudioPlayerProps) {
@@ -21,6 +21,8 @@ export function RoyalAudioPlayer({
   const [isMuted, setIsMuted] = useState(false);
   const [hasError, setHasError] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const userMutedRef = useRef(false);
 
   // Normalize audio URL using assetUrl to support GitHub Pages base path
   const normalizedAudioUrl =
@@ -28,7 +30,9 @@ export function RoyalAudioPlayer({
 
   useEffect(() => {
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio || !normalizedAudioUrl) return;
+
+    let isDisposed = false;
 
     const handleError = () => {
       setHasError(true);
@@ -41,6 +45,7 @@ export function RoyalAudioPlayer({
 
     const handlePlaying = () => {
       setIsPlaying(true);
+      setIsMuted(audio.muted);
       setHasError(false);
     };
 
@@ -48,12 +53,63 @@ export function RoyalAudioPlayer({
       setIsPlaying(false);
     };
 
+    const cleanupUnlockListeners = () => {
+      window.removeEventListener('click', handleFirstGesture, true);
+      window.removeEventListener('touchend', handleFirstGesture, true);
+      window.removeEventListener('keydown', handleFirstGesture, true);
+    };
+
+    const attemptAutoPlay = () => {
+      if (isDisposed || userMutedRef.current || !audio.paused) return;
+      audio.muted = false;
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            if (!isDisposed) {
+              setIsPlaying(true);
+              setIsMuted(false);
+              setHasError(false);
+              cleanupUnlockListeners();
+            }
+          })
+          .catch(() => {
+            // Browser blocked unmuted autoplay before interaction: keep armed for first user gesture
+            if (!isDisposed) {
+              setIsPlaying(false);
+            }
+          });
+      }
+    };
+
+    function handleFirstGesture(event: Event) {
+      if (userMutedRef.current) {
+        cleanupUnlockListeners();
+        return;
+      }
+      // If user clicked the toggle button itself, let onClick handle it cleanly
+      if (buttonRef.current && event.target instanceof Node && buttonRef.current.contains(event.target)) {
+        cleanupUnlockListeners();
+        return;
+      }
+      attemptAutoPlay();
+    }
+
     audio.addEventListener('error', handleError);
     audio.addEventListener('ended', handleEnded);
     audio.addEventListener('playing', handlePlaying);
     audio.addEventListener('pause', handlePause);
 
+    window.addEventListener('click', handleFirstGesture, true);
+    window.addEventListener('touchend', handleFirstGesture, true);
+    window.addEventListener('keydown', handleFirstGesture, true);
+
+    // Try starting immediately by default
+    attemptAutoPlay();
+
     return () => {
+      isDisposed = true;
+      cleanupUnlockListeners();
       audio.removeEventListener('error', handleError);
       audio.removeEventListener('ended', handleEnded);
       audio.removeEventListener('playing', handlePlaying);
@@ -62,232 +118,101 @@ export function RoyalAudioPlayer({
     };
   }, [normalizedAudioUrl]);
 
-  const togglePlay = useCallback(() => {
+  const toggleSound = useCallback(() => {
     const audio = audioRef.current;
     if (!audio || hasError) return;
 
-    if (isPlaying) {
+    const soundActive = isPlaying && !isMuted;
+
+    if (soundActive) {
+      userMutedRef.current = true;
+      audio.muted = true;
       audio.pause();
+      setIsMuted(true);
       setIsPlaying(false);
     } else {
+      userMutedRef.current = false;
+      audio.muted = false;
+      setIsMuted(false);
       audio
         .play()
         .then(() => {
           setIsPlaying(true);
           setHasError(false);
         })
-        .catch((err) => {
-          console.warn('Audio playback could not start:', err);
+        .catch(() => {
           setIsPlaying(false);
-          if (audio.error) {
-            setHasError(true);
-          }
         });
     }
-  }, [isPlaying, hasError]);
-
-  const toggleMute = useCallback((e: React.MouseEvent) => {
-    e.stopPropagation();
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    const nextMuted = !audio.muted;
-    audio.muted = nextMuted;
-    setIsMuted(nextMuted);
-  }, []);
+  }, [isPlaying, isMuted, hasError]);
 
   const isPalace = variant === 'palace';
+  const isSoundOn = isPlaying && !isMuted;
 
-  // State 1: No valid audio asset configured or unrecoverable audio load error
-  // Displays the disabled "Music coming soon" floating pill
+  // Compact disabled circular icon when no valid audio URL or playback error
   if (!normalizedAudioUrl || hasError) {
     return (
       <aside
         aria-label="Background Wedding Music"
-        className={cn(
-          'fixed z-40 flex items-center transition-all select-none',
-          className
-        )}
+        className={cn('fixed z-40 select-none', className)}
         style={{
           bottom: 'max(1rem, env(safe-area-inset-bottom, 1rem))',
           right: 'max(1rem, env(safe-area-inset-right, 1rem))',
         }}
       >
-        <div
-          role="status"
-          aria-label="Background music coming soon"
-          title="Background wedding music will be available soon"
+        <button
+          type="button"
+          disabled
+          aria-label="Background music unavailable"
+          title="Background music unavailable"
           className={cn(
-            'flex items-center gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-full border backdrop-blur-md transition-all shadow-lg',
+            'w-10 h-10 sm:w-11 sm:h-11 rounded-full border backdrop-blur-md flex items-center justify-center opacity-70 cursor-not-allowed shadow-md',
             isPalace
-              ? 'bg-[#FFF6E9]/95 border-[#C5A052]/65 shadow-[0_8px_24px_rgba(73,53,46,0.16)] text-[#49352E]'
-              : 'bg-gradient-to-r from-[#38061B]/95 via-[#4A0B24]/95 to-[#240310]/95 border-[#D4AF37]/50 shadow-[0_8px_25px_rgba(91,14,45,0.30)] text-[#FDFBF7]'
+              ? 'bg-[#FFF6E9]/95 border-[#C5A052]/65 text-[#721F37]'
+              : 'bg-[#38061B]/95 border-[#D4AF37]/50 text-[#D4AF37]'
           )}
         >
-          {/* Decorative icon badge */}
-          <div
-            className={cn(
-              'w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center flex-shrink-0 border',
-              isPalace
-                ? 'bg-[#54172C] border-[#C5A052] text-[#E8D4A4]'
-                : 'bg-[#5B0E2D] border-[#D4AF37]/40 text-[#D4AF37]'
-            )}
-            aria-hidden="true"
-          >
-            <Music2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 opacity-95" />
-          </div>
-
-          {/* Microcopy with theme-specific typography */}
-          <div className="flex flex-col pr-1 min-w-0 text-left">
-            <span
-              className={cn(
-                'text-[8px] sm:text-[9px] font-cinzel uppercase tracking-[0.2em] font-semibold',
-                isPalace ? 'text-[#721F37]' : 'text-[#D4AF37]/80'
-              )}
-            >
-              Melody
-            </span>
-            <span
-              className={cn(
-                'text-[10px] sm:text-[11px] font-cormorant italic max-w-[110px] sm:max-w-[150px] truncate leading-tight',
-                isPalace ? 'text-[#49352E]' : 'text-[#FDFBF7]/85'
-              )}
-            >
-              Music coming soon
-            </span>
-          </div>
-        </div>
+          <VolumeX className="w-4 h-4 sm:w-[18px] sm:h-[18px]" aria-hidden="true" />
+        </button>
       </aside>
     );
   }
 
-  // State 2: Active interactive player with valid audioUrl
   return (
     <aside
       aria-label="Background Wedding Music"
-      className={cn(
-        'fixed z-40 flex items-center select-none',
-        className
-      )}
+      className={cn('fixed z-40 select-none', className)}
       style={{
         bottom: 'max(1rem, env(safe-area-inset-bottom, 1rem))',
         right: 'max(1rem, env(safe-area-inset-right, 1rem))',
       }}
     >
-      <audio ref={audioRef} src={normalizedAudioUrl} loop preload="none" />
+      <audio ref={audioRef} src={normalizedAudioUrl} loop preload="auto" />
 
-      <div
+      <button
+        ref={buttonRef}
+        type="button"
+        onClick={toggleSound}
+        aria-label={isSoundOn ? `Mute ${trackTitle}` : `Play ${trackTitle}`}
+        aria-pressed={isSoundOn}
+        title={isSoundOn ? `Mute (${trackTitle})` : `Unmute (${trackTitle})`}
         className={cn(
-          'flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-full border backdrop-blur-md transition-all shadow-lg',
+          'w-10 h-10 sm:w-11 sm:h-11 rounded-full border backdrop-blur-md flex items-center justify-center transition-all duration-200 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
           isPalace
-            ? 'bg-[#FFF6E9]/95 border-[#C5A052]/65 shadow-[0_8px_24px_rgba(73,53,46,0.16)] text-[#49352E]'
-            : 'bg-gradient-to-r from-[#38061B] via-[#4A0B24] to-[#240310] border-[#D4AF37]/75 shadow-[0_8px_25px_rgba(91,14,45,0.35)] text-[#FDFBF7]'
+            ? isSoundOn
+              ? 'bg-[#54172C]/95 border-[#C5A052] text-[#FFF6E9] shadow-[0_8px_22px_rgba(84,23,44,0.34)] hover:bg-[#721F37] focus-visible:ring-[#C5A052] focus-visible:ring-offset-[#FFF6E9]'
+              : 'bg-[#FFF6E9]/95 border-[#C5A052]/80 text-[#721F37] shadow-[0_6px_18px_rgba(73,53,46,0.18)] hover:border-[#C5A052] focus-visible:ring-[#721F37] focus-visible:ring-offset-[#FFF6E9]'
+            : isSoundOn
+              ? 'bg-gradient-to-br from-[#5B0E2D] to-[#38061B] border-[#D4AF37]/85 text-[#D4AF37] shadow-[0_8px_24px_rgba(91,14,45,0.38)] hover:brightness-110 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-[#38061B]'
+              : 'bg-[#38061B]/90 border-[#D4AF37]/50 text-[#FDFBF7]/80 shadow-[0_6px_18px_rgba(36,3,16,0.32)] hover:border-[#D4AF37] focus-visible:ring-[#D4AF37] focus-visible:ring-offset-[#38061B]'
         )}
       >
-        {/* Semantic Play/Pause Button (No invalid nested buttons) */}
-        <button
-          type="button"
-          onClick={togglePlay}
-          aria-label={
-            isPlaying ? 'Pause background wedding music' : 'Play background wedding music'
-          }
-          aria-pressed={isPlaying}
-          title={isPlaying ? 'Pause music' : 'Play background music'}
-          className={cn(
-            'flex items-center gap-2 rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 transition-all active:scale-95 group text-left',
-            isPalace
-              ? 'focus-visible:ring-[#721F37] focus-visible:ring-offset-[#FFF6E9]'
-              : 'focus-visible:ring-[#D4AF37] focus-visible:ring-offset-[#38061B]'
-          )}
-        >
-          {/* Circular Play/Pause Icon Button */}
-          <span
-            className={cn(
-              'w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center shadow-sm flex-shrink-0 transition-transform group-hover:scale-105 border',
-              isPalace
-                ? 'bg-gradient-to-b from-[#721F37] to-[#54172C] border-[#C5A052]/75 text-[#FFF6E9]'
-                : 'bg-gradient-to-br from-[#E2B755] via-[#D4AF37] to-[#AA7D19] border-transparent text-[#420A20]'
-            )}
-            aria-hidden="true"
-          >
-            {isPlaying ? (
-              <Pause className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current" />
-            ) : (
-              <Play className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current ml-0.5" />
-            )}
-          </span>
-
-          {/* Track Eyebrow & Title */}
-          <span className="flex flex-col pr-0.5 min-w-0">
-            <span
-              className={cn(
-                'text-[8px] sm:text-[9px] font-cinzel uppercase tracking-[0.2em] font-semibold',
-                isPalace ? 'text-[#721F37]' : 'text-[#D4AF37]'
-              )}
-            >
-              {isPlaying ? 'Now Playing' : 'Background Music'}
-            </span>
-            <span
-              className={cn(
-                'text-[10px] sm:text-[11px] font-cormorant max-w-[95px] sm:max-w-[150px] truncate leading-tight',
-                isPalace ? 'text-[#49352E]' : 'text-[#FDFBF7]'
-              )}
-            >
-              {trackTitle}
-            </span>
-          </span>
-
-          {/* Equalizer Waveform while playing (Respects prefers-reduced-motion) */}
-          {isPlaying && (
-            <span
-              className="flex items-end gap-0.5 h-3 pl-0.5 text-current flex-shrink-0"
-              aria-hidden="true"
-            >
-              <span
-                className={cn(
-                  'w-0.5 h-full rounded-full motion-safe:animate-pulse motion-reduce:h-2',
-                  isPalace ? 'bg-[#721F37]' : 'bg-[#D4AF37]'
-                )}
-              />
-              <span
-                className={cn(
-                  'w-0.5 h-1.5 rounded-full motion-safe:animate-bounce motion-reduce:h-2',
-                  isPalace ? 'bg-[#C5A052]' : 'bg-[#F3D794]'
-                )}
-              />
-              <span
-                className={cn(
-                  'w-0.5 h-2.5 rounded-full motion-safe:animate-pulse motion-reduce:h-2',
-                  isPalace ? 'bg-[#54172C]' : 'bg-[#D4AF37]'
-                )}
-              />
-            </span>
-          )}
-        </button>
-
-        {/* Separate Sibling Mute / Unmute Button */}
-        {isPlaying && (
-          <button
-            type="button"
-            onClick={toggleMute}
-            aria-label={isMuted ? 'Unmute music' : 'Mute music'}
-            aria-pressed={isMuted}
-            title={isMuted ? 'Unmute' : 'Mute'}
-            className={cn(
-              'p-1 sm:p-1.5 rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 transition-colors ml-0.5 active:scale-95 flex-shrink-0',
-              isPalace
-                ? 'text-[#721F37] hover:text-[#54172C] hover:bg-[#721F37]/10 focus-visible:ring-[#721F37]'
-                : 'text-[#D4AF37] hover:text-[#FDFBF7] hover:bg-[#D4AF37]/10 focus-visible:ring-[#D4AF37]'
-            )}
-          >
-            {isMuted ? (
-              <VolumeX className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-            ) : (
-              <Volume2 className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-            )}
-          </button>
+        {isSoundOn ? (
+          <Volume2 className="w-4 h-4 sm:w-[18px] sm:h-[18px]" aria-hidden="true" />
+        ) : (
+          <VolumeX className="w-4 h-4 sm:w-[18px] sm:h-[18px]" aria-hidden="true" />
         )}
-      </div>
+      </button>
     </aside>
   );
 }
