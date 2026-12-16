@@ -51,7 +51,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
     },
     family: [
       {
-        name: 'Sunil & Reeta Jain',
+        name: 'Sunil & Rita Jain',
         relation: 'Parents of the Bride',
         side: 'bride',
       },
