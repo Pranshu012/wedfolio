@@ -64,6 +64,16 @@ describe('Public Wedding Snapshot Schema Validation', () => {
     assert.equal(byId.get('shubh-vivah')?.directionsUrl, 'https://maps.app.goo.gl/tNE9oLkLeHanGZeh7');
     assert.equal(byId.get('reception')?.directionsUrl, 'https://maps.app.goo.gl/KChaRi1Vi34A7NxdA');
   });
+
+  it('provides centralized family contact entries with valid Call and WhatsApp numbers', () => {
+    const contacts = SHREYA_PRANSHU_FALLBACK.content.contacts;
+    assert.equal(contacts.length, 3);
+    assert.equal(contacts[0].phone, '+919588823762');
+    assert.equal(contacts[1].phone, '+919413946669');
+    assert.equal(contacts[2].phone, '+917043168587');
+    assert.equal(contacts[0].name, 'Pranshu');
+    assert.equal(contacts[1].name, 'Neelam Jain');
+  });
 });
 
 describe('Template Versioning Invariants', () => {

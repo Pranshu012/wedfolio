@@ -11,6 +11,7 @@ import { PalaceFamilySection } from './sections/PalaceFamilySection';
 import { PalaceItinerarySection } from './sections/PalaceItinerarySection';
 import { PalaceGallerySection } from './sections/PalaceGallerySection';
 import { PalaceVenueSection } from './sections/PalaceVenueSection';
+import { PalaceContactSection } from './sections/PalaceContactSection';
 import { PalaceFooterSection } from './sections/PalaceFooterSection';
 import { RoyalAudioPlayer } from '@/components/interactive/audio-player/RoyalAudioPlayer';
 import { VenueEditorModal } from '@/components/interactive/venue-editor/VenueEditorModal';
@@ -58,7 +59,10 @@ export function PalaceGardenTemplate({ content, theme, isEditor = false }: Weddi
         />
       )}
 
-      {/* 8. Deep Burgundy Palace Arch Footer */}
+      {/* 8. Contact / Get in Touch (Champagne Ivory #FFF6E9) */}
+      <PalaceContactSection contacts={content.contacts} />
+
+      {/* 9. Deep Burgundy Palace Arch Footer */}
       <PalaceFooterSection coupleNames={coupleNames} />
 
       {/* 9. Floating Background Audio Player (Explicit Playback) */}

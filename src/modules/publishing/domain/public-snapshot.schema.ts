@@ -33,6 +33,14 @@ export const PublicEventScheduleItemSchema = z.object({
   dressCode: z.string().optional(),
 });
 
+export const PublicContactPersonSchema = z.object({
+  id: z.string(),
+  name: z.string().min(1, 'Contact name is required'),
+  relation: z.string().min(1, 'Relation is required'),
+  phone: z.string().min(10, 'Phone number is required'),
+  displayPhone: z.string().optional(),
+});
+
 export const PublicVenueSchema = z.object({
   name: z.string().min(1, 'Venue name is required'),
   address: z.string().min(1, 'Address is required'),
@@ -82,6 +90,7 @@ export const PublicWeddingSnapshotSchema = z.object({
   schedule: z.array(PublicEventScheduleItemSchema).default([]),
   isVenueEnabled: z.boolean().default(false),
   venue: PublicVenueSchema.optional(),
+  contacts: z.array(PublicContactPersonSchema).default([]),
   gallery: z.array(PublicGalleryItemSchema).default([]),
   interactive: PublicInteractiveConfigSchema.default({
     envelopeSealText: 'S & P',
@@ -95,6 +104,7 @@ export type PublicCouple = z.infer<typeof PublicCoupleSchema>;
 export type PublicFamilyMember = z.infer<typeof PublicFamilyMemberSchema>;
 export type PublicEventScheduleItem = z.infer<typeof PublicEventScheduleItemSchema>;
 export type PublicVenue = z.infer<typeof PublicVenueSchema>;
+export type PublicContactPerson = z.infer<typeof PublicContactPersonSchema>;
 export type PublicGalleryItem = z.infer<typeof PublicGalleryItemSchema>;
 export type PublicInteractiveConfig = z.infer<typeof PublicInteractiveConfigSchema>;
 export type PublicThemeConfig = z.infer<typeof PublicThemeConfigSchema>;

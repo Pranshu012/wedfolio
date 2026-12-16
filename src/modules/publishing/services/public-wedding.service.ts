@@ -128,6 +128,29 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         lng: 74.3088879,
       },
     },
+    contacts: [
+      {
+        id: 'groom',
+        name: 'Pranshu',
+        relation: 'Groom',
+        phone: '+919588823762',
+        displayPhone: '+91 95888 23762',
+      },
+      {
+        id: 'groom-father',
+        name: 'Neelam Jain',
+        relation: "Groom's Father",
+        phone: '+919413946669',
+        displayPhone: '+91 94139 46669',
+      },
+      {
+        id: 'groom-uncle',
+        name: "Groom's Uncle",
+        relation: 'Family Contact',
+        phone: '+917043168587',
+        displayPhone: '+91 70431 68587',
+      },
+    ],
     gallery: [
       {
         url: '/static/gallery-1.webp',
