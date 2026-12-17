@@ -285,17 +285,23 @@ export function PalaceOpeningEnvelope({
               aria-hidden="true"
               className="absolute left-0 top-0 bottom-0 w-[calc(50%+1px)] overflow-hidden shadow-[14px_0_40px_rgba(58,35,41,0.18)] will-change-transform"
             >
-              <img
-                src={assetUrl('/themes/palace-garden/champagne-curtain.jpg')}
-                alt=""
-                style={{ width: '200%', height: '100%', maxWidth: 'none' }}
-                className="curtain-portrait-only absolute top-0 left-0 object-cover object-center"
+              <div
+                style={{
+                  backgroundImage: `url('${assetUrl('/themes/palace-garden/champagne-curtain.webp')}')`,
+                  backgroundSize: '200% 100%',
+                  backgroundPosition: 'left center',
+                  backgroundRepeat: 'no-repeat',
+                }}
+                className="curtain-portrait-only absolute inset-0"
               />
-              <img
-                src={assetUrl('/themes/palace-garden/champagne-curtain-desktop.jpg')}
-                alt=""
-                style={{ width: '200%', height: '100%', maxWidth: 'none' }}
-                className="curtain-landscape-only absolute top-0 left-0 object-cover object-center"
+              <div
+                style={{
+                  backgroundImage: `url('${assetUrl('/themes/palace-garden/champagne-curtain-desktop.webp')}')`,
+                  backgroundSize: '200% 100%',
+                  backgroundPosition: 'left center',
+                  backgroundRepeat: 'no-repeat',
+                }}
+                className="curtain-landscape-only absolute inset-0"
               />
               <div className="absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-[#3A2329]/12 via-[#FFF9F2]/15 to-transparent" />
             </motion.div>
@@ -327,17 +333,23 @@ export function PalaceOpeningEnvelope({
               aria-hidden="true"
               className="absolute right-0 top-0 bottom-0 w-[calc(50%+1px)] overflow-hidden shadow-[-14px_0_40px_rgba(58,35,41,0.18)] will-change-transform"
             >
-              <img
-                src={assetUrl('/themes/palace-garden/champagne-curtain.jpg')}
-                alt=""
-                style={{ width: '200%', height: '100%', maxWidth: 'none' }}
-                className="curtain-portrait-only absolute top-0 right-0 object-cover object-center"
+              <div
+                style={{
+                  backgroundImage: `url('${assetUrl('/themes/palace-garden/champagne-curtain.webp')}')`,
+                  backgroundSize: '200% 100%',
+                  backgroundPosition: 'right center',
+                  backgroundRepeat: 'no-repeat',
+                }}
+                className="curtain-portrait-only absolute inset-0"
               />
-              <img
-                src={assetUrl('/themes/palace-garden/champagne-curtain-desktop.jpg')}
-                alt=""
-                style={{ width: '200%', height: '100%', maxWidth: 'none' }}
-                className="curtain-landscape-only absolute top-0 right-0 object-cover object-center"
+              <div
+                style={{
+                  backgroundImage: `url('${assetUrl('/themes/palace-garden/champagne-curtain-desktop.webp')}')`,
+                  backgroundSize: '200% 100%',
+                  backgroundPosition: 'right center',
+                  backgroundRepeat: 'no-repeat',
+                }}
+                className="curtain-landscape-only absolute inset-0"
               />
               <div className="absolute left-0 top-0 bottom-0 w-10 bg-gradient-to-r from-[#3A2329]/12 via-[#FFF9F2]/15 to-transparent" />
             </motion.div>
@@ -363,11 +375,17 @@ export function PalaceOpeningEnvelope({
               aria-hidden="true"
               className="curtain-portrait-only absolute top-0 inset-x-0 z-10 pointer-events-none"
             >
-              <img
-                src={assetUrl('/themes/palace-garden/champagne-valance.png')}
-                alt=""
-                className="w-full h-auto max-h-[28dvh] object-cover object-top drop-shadow-[0_12px_26px_rgba(58,35,41,0.22)]"
-              />
+              <picture>
+                <source
+                  media="(orientation: portrait)"
+                  srcSet={assetUrl('/themes/palace-garden/champagne-valance.webp')}
+                />
+                <img
+                  src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                  alt=""
+                  className="w-full h-auto max-h-[28dvh] object-cover object-top drop-shadow-[0_12px_26px_rgba(58,35,41,0.22)]"
+                />
+              </picture>
             </motion.div>
           </div>
 

@@ -7,14 +7,14 @@ import { assetUrl } from '@/lib/utils';
  * Subtle handmade-paper texture layer used across Champagne Ivory and Warm Sandstone sections
  * so no surface looks flat or sterile.
  */
-export function RoyalPaperTexture({ opacity = 0.14 }: { opacity?: number }) {
+export function RoyalPaperTexture({ opacity = 0.11 }: { opacity?: number }) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 mix-blend-multiply select-none"
+      className="pointer-events-none absolute inset-0 select-none"
       style={{
         opacity,
-        backgroundImage: `url('${assetUrl('/themes/palace-garden/vintage-parchment-texture.jpg')}')`,
+        backgroundImage: `url('${assetUrl('/themes/palace-garden/vintage-parchment-texture.webp')}')`,
         backgroundRepeat: 'repeat',
         backgroundSize: '760px 760px',
       }}

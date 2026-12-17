@@ -22,36 +22,28 @@ export function PalaceHeroIllustration({ parallaxY, parallaxScale }: PalaceHeroI
 
   return (
     <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none bg-[#FFF9F2]">
-      {/* 1. DESKTOP LANDSCAPE COMPOSITION (16:9 Rajasthani Sandstone Courtyard) */}
+      {/* 1. RESPONSIVE COURTYARD ILLUSTRATION (Fetches only active viewport WebP) */}
       <motion.div
-        initial={shouldReduceMotion ? { opacity: 0.62 } : { opacity: 0 }}
-        animate={{ opacity: 0.62 }}
+        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
+        animate={{ opacity: 1 }}
         transition={{ duration: 1.25, ease: MOTION_EASINGS.ceremonial }}
         style={shouldReduceMotion ? undefined : { y: parallaxY, scale: parallaxScale }}
-        className="hidden md:block absolute inset-0 w-full h-full will-change-transform"
+        className="absolute inset-0 w-full h-full will-change-transform"
       >
-        <img
-          src={assetUrl('/themes/palace-garden/palace-courtyard-desktop.jpg')}
-          alt=""
-          aria-hidden="true"
-          className="w-full h-full object-cover object-bottom"
-        />
-      </motion.div>
-
-      {/* 2. MOBILE PORTRAIT COMPOSITION (9:16 Rajasthani Arches & Courtyard) */}
-      <motion.div
-        initial={shouldReduceMotion ? { opacity: 0.42 } : { opacity: 0 }}
-        animate={{ opacity: 0.42 }}
-        transition={{ duration: 1.25, ease: MOTION_EASINGS.ceremonial }}
-        style={shouldReduceMotion ? undefined : { y: parallaxY }}
-        className="block md:hidden absolute inset-0 w-full h-full will-change-transform"
-      >
-        <img
-          src={assetUrl('/themes/palace-garden/palace-courtyard-mobile.jpg')}
-          alt=""
-          aria-hidden="true"
-          className="w-full h-full object-cover object-bottom"
-        />
+        <picture className="block w-full h-full opacity-[0.42] md:opacity-[0.62]">
+          <source
+            media="(min-width: 768px)"
+            srcSet={assetUrl('/themes/palace-garden/palace-courtyard-desktop.webp')}
+          />
+          <img
+            src={assetUrl('/themes/palace-garden/palace-courtyard-mobile.webp')}
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            fetchPriority="high"
+            className="w-full h-full object-cover object-bottom"
+          />
+        </picture>
       </motion.div>
 
       {/* 3. Subtle Champagne Ivory Radial Glow Behind Central Hero Copy & Mandala */}

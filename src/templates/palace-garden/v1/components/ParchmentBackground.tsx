@@ -17,7 +17,7 @@ export function ParchmentBackground({ children, className = '', style }: Parchme
         backgroundImage: `
           radial-gradient(circle at 50% 0%, rgba(255, 249, 239, 0.8) 0%, transparent 70%),
           radial-gradient(circle at 50% 100%, rgba(237, 224, 206, 0.3) 0%, transparent 60%),
-          url('${assetUrl('/themes/palace-garden/vintage-parchment-texture.jpg')}')
+          url('${assetUrl('/themes/palace-garden/vintage-parchment-texture.webp')}')
         `,
         backgroundRepeat: 'repeat',
         backgroundSize: 'auto, auto, 800px 800px',

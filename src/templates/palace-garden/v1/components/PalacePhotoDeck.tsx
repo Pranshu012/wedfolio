@@ -260,6 +260,8 @@ export function PalacePhotoDeck({
   title = 'Captured Moments',
   subtitle = 'Swipe left through our cherished memories.',
 }: PalacePhotoDeckProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const preloadedRef = useRef(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [swipeDirection, setSwipeDirection] = useState<1 | -1>(1);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -268,16 +270,39 @@ export function PalacePhotoDeck({
 
   const total = items.length;
 
-  // Preload & decode every gallery photo upfront so card flips never stall waiting on decode
+  // Preload & decode gallery photos once the guest scrolls near this section so initial load stays fast
   useEffect(() => {
-    if (typeof window === 'undefined' || !items?.length) return;
-    items.forEach((item) => {
-      const img = new window.Image();
-      img.src = resolveGallerySrc(item.url);
-      if (typeof img.decode === 'function') {
-        img.decode().catch(() => {});
-      }
-    });
+    if (typeof window === 'undefined' || !items?.length || preloadedRef.current) return;
+
+    const triggerPreload = () => {
+      if (preloadedRef.current) return;
+      preloadedRef.current = true;
+      items.forEach((item) => {
+        const img = new window.Image();
+        img.src = resolveGallerySrc(item.url);
+        if (typeof img.decode === 'function') {
+          img.decode().catch(() => {});
+        }
+      });
+    };
+
+    const el = sectionRef.current;
+    if (!el || typeof window.IntersectionObserver !== 'function') {
+      triggerPreload();
+      return;
+    }
+
+    const observer = new window.IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          triggerPreload();
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '800px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, [items]);
 
   // Prevent background page scrolling while full-screen photo viewer is open on mobile
@@ -335,7 +360,7 @@ export function PalacePhotoDeck({
   });
 
   return (
-    <section className="relative bg-[#FFF6E9] py-20 sm:py-24 px-4 md:px-8 overflow-x-clip">
+    <section ref={sectionRef} className="relative bg-[#FFF6E9] py-20 sm:py-24 px-4 md:px-8 overflow-x-clip">
       <RoyalPaperTexture opacity={0.14} />
       <PalaceEdgeArches strokeColor="#C5A052" opacity={0.16} />
 
