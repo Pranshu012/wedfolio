@@ -296,15 +296,7 @@ export function PalaceItinerarySection({ schedule }: PalaceItinerarySectionProps
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.18 }}
                     variants={cardVariants}
-                    whileHover={
-                      shouldReduceMotion
-                        ? {}
-                        : {
-                            y: -2,
-                            transition: { duration: 0.25, ease: 'easeOut' as const },
-                          }
-                    }
-                    className="relative p-5 sm:p-7 rounded-xl bg-[#FFF6E9] border border-[#C5A052]/70 shadow-[0_14px_34px_rgba(18,3,9,0.28)] transition-transform overflow-hidden"
+                    className="relative p-5 sm:p-7 rounded-xl bg-[#FFF6E9] border border-[#C5A052]/70 shadow-[0_14px_34px_rgba(18,3,9,0.28)] hover:border-[#C5A052] hover:shadow-[0_18px_40px_rgba(18,3,9,0.34)] transition-[border-color,box-shadow] duration-200 overflow-hidden"
                   >
                     {/* Thin Inner Pale-Gold Hairline & Traditional Corner Motifs */}
                     <div
