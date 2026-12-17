@@ -10,12 +10,12 @@ const shareThumbnailPath = assetUrl('/share-thumbnail.jpg');
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Shreya & Pranshu | Wedding Invitation',
+  title: 'Pranshu & Shreya | Wedding Invitation',
   description:
-    'Join Shreya & Pranshu on 31 January 2027 in Kalinjara, Rajasthan. View the wedding celebrations, story, gallery, and venue details.',
+    'Join Pranshu & Shreya on 31 January 2027 in Kalinjara, Rajasthan. View the wedding celebrations, story, gallery, and venue details.',
   openGraph: {
-    title: 'Shreya & Pranshu — Wedding Invitation',
-    description: 'Join Shreya & Pranshu on 31 January 2027 • Kalinjara, Rajasthan.',
+    title: 'Pranshu & Shreya — Wedding Invitation',
+    description: 'Join Pranshu & Shreya on 31 January 2027 • Kalinjara, Rajasthan.',
     type: 'website',
     url: assetUrl('/'),
     images: [
@@ -23,15 +23,15 @@ export const metadata: Metadata = {
         url: shareThumbnailPath,
         width: 682,
         height: 682,
-        alt: 'Shreya & Pranshu Wedding Invitation',
+        alt: 'Pranshu & Shreya Wedding Invitation',
         type: 'image/jpeg',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Shreya & Pranshu — Wedding Invitation',
-    description: 'Join Shreya & Pranshu on 31 January 2027 • Kalinjara, Rajasthan.',
+    title: 'Pranshu & Shreya — Wedding Invitation',
+    description: 'Join Pranshu & Shreya on 31 January 2027 • Kalinjara, Rajasthan.',
     images: [shareThumbnailPath],
   },
 };

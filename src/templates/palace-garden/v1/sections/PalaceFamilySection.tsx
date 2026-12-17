@@ -9,6 +9,7 @@ import { MOTION_EASINGS } from '@/lib/design-system/motion';
 
 interface PalaceFamilySectionProps {
   family: PublicFamilyMember[];
+  groomFirst?: boolean;
 }
 
 function isParentRelation(relation: string): boolean {
@@ -265,7 +266,7 @@ function FamilyColumnPanel({
   );
 }
 
-export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
+export function PalaceFamilySection({ family, groomFirst = false }: PalaceFamilySectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeSide, setActiveSide] = useState<'all' | 'bride' | 'groom'>('all');
   const [hasSwitchedTab, setHasSwitchedTab] = useState(false);
@@ -279,6 +280,16 @@ export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
 
   const brideMembers = useMemo(() => family.filter((m) => m.side === 'bride'), [family]);
   const groomMembers = useMemo(() => family.filter((m) => m.side === 'groom'), [family]);
+
+  const orderedSides = groomFirst
+    ? [
+        { key: 'groom' as const, label: "Groom's Family", members: groomMembers },
+        { key: 'bride' as const, label: "Bride's Family", members: brideMembers },
+      ]
+    : [
+        { key: 'bride' as const, label: "Bride's Family", members: brideMembers },
+        { key: 'groom' as const, label: "Groom's Family", members: groomMembers },
+      ];
 
   return (
     <section
@@ -331,8 +342,7 @@ export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
             {(
               [
                 { key: 'all', label: 'Both Families' },
-                { key: 'bride', label: "Bride's Family" },
-                { key: 'groom', label: "Groom's Family" },
+                ...orderedSides.map(({ key, label }) => ({ key, label })),
               ] as const
             ).map((tab) => {
               const active = activeSide === tab.key;
@@ -380,23 +390,19 @@ export function PalaceFamilySection({ family }: PalaceFamilySectionProps) {
               activeSide === 'all' ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 max-w-md mx-auto'
             }`}
           >
-            {(activeSide === 'all' || activeSide === 'bride') && brideMembers.length > 0 && (
-              <FamilyColumnPanel
-                heading="Bride's Family"
-                members={brideMembers}
-                panelIndex={0}
-                fastSwitch={hasSwitchedTab}
-                shouldReduceMotion={!!shouldReduceMotion}
-              />
-            )}
-            {(activeSide === 'all' || activeSide === 'groom') && groomMembers.length > 0 && (
-              <FamilyColumnPanel
-                heading="Groom's Family"
-                members={groomMembers}
-                panelIndex={1}
-                fastSwitch={hasSwitchedTab}
-                shouldReduceMotion={!!shouldReduceMotion}
-              />
+            {orderedSides.map(
+              (side, idx) =>
+                (activeSide === 'all' || activeSide === side.key) &&
+                side.members.length > 0 && (
+                  <FamilyColumnPanel
+                    key={side.key}
+                    heading={side.label}
+                    members={side.members}
+                    panelIndex={idx}
+                    fastSwitch={hasSwitchedTab}
+                    shouldReduceMotion={!!shouldReduceMotion}
+                  />
+                )
             )}
           </motion.div>
         </AnimatePresence>

@@ -17,6 +17,7 @@ import { MOTION_EASINGS } from '@/lib/design-system/motion';
 
 interface PalaceStorySectionProps {
   couple: PublicCouple;
+  groomFirst?: boolean;
 }
 
 function getColumnContainerVariants(reduce: boolean, delay = 0): Variants {
@@ -224,7 +225,7 @@ function CoupleMemberColumn({
   );
 }
 
-export function PalaceStorySection({ couple }: PalaceStorySectionProps) {
+export function PalaceStorySection({ couple, groomFirst = false }: PalaceStorySectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -233,8 +234,15 @@ export function PalaceStorySection({ couple }: PalaceStorySectionProps) {
     offset: ['start end', 'end start'],
   });
   const archBackdropY = useTransform(scrollYProgress, [0, 1], [36, -36]);
-  const brideParallaxY = useTransform(scrollYProgress, [0, 1], [16, -16]);
-  const groomParallaxY = useTransform(scrollYProgress, [0, 1], [24, -12]);
+  const firstParallaxY = useTransform(scrollYProgress, [0, 1], [16, -16]);
+  const secondParallaxY = useTransform(scrollYProgress, [0, 1], [24, -12]);
+
+  const firstPartner = groomFirst
+    ? { member: couple.groom, fallbackLetter: 'P', roleTitle: 'The Groom' }
+    : { member: couple.bride, fallbackLetter: 'S', roleTitle: 'The Bride' };
+  const secondPartner = groomFirst
+    ? { member: couple.bride, fallbackLetter: 'S', roleTitle: 'The Bride' }
+    : { member: couple.groom, fallbackLetter: 'P', roleTitle: 'The Groom' };
 
   return (
     <section
@@ -333,13 +341,12 @@ export function PalaceStorySection({ couple }: PalaceStorySectionProps) {
             />
           </motion.div>
 
-          {/* The Bride: Shreya */}
           <CoupleMemberColumn
-            member={couple.bride}
-            fallbackLetter="S"
-            roleTitle="The Bride"
+            member={firstPartner.member}
+            fallbackLetter={firstPartner.fallbackLetter}
+            roleTitle={firstPartner.roleTitle}
             sideIndex={0}
-            portraitParallaxY={brideParallaxY}
+            portraitParallaxY={firstParallaxY}
             shouldReduceMotion={!!shouldReduceMotion}
           />
 
@@ -357,13 +364,12 @@ export function PalaceStorySection({ couple }: PalaceStorySectionProps) {
             <span className="flex-1 h-px bg-gradient-to-l from-transparent to-[#C5A052]/65" />
           </motion.div>
 
-          {/* The Groom: Pranshu */}
           <CoupleMemberColumn
-            member={couple.groom}
-            fallbackLetter="P"
-            roleTitle="The Groom"
+            member={secondPartner.member}
+            fallbackLetter={secondPartner.fallbackLetter}
+            roleTitle={secondPartner.roleTitle}
             sideIndex={1}
-            portraitParallaxY={groomParallaxY}
+            portraitParallaxY={secondParallaxY}
             shouldReduceMotion={!!shouldReduceMotion}
           />
         </div>

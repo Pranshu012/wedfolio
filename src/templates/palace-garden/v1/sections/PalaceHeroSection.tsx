@@ -18,7 +18,10 @@ interface PalaceHeroSectionProps {
 export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
   const heroRef = useRef<HTMLElement>(null);
   const [isInvitationOpened, setIsInvitationOpened] = useState(false);
-  const coupleNames = `${content.couple.bride.fullName} & ${content.couple.groom.fullName}`;
+  const isGroomFirst = content.slug === 'shreya-pranshu';
+  const coupleNames = isGroomFirst
+    ? `${content.couple.groom.fullName} & ${content.couple.bride.fullName}`
+    : `${content.couple.bride.fullName} & ${content.couple.groom.fullName}`;
   const dateParts = parseWeddingDateParts(content.eventDate);
   const shouldReduceMotion = useReducedMotion();
 
@@ -44,7 +47,7 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
 
       {/* 2. Interactive Royal Burgundy Curtain Entrance */}
       <PalaceOpeningEnvelope
-        sealText={content.interactive?.envelopeSealText || 'S & P'}
+        sealText={content.interactive?.envelopeSealText || (isGroomFirst ? 'P & S' : 'S & P')}
         weddingTitle={content.weddingTitle}
         coupleNames={coupleNames}
         eventDate={content.eventDate}

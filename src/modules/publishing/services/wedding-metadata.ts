@@ -16,7 +16,10 @@ export async function buildWeddingMetadata(
     };
   }
 
-  const coupleNames = `${wedding.content.couple.bride.fullName} & ${wedding.content.couple.groom.fullName}`;
+  const isGroomFirst = slug === 'shreya-pranshu';
+  const coupleNames = isGroomFirst
+    ? `${wedding.content.couple.groom.fullName} & ${wedding.content.couple.bride.fullName}`
+    : `${wedding.content.couple.bride.fullName} & ${wedding.content.couple.groom.fullName}`;
   const formattedDate = parseWeddingDateParts(wedding.content.eventDate).fullDate;
   const venueCity = wedding.content.venue?.city
     ? wedding.content.venue.state

@@ -18,7 +18,11 @@ describe('Wedding Side Segregation (Pranshu Groom vs Shreya Bride Routes)', () =
     PublicThemeConfigSchema.parse(SHREYA_BRIDE_FALLBACK.theme);
 
     assert.equal(groomContent.slug, 'shreya-pranshu');
+    assert.equal(groomContent.weddingTitle, 'The Royal Wedding of Pranshu & Shreya');
+    assert.equal(groomContent.interactive?.envelopeSealText, 'P & S');
     assert.equal(brideContent.slug, 'shreya');
+    assert.equal(brideContent.weddingTitle, 'The Royal Wedding of Shreya & Pranshu');
+    assert.equal(brideContent.interactive?.envelopeSealText, 'S & P');
   });
 
   it('keeps groom-side Kalinjara schedule/venue/contacts isolated from bride-side Sabla schedule/venue', () => {

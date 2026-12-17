@@ -23,6 +23,7 @@ interface PalacePhotoDeckProps {
   items: PublicGalleryItem[];
   title?: string;
   subtitle?: string;
+  coupleNames?: string;
 }
 
 const STACK_OFFSETS = [
@@ -70,6 +71,7 @@ interface DeckCardProps {
   item: PublicGalleryItem;
   cardIndex: number;
   total: number;
+  coupleNames: string;
   stackDepth: number;
   swipeDirection: 1 | -1;
   shouldReduceMotion: boolean;
@@ -81,6 +83,7 @@ function DeckCard({
   item,
   cardIndex,
   total,
+  coupleNames,
   stackDepth,
   swipeDirection,
   shouldReduceMotion,
@@ -215,7 +218,7 @@ function DeckCard({
         <div className="relative flex-1 w-full overflow-hidden rounded-xl bg-[#EDE0CE]/60 border border-[#E8D4A4]/60">
           <img
             src={resolveGallerySrc(item.url)}
-            alt={item.caption || `Shreya & Pranshu Photo ${cardIndex + 1}`}
+            alt={item.caption || `${coupleNames} Photo ${cardIndex + 1}`}
             loading="eager"
             decoding="sync"
             draggable={false}
@@ -259,6 +262,7 @@ export function PalacePhotoDeck({
   items,
   title = 'Captured Moments',
   subtitle = 'Swipe left through our cherished memories.',
+  coupleNames = 'Shreya & Pranshu',
 }: PalacePhotoDeckProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const preloadedRef = useRef(false);
@@ -405,6 +409,7 @@ export function PalacePhotoDeck({
                   item={item}
                   cardIndex={idx}
                   total={total}
+                  coupleNames={coupleNames}
                   stackDepth={depth}
                   swipeDirection={swipeDirection}
                   shouldReduceMotion={!!shouldReduceMotion}

@@ -6,14 +6,16 @@ import type { PublicGalleryItem } from '@/modules/publishing/domain/public-snaps
 
 interface PalaceGallerySectionProps {
   items: PublicGalleryItem[];
+  coupleNames?: string;
 }
 
-export function PalaceGallerySection({ items }: PalaceGallerySectionProps) {
+export function PalaceGallerySection({ items, coupleNames }: PalaceGallerySectionProps) {
   return (
     <PalacePhotoDeck
       items={items}
       title="Captured Moments"
       subtitle="Swipe left through our cherished memories."
+      coupleNames={coupleNames}
     />
   );
 }

@@ -127,7 +127,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
   theme: SHARED_THEME,
   publishedAt: '2026-12-17T00:00:00.000Z',
   content: {
-    weddingTitle: 'The Royal Wedding of Shreya & Pranshu',
+    weddingTitle: 'The Royal Wedding of Pranshu & Shreya',
     slug: 'shreya-pranshu',
     eventDate: '2027-01-31',
     eventStartTime: '18:00',
@@ -216,7 +216,10 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
       },
     ],
     gallery: SHARED_GALLERY,
-    interactive: SHARED_INTERACTIVE,
+    interactive: {
+      ...SHARED_INTERACTIVE,
+      envelopeSealText: 'P & S',
+    },
   },
 };
 
