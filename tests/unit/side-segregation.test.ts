@@ -27,11 +27,15 @@ describe('Wedding Side Segregation (Pranshu Groom vs Shreya Bride Routes)', () =
     assert.equal(SHREYA_PRANSHU_FALLBACK.content.isVenueEnabled, true);
     assert.equal(SHREYA_PRANSHU_FALLBACK.content.contacts.length, 3);
 
-    // Bride side carries all 7 Sabla functions, Gokul Vatika venue, and her two family contacts
-    assert.equal(SHREYA_BRIDE_FALLBACK.content.schedule.length, 7);
+    // Bride side clubs events into one card per day (29, 30, 31 Jan), Sabla venue, and two family contacts
+    assert.equal(SHREYA_BRIDE_FALLBACK.content.schedule.length, 3);
     assert.deepEqual(
-      SHREYA_BRIDE_FALLBACK.content.schedule.map((e) => e.name),
-      ['Haldi', 'Mehendi', 'Posara', 'Mamera', 'Binola', 'Lagan', 'Shadi']
+      SHREYA_BRIDE_FALLBACK.content.schedule.map((e) => [e.date, e.name, e.activities?.length]),
+      [
+        ['2027-01-29', 'Haldi & Mehendi', 2],
+        ['2027-01-30', 'Dev Darshan, Mayra & Binola', 3],
+        ['2027-01-31', 'Lagan, Wedding & Reception', 2],
+      ]
     );
     for (const event of SHREYA_BRIDE_FALLBACK.content.schedule) {
       assert.equal(event.directionsUrl, 'https://maps.app.goo.gl/tNE9oLkLeHanGZeh7');
