@@ -13,7 +13,7 @@ import { SHREYA_PRANSHU_FALLBACK } from '../../src/modules/publishing/services/p
 describe('Public Wedding Snapshot Schema Validation', () => {
   it('successfully validates the Shreya & Pranshu seeded snapshot', () => {
     const parsed = PublicWeddingSnapshotSchema.parse(SHREYA_PRANSHU_FALLBACK.content);
-    assert.equal(parsed.slug, 'shreya-pranshu');
+    assert.equal(parsed.slug, 'pranshu');
     assert.equal(parsed.couple.bride.fullName, 'Shreya');
     assert.equal(parsed.couple.groom.fullName, 'Pranshu');
     assert.equal(parsed.eventDate, '2027-01-31');

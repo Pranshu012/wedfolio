@@ -17,7 +17,7 @@ describe('Wedding Side Segregation (Pranshu Groom vs Shreya Bride Routes)', () =
     PublicThemeConfigSchema.parse(SHREYA_PRANSHU_FALLBACK.theme);
     PublicThemeConfigSchema.parse(SHREYA_BRIDE_FALLBACK.theme);
 
-    assert.equal(groomContent.slug, 'shreya-pranshu');
+    assert.equal(groomContent.slug, 'pranshu');
     assert.equal(groomContent.weddingTitle, 'The Royal Wedding of Pranshu & Shreya');
     assert.equal(groomContent.interactive?.envelopeSealText, 'P & S');
     assert.equal(brideContent.slug, 'shreya');
@@ -57,12 +57,12 @@ describe('Wedding Side Segregation (Pranshu Groom vs Shreya Bride Routes)', () =
     );
   });
 
-  it('resolves both shreya-pranshu and shreya routes cleanly and rejects unknown slugs', () => {
-    const groom = getFallbackWeddingBySlug('shreya-pranshu');
+  it('resolves both pranshu and shreya routes cleanly and rejects unknown slugs', () => {
+    const groom = getFallbackWeddingBySlug('pranshu');
     const bride = getFallbackWeddingBySlug('shreya');
     const unknown = getFallbackWeddingBySlug('non-existent-slug');
 
-    assert.equal(groom?.slug, 'shreya-pranshu');
+    assert.equal(groom?.slug, 'pranshu');
     assert.equal(bride?.slug, 'shreya');
     assert.equal(unknown, null);
   });

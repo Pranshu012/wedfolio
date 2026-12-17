@@ -13,11 +13,12 @@ import { PalaceGallerySection } from './sections/PalaceGallerySection';
 import { PalaceVenueSection } from './sections/PalaceVenueSection';
 import { PalaceContactSection } from './sections/PalaceContactSection';
 import { PalaceFooterSection } from './sections/PalaceFooterSection';
+import { isGroomSideSlug } from '@/modules/publishing/services/public-wedding.service';
 import { RoyalAudioPlayer } from '@/components/interactive/audio-player/RoyalAudioPlayer';
 import { VenueEditorModal } from '@/components/interactive/venue-editor/VenueEditorModal';
 
 export function PalaceGardenTemplate({ content, theme, isEditor = false }: WeddingTemplateProps) {
-  const isGroomFirst = content.slug === 'shreya-pranshu';
+  const isGroomFirst = isGroomSideSlug(content.slug);
   const coupleNames = isGroomFirst
     ? `${content.couple.groom.fullName} & ${content.couple.bride.fullName}`
     : `${content.couple.bride.fullName} & ${content.couple.groom.fullName}`;

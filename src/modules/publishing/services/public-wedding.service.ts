@@ -119,16 +119,16 @@ const SHARED_INTERACTIVE: PublicWeddingSnapshot['interactive'] = {
   musicTitle: 'Mangal Rang',
 };
 
-// Groom side fallback seed data served at / and /w/shreya-pranshu
+// Groom side fallback seed data served at /, /pranshu, and /w/pranshu
 export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
-  slug: 'shreya-pranshu',
+  slug: 'pranshu',
   templateId: 'palace-garden',
   templateVersion: '1.0.0',
   theme: SHARED_THEME,
   publishedAt: '2026-12-17T00:00:00.000Z',
   content: {
     weddingTitle: 'The Royal Wedding of Pranshu & Shreya',
-    slug: 'shreya-pranshu',
+    slug: 'pranshu',
     eventDate: '2027-01-31',
     eventStartTime: '18:00',
     timezone: 'Asia/Kolkata',
@@ -321,9 +321,16 @@ export const SHREYA_BRIDE_FALLBACK: PublicWeddingData = {
 };
 
 const FALLBACK_WEDDINGS_BY_SLUG: Record<string, PublicWeddingData> = {
-  'shreya-pranshu': SHREYA_PRANSHU_FALLBACK,
+  pranshu: SHREYA_PRANSHU_FALLBACK,
   shreya: SHREYA_BRIDE_FALLBACK,
 };
+
+/**
+ * Returns true when the slug corresponds to Pranshu's (groom-first) version.
+ */
+export function isGroomSideSlug(slug?: string): boolean {
+  return slug === 'pranshu' || slug === 'shreya-pranshu';
+}
 
 /**
  * Resolves local/static wedding snapshot data for a configured route slug.

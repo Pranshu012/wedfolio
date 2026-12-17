@@ -7,6 +7,7 @@ import { PalaceOpeningEnvelope } from '../components/PalaceOpeningEnvelope';
 import { SectionDivider } from '../components/SectionDivider';
 import { PalaceMandalaScratchReveal } from '../components/PalaceMandalaScratchReveal';
 import type { PublicWeddingSnapshot } from '@/modules/publishing/domain/public-snapshot.schema';
+import { isGroomSideSlug } from '@/modules/publishing/services/public-wedding.service';
 import { MOTION_EASINGS } from '@/lib/design-system/motion';
 import { assetUrl } from '@/lib/utils';
 import { parseWeddingDateParts } from '@/lib/date-utils';
@@ -18,7 +19,7 @@ interface PalaceHeroSectionProps {
 export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
   const heroRef = useRef<HTMLElement>(null);
   const [isInvitationOpened, setIsInvitationOpened] = useState(false);
-  const isGroomFirst = content.slug === 'shreya-pranshu';
+  const isGroomFirst = isGroomSideSlug(content.slug);
   const coupleNames = isGroomFirst
     ? `${content.couple.groom.fullName} & ${content.couple.bride.fullName}`
     : `${content.couple.bride.fullName} & ${content.couple.groom.fullName}`;

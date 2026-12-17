@@ -5,9 +5,9 @@ import { buildWeddingMetadata } from '@/modules/publishing/services/wedding-meta
 import { assetUrl } from '@/lib/utils';
 
 export async function generateMetadata(): Promise<Metadata> {
-  return buildWeddingMetadata('shreya-pranshu', assetUrl('/'));
+  return buildWeddingMetadata('pranshu', assetUrl('/'));
 }
 
 export default async function HomePage() {
-  return <WeddingPage params={Promise.resolve({ slug: 'shreya-pranshu' })} />;
+  return <WeddingPage params={Promise.resolve({ slug: 'pranshu' })} />;
 }

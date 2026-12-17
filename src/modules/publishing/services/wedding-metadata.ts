@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
-import { getPublishedWeddingBySlug } from '@/modules/publishing/services/public-wedding.service';
+import {
+  getPublishedWeddingBySlug,
+  isGroomSideSlug,
+} from '@/modules/publishing/services/public-wedding.service';
 import { parseWeddingDateParts } from '@/lib/date-utils';
 import { assetUrl } from '@/lib/utils';
 
@@ -16,7 +19,7 @@ export async function buildWeddingMetadata(
     };
   }
 
-  const isGroomFirst = slug === 'shreya-pranshu';
+  const isGroomFirst = isGroomSideSlug(slug);
   const coupleNames = isGroomFirst
     ? `${wedding.content.couple.groom.fullName} & ${wedding.content.couple.bride.fullName}`
     : `${wedding.content.couple.bride.fullName} & ${wedding.content.couple.groom.fullName}`;
