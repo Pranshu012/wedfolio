@@ -1,7 +1,10 @@
 import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getPublishedWeddingBySlug } from '@/modules/publishing/services/public-wedding.service';
+import {
+  getActiveSideSlug,
+  getPublishedWeddingBySlug,
+} from '@/modules/publishing/services/public-wedding.service';
 import { createClient } from '@/lib/supabase/server';
 import { WeddingViewClient } from './WeddingViewClient';
 import { assetUrl } from '@/lib/utils';
@@ -14,7 +17,7 @@ interface WeddingPageProps {
 }
 
 export async function generateStaticParams() {
-  return [{ slug: 'shreya-pranshu' }, { slug: 'shreya' }];
+  return [{ slug: getActiveSideSlug() }];
 }
 
 export async function generateMetadata({

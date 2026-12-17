@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   SHREYA_PRANSHU_FALLBACK,
   SHREYA_BRIDE_FALLBACK,
+  getActiveSideSlug,
   getFallbackWeddingBySlug,
 } from '../../src/modules/publishing/services/public-wedding.service.ts';
 import {
@@ -57,7 +58,11 @@ describe('Wedding Side Segregation (Pranshu Groom vs Shreya Bride Routes)', () =
     );
   });
 
-  it('resolves both shreya-pranshu and shreya via getFallbackWeddingBySlug and rejects unknown slugs', () => {
+  it('resolves side slug per account and keeps both groom and bride fallbacks distinct', () => {
+    assert.equal(getActiveSideSlug(undefined), 'shreya-pranshu');
+    assert.equal(getActiveSideSlug('groom'), 'shreya-pranshu');
+    assert.equal(getActiveSideSlug('bride'), 'shreya');
+
     const groom = getFallbackWeddingBySlug('shreya-pranshu');
     const bride = getFallbackWeddingBySlug('shreya');
     const unknown = getFallbackWeddingBySlug('non-existent-slug');

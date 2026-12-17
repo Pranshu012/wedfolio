@@ -4,10 +4,14 @@ import WeddingPage from './(guest)/w/[slug]/page';
 import { buildWeddingMetadata } from '@/modules/publishing/services/wedding-metadata';
 import { assetUrl } from '@/lib/utils';
 
+import { getActiveSideSlug } from '@/modules/publishing/services/public-wedding.service';
+
 export async function generateMetadata(): Promise<Metadata> {
-  return buildWeddingMetadata('shreya-pranshu', assetUrl('/'));
+  const activeSlug = getActiveSideSlug();
+  return buildWeddingMetadata(activeSlug, assetUrl('/'));
 }
 
 export default async function HomePage() {
-  return <WeddingPage params={Promise.resolve({ slug: 'shreya-pranshu' })} />;
+  const activeSlug = getActiveSideSlug();
+  return <WeddingPage params={Promise.resolve({ slug: activeSlug })} />;
 }
