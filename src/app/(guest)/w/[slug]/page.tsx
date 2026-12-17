@@ -14,7 +14,7 @@ interface WeddingPageProps {
 }
 
 export async function generateStaticParams() {
-  return [{ slug: 'shreya-pranshu' }];
+  return [{ slug: 'shreya-pranshu' }, { slug: 'shreya' }];
 }
 
 export async function generateMetadata({

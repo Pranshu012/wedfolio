@@ -15,52 +15,125 @@ export interface PublicWeddingData {
   publishedAt: string;
 }
 
-// Fallback seed data for local preview and development
+const SHARED_THEME: PublicThemeConfig = {
+  primaryColor: '#B82358',
+  secondaryColor: '#0E4D45',
+  accentColor: '#C8922A',
+  backgroundColor: '#FFF9F2',
+  fontHeading: 'Cinzel, Georgia, serif',
+  fontBody: 'Cormorant Garamond, serif',
+  fontScript: 'Great Vibes, cursive',
+};
+
+const SHARED_COUPLE: PublicWeddingSnapshot['couple'] = {
+  bride: {
+    fullName: 'Shreya',
+    bio: 'Graceful, composed, and deeply rooted in family. She brings warmth, clarity, and a quiet strength to everything she does.',
+    avatarUrl: '/static/shreya-portrait-2.webp',
+  },
+  groom: {
+    fullName: 'Pranshu',
+    bio: 'Full of energy and curiosity, he embraces new beginnings, takes initiative, and finds joy in exploring new possibilities.',
+    avatarUrl: '/static/pranshu-portrait-2.webp',
+  },
+  story:
+    'It would mean so much to have you with us as we celebrate this special occasion. We look forward to sharing these moments with you.',
+};
+
+const SHARED_FAMILY: PublicWeddingSnapshot['family'] = [
+  {
+    name: 'Sunil & Rita Jain',
+    relation: 'Parents of the Bride',
+    side: 'bride',
+  },
+  {
+    name: 'Neelam & Sangeeta Jain',
+    relation: 'Parents of the Groom',
+    side: 'groom',
+  },
+];
+
+const SHARED_SHUBH_VIVAH_EVENT: PublicWeddingSnapshot['schedule'][number] = {
+  id: 'shubh-vivah',
+  name: 'Shubh Vivah',
+  date: '2027-01-31',
+  startTime: '6:15 PM – Shubh Lagna',
+  venueName: 'Gokul Vatika, Sabla',
+  directionsUrl: 'https://maps.app.goo.gl/tNE9oLkLeHanGZeh7',
+  description:
+    'Two hearts, two families and one beautiful forever. Join us as we celebrate the beginning of our new journey together.',
+};
+
+const SHARED_GALLERY: PublicWeddingSnapshot['gallery'] = [
+  {
+    url: '/static/gallery-1.webp',
+    caption: 'Written in gold & grace',
+    aspectRatio: '4:5',
+  },
+  {
+    url: '/static/gallery-2.webp',
+    caption: 'Rhythm, laughter & celebration',
+    aspectRatio: '4:5',
+  },
+  {
+    url: '/static/gallery-3.webp',
+    caption: 'Warmth & endless smiles',
+    aspectRatio: '4:5',
+  },
+  {
+    url: '/static/gallery-4.webp',
+    caption: 'Sunlit terrace afternoons',
+    aspectRatio: '4:5',
+  },
+  {
+    url: '/static/gallery-5.webp',
+    caption: 'Hand in hand into forever',
+    aspectRatio: '4:5',
+  },
+  {
+    url: '/static/gallery-6.webp',
+    caption: 'Moments of quiet joy',
+    aspectRatio: '4:5',
+  },
+  {
+    url: '/static/gallery-7.webp',
+    caption: 'Lakeside evening glow',
+    aspectRatio: '4:5',
+  },
+  {
+    url: '/static/gallery-8.webp',
+    caption: 'Together under green canopies',
+    aspectRatio: '4:5',
+  },
+  {
+    url: '/static/gallery-9.webp',
+    caption: 'Walking side by side',
+    aspectRatio: '4:5',
+  },
+];
+
+const SHARED_INTERACTIVE: PublicWeddingSnapshot['interactive'] = {
+  envelopeSealText: 'S & P',
+  scratchDateText: 'Save The Date: 31 January 2027',
+  backgroundMusicUrl: '/audio/mangal-rang.mp3',
+  musicTitle: 'Mangal Rang',
+};
+
+// Groom side fallback seed data served at / and /w/shreya-pranshu
 export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
   slug: 'shreya-pranshu',
   templateId: 'palace-garden',
   templateVersion: '1.0.0',
-  theme: {
-    primaryColor: '#B82358',
-    secondaryColor: '#0E4D45',
-    accentColor: '#C8922A',
-    backgroundColor: '#FFF9F2',
-    fontHeading: 'Cinzel, Georgia, serif',
-    fontBody: 'Cormorant Garamond, serif',
-    fontScript: 'Great Vibes, cursive',
-  },
-  publishedAt: new Date().toISOString(),
+  theme: SHARED_THEME,
+  publishedAt: '2026-12-17T00:00:00.000Z',
   content: {
     weddingTitle: 'The Royal Wedding of Shreya & Pranshu',
     slug: 'shreya-pranshu',
     eventDate: '2027-01-31',
     eventStartTime: '18:00',
     timezone: 'Asia/Kolkata',
-    couple: {
-      bride: {
-        fullName: 'Shreya',
-        bio: 'Graceful, composed, and deeply rooted in family. She brings warmth, clarity, and a quiet strength to everything she does.',
-        avatarUrl: '/static/shreya-portrait-2.webp',
-      },
-      groom: {
-        fullName: 'Pranshu',
-        bio: 'Full of energy and curiosity, he embraces new beginnings, takes initiative, and finds joy in exploring new possibilities.',
-        avatarUrl: '/static/pranshu-portrait-2.webp',
-      },
-      story: 'It would mean so much to have you with us as we celebrate this special occasion. We look forward to sharing these moments with you.',
-    },
-    family: [
-      {
-        name: 'Sunil & Rita Jain',
-        relation: 'Parents of the Bride',
-        side: 'bride',
-      },
-      {
-        name: 'Neelam & Sangeeta Jain',
-        relation: 'Parents of the Groom',
-        side: 'groom',
-      },
-    ],
+    couple: SHARED_COUPLE,
+    family: SHARED_FAMILY,
     schedule: [
       {
         id: 'haldi',
@@ -93,16 +166,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         description:
           "Celebrating the special bond of family, Mama's love and the beautiful traditions that bring everyone together.",
       },
-      {
-        id: 'shubh-vivah',
-        name: 'Shubh Vivah',
-        date: '2027-01-31',
-        startTime: '6:15 PM – Shubh Lagna',
-        venueName: 'Gokul Vatika, Sabla',
-        directionsUrl: 'https://maps.app.goo.gl/tNE9oLkLeHanGZeh7',
-        description:
-          'Two hearts, two families and one beautiful forever. Join us as we celebrate the beginning of our new journey together.',
-      },
+      SHARED_SHUBH_VIVAH_EVENT,
       {
         id: 'reception',
         name: 'Aashirwad & Reception',
@@ -151,61 +215,46 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         displayPhone: '+91 97847 30831',
       },
     ],
-    gallery: [
-      {
-        url: '/static/gallery-1.webp',
-        caption: 'Written in gold & grace',
-        aspectRatio: '4:5',
-      },
-      {
-        url: '/static/gallery-2.webp',
-        caption: 'Rhythm, laughter & celebration',
-        aspectRatio: '4:5',
-      },
-      {
-        url: '/static/gallery-3.webp',
-        caption: 'Warmth & endless smiles',
-        aspectRatio: '4:5',
-      },
-      {
-        url: '/static/gallery-4.webp',
-        caption: 'Sunlit terrace afternoons',
-        aspectRatio: '4:5',
-      },
-      {
-        url: '/static/gallery-5.webp',
-        caption: 'Hand in hand into forever',
-        aspectRatio: '4:5',
-      },
-      {
-        url: '/static/gallery-6.webp',
-        caption: 'Moments of quiet joy',
-        aspectRatio: '4:5',
-      },
-      {
-        url: '/static/gallery-7.webp',
-        caption: 'Lakeside evening glow',
-        aspectRatio: '4:5',
-      },
-      {
-        url: '/static/gallery-8.webp',
-        caption: 'Together under green canopies',
-        aspectRatio: '4:5',
-      },
-      {
-        url: '/static/gallery-9.webp',
-        caption: 'Walking side by side',
-        aspectRatio: '4:5',
-      },
-    ],
-    interactive: {
-      envelopeSealText: 'S & P',
-      scratchDateText: 'Save The Date: 31 January 2027',
-      backgroundMusicUrl: '/audio/mangal-rang.mp3',
-      musicTitle: 'Mangal Rang',
-    },
+    gallery: SHARED_GALLERY,
+    interactive: SHARED_INTERACTIVE,
   },
 };
+
+// Bride side fallback seed data served at /shreya and /w/shreya.
+// Populate bride-side functions, venue, and family contacts below once confirmed.
+export const SHREYA_BRIDE_FALLBACK: PublicWeddingData = {
+  slug: 'shreya',
+  templateId: 'palace-garden',
+  templateVersion: '1.0.0',
+  theme: SHARED_THEME,
+  publishedAt: '2026-12-17T00:00:00.000Z',
+  content: {
+    weddingTitle: 'The Royal Wedding of Shreya & Pranshu',
+    slug: 'shreya',
+    eventDate: '2027-01-31',
+    eventStartTime: '18:00',
+    timezone: 'Asia/Kolkata',
+    couple: SHARED_COUPLE,
+    family: SHARED_FAMILY,
+    schedule: [SHARED_SHUBH_VIVAH_EVENT],
+    isVenueEnabled: false,
+    contacts: [],
+    gallery: SHARED_GALLERY,
+    interactive: SHARED_INTERACTIVE,
+  },
+};
+
+const FALLBACK_WEDDINGS_BY_SLUG: Record<string, PublicWeddingData> = {
+  'shreya-pranshu': SHREYA_PRANSHU_FALLBACK,
+  shreya: SHREYA_BRIDE_FALLBACK,
+};
+
+/**
+ * Resolves local/static wedding snapshot data for a configured route slug.
+ */
+export function getFallbackWeddingBySlug(slug: string): PublicWeddingData | null {
+  return FALLBACK_WEDDINGS_BY_SLUG[slug] ?? null;
+}
 
 /**
  * Fetches the active published wedding snapshot by slug.
@@ -214,6 +263,10 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
 export async function getPublishedWeddingBySlug(
   slug: string
 ): Promise<PublicWeddingData | null> {
+  if (process.env.GITHUB_ACTIONS) {
+    return getFallbackWeddingBySlug(slug);
+  }
+
   try {
     const supabase = createPublicClient();
 
@@ -225,11 +278,7 @@ export async function getPublishedWeddingBySlug(
       .single();
 
     if (error || !data) {
-      // If remote Supabase is not connected or record not found, fallback for shreya-pranshu
-      if (slug === 'shreya-pranshu') {
-        return SHREYA_PRANSHU_FALLBACK;
-      }
-      return null;
+      return getFallbackWeddingBySlug(slug);
     }
 
     const validatedContent = PublicWeddingSnapshotSchema.parse(data.content);
@@ -245,9 +294,6 @@ export async function getPublishedWeddingBySlug(
     };
   } catch (error) {
     console.warn(`[getPublishedWeddingBySlug] Falling back for slug "${slug}":`, error);
-    if (slug === 'shreya-pranshu') {
-      return SHREYA_PRANSHU_FALLBACK;
-    }
-    return null;
+    return getFallbackWeddingBySlug(slug);
   }
 }
