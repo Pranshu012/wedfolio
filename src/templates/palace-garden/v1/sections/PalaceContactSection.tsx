@@ -42,6 +42,13 @@ function WhatsAppIcon({ className = 'w-3.5 h-3.5' }: { className?: string }) {
 export function PalaceContactSection({ contacts }: PalaceContactSectionProps) {
   if (!contacts || contacts.length === 0) return null;
 
+  const gridColumnsClass =
+    contacts.length === 1
+      ? 'md:grid-cols-1 max-w-md mx-auto'
+      : contacts.length === 2
+        ? 'md:grid-cols-2 max-w-3xl mx-auto'
+        : 'md:grid-cols-3';
+
   return (
     <section
       id="contact"
@@ -65,8 +72,8 @@ export function PalaceContactSection({ contacts }: PalaceContactSectionProps) {
           </p>
         </div>
 
-        {/* Three Balanced Contact Cards in One Horizontal Row on Tablet/Desktop, Compact Stack on Mobile */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5 items-stretch">
+        {/* Balanced Contact Cards in One Horizontal Row on Tablet/Desktop, Compact Stack on Mobile */}
+        <div className={`grid grid-cols-1 ${gridColumnsClass} gap-3.5 sm:gap-5 items-stretch`}>
           {contacts.map((person, index) => {
             const { telHref, whatsappHref } = formatContactHref(person.phone);
             const shownPhone = person.displayPhone || person.phone;

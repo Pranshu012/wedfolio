@@ -27,7 +27,7 @@ describe('Wedding Side Segregation (Pranshu Groom vs Shreya Bride Routes)', () =
     assert.equal(SHREYA_PRANSHU_FALLBACK.content.isVenueEnabled, true);
     assert.equal(SHREYA_PRANSHU_FALLBACK.content.contacts.length, 3);
 
-    // Bride side carries all 7 Sabla functions and Gokul Vatika venue without leaking groom-only contacts
+    // Bride side carries all 7 Sabla functions, Gokul Vatika venue, and her two family contacts
     assert.equal(SHREYA_BRIDE_FALLBACK.content.schedule.length, 7);
     assert.deepEqual(
       SHREYA_BRIDE_FALLBACK.content.schedule.map((e) => e.name),
@@ -39,7 +39,14 @@ describe('Wedding Side Segregation (Pranshu Groom vs Shreya Bride Routes)', () =
     assert.equal(SHREYA_BRIDE_FALLBACK.content.isVenueEnabled, true);
     assert.equal(SHREYA_BRIDE_FALLBACK.content.venue?.name, 'Gokul Vatika');
     assert.equal(SHREYA_BRIDE_FALLBACK.content.venue?.city, 'Sabla');
-    assert.equal(SHREYA_BRIDE_FALLBACK.content.contacts.length, 0);
+    assert.equal(SHREYA_BRIDE_FALLBACK.content.contacts.length, 2);
+    assert.deepEqual(
+      SHREYA_BRIDE_FALLBACK.content.contacts.map((c) => [c.name, c.relation, c.phone]),
+      [
+        ['Sunil Jain', "Bride's Father", '+919166110247'],
+        ['Prekshit Jain', "Bride's Brother", '+919571317141'],
+      ]
+    );
   });
 
   it('resolves both shreya-pranshu and shreya via getFallbackWeddingBySlug and rejects unknown slugs', () => {

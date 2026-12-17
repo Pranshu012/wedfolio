@@ -323,7 +323,22 @@ export const SHREYA_BRIDE_FALLBACK: PublicWeddingData = {
         lng: 74.1784703,
       },
     },
-    contacts: [],
+    contacts: [
+      {
+        id: 'bride-father',
+        name: 'Sunil Jain',
+        relation: "Bride's Father",
+        phone: '+919166110247',
+        displayPhone: '+91 91661 10247',
+      },
+      {
+        id: 'bride-brother',
+        name: 'Prekshit Jain',
+        relation: "Bride's Brother",
+        phone: '+919571317141',
+        displayPhone: '+91 95713 17141',
+      },
+    ],
     gallery: SHARED_GALLERY,
     interactive: SHARED_INTERACTIVE,
   },
