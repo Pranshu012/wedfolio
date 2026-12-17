@@ -220,8 +220,9 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
   },
 };
 
+const SABLA_DIRECTIONS_URL = 'https://maps.app.goo.gl/tNE9oLkLeHanGZeh7';
+
 // Bride side fallback seed data served at /shreya and /w/shreya.
-// Populate bride-side functions, venue, and family contacts below once confirmed.
 export const SHREYA_BRIDE_FALLBACK: PublicWeddingData = {
   slug: 'shreya',
   templateId: 'palace-garden',
@@ -236,8 +237,92 @@ export const SHREYA_BRIDE_FALLBACK: PublicWeddingData = {
     timezone: 'Asia/Kolkata',
     couple: SHARED_COUPLE,
     family: SHARED_FAMILY,
-    schedule: [SHARED_SHUBH_VIVAH_EVENT],
-    isVenueEnabled: false,
+    schedule: [
+      {
+        id: 'bride-haldi',
+        name: 'Haldi',
+        date: '2027-01-29',
+        startTime: 'Morning – Haldi Ceremony',
+        venueName: 'Gokul Vatika, Sabla',
+        directionsUrl: SABLA_DIRECTIONS_URL,
+        description:
+          'A joyful morning filled with turmeric blessings, family warmth, and celebrations as wedding festivities begin.',
+      },
+      {
+        id: 'bride-mehendi',
+        name: 'Mehendi',
+        date: '2027-01-29',
+        startTime: 'Evening – Mehendi Celebration',
+        venueName: 'Our Residence, Sabla',
+        directionsUrl: SABLA_DIRECTIONS_URL,
+        description:
+          'An evening of intricate henna, music, laughter, and cherished family memories.',
+      },
+      {
+        id: 'bride-posara',
+        name: 'Posara',
+        date: '2027-01-30',
+        startTime: 'Morning – Posara Ceremony',
+        venueName: 'Our Residence, Sabla',
+        directionsUrl: SABLA_DIRECTIONS_URL,
+        description:
+          'A sacred morning gathering steeped in family traditions, prayers, and heartfelt blessings.',
+      },
+      {
+        id: 'bride-mamera',
+        name: 'Mamera',
+        date: '2027-01-30',
+        startTime: '1:00 PM – Mamera Ceremony',
+        venueName: 'Our Residence, Sabla',
+        directionsUrl: SABLA_DIRECTIONS_URL,
+        description:
+          "Celebrating the cherished bond of Mama's love, blessings, and traditional festivities.",
+      },
+      {
+        id: 'bride-binola',
+        name: 'Binola',
+        date: '2027-01-30',
+        startTime: 'Evening – Binola Ceremony',
+        venueName: 'Our Residence, Sabla',
+        directionsUrl: SABLA_DIRECTIONS_URL,
+        description:
+          'A joyful evening celebration surrounded by loved ones, music, and warm traditions.',
+      },
+      {
+        id: 'bride-lagan',
+        name: 'Lagan',
+        date: '2027-01-31',
+        startTime: 'Morning – Lagan Ceremony',
+        venueName: 'Gokul Vatika, Sabla',
+        directionsUrl: SABLA_DIRECTIONS_URL,
+        description:
+          'An auspicious morning ritual marking the sacred prelude to the wedding union.',
+      },
+      {
+        id: 'bride-shadi',
+        name: 'Shadi',
+        date: '2027-01-31',
+        startTime: 'Evening – Shubh Vivah',
+        venueName: 'Gokul Vatika, Sabla',
+        directionsUrl: SABLA_DIRECTIONS_URL,
+        description:
+          'Two hearts, two families, and one beautiful forever as we celebrate the wedding union together.',
+      },
+    ],
+    isVenueEnabled: true,
+    venue: {
+      name: 'Gokul Vatika',
+      address: 'Sabla, Rajasthan, India',
+      city: 'Sabla',
+      state: 'Rajasthan',
+      googleMapsEmbedUrl:
+        'https://www.google.com/maps?q=23.8445655,74.1784703&z=16&hl=en&output=embed',
+      directionsUrl: SABLA_DIRECTIONS_URL,
+      coordinates: {
+        lat: 23.8445655,
+        lng: 74.1784703,
+      },
+    },
     contacts: [],
     gallery: SHARED_GALLERY,
     interactive: SHARED_INTERACTIVE,

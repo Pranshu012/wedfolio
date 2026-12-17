@@ -17,9 +17,9 @@ type EventKind = 'haldi' | 'mehndi' | 'mayra' | 'vivah' | 'reception';
 function resolveEventKind(event: PublicEventScheduleItem): EventKind {
   const key = `${event.id} ${event.name}`.toLowerCase();
   if (key.includes('haldi')) return 'haldi';
-  if (key.includes('mehndi') || key.includes('sangeet') || key.includes('music')) return 'mehndi';
-  if (key.includes('mayra') || key.includes('binola')) return 'mayra';
-  if (key.includes('vivah') || key.includes('lagna') || key.includes('phera')) return 'vivah';
+  if (key.includes('mehndi') || key.includes('mehendi') || key.includes('sangeet') || key.includes('music')) return 'mehndi';
+  if (key.includes('mayra') || key.includes('binola') || key.includes('mamera') || key.includes('posara')) return 'mayra';
+  if (key.includes('vivah') || key.includes('lagan') || key.includes('lagna') || key.includes('shadi') || key.includes('phera')) return 'vivah';
   return 'reception';
 }
 

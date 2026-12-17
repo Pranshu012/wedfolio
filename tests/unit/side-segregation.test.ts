@@ -21,15 +21,24 @@ describe('Wedding Side Segregation (Pranshu Groom vs Shreya Bride Routes)', () =
     assert.equal(brideContent.slug, 'shreya');
   });
 
-  it('keeps groom-side functions, venue, and contacts isolated from bride-side until provided', () => {
+  it('keeps groom-side Kalinjara schedule/venue/contacts isolated from bride-side Sabla schedule/venue', () => {
     assert.equal(SHREYA_PRANSHU_FALLBACK.content.schedule.length, 5);
+    assert.equal(SHREYA_PRANSHU_FALLBACK.content.venue?.name, 'Gomatesh Parisar');
     assert.equal(SHREYA_PRANSHU_FALLBACK.content.isVenueEnabled, true);
     assert.equal(SHREYA_PRANSHU_FALLBACK.content.contacts.length, 3);
 
-    // Bride side retains verified shared Shubh Vivah and does not leak groom-only Kalinjara venue/contacts
-    assert.equal(SHREYA_BRIDE_FALLBACK.content.schedule.length, 1);
-    assert.equal(SHREYA_BRIDE_FALLBACK.content.schedule[0]?.id, 'shubh-vivah');
-    assert.equal(SHREYA_BRIDE_FALLBACK.content.isVenueEnabled, false);
+    // Bride side carries all 7 Sabla functions and Gokul Vatika venue without leaking groom-only contacts
+    assert.equal(SHREYA_BRIDE_FALLBACK.content.schedule.length, 7);
+    assert.deepEqual(
+      SHREYA_BRIDE_FALLBACK.content.schedule.map((e) => e.name),
+      ['Haldi', 'Mehendi', 'Posara', 'Mamera', 'Binola', 'Lagan', 'Shadi']
+    );
+    for (const event of SHREYA_BRIDE_FALLBACK.content.schedule) {
+      assert.equal(event.directionsUrl, 'https://maps.app.goo.gl/tNE9oLkLeHanGZeh7');
+    }
+    assert.equal(SHREYA_BRIDE_FALLBACK.content.isVenueEnabled, true);
+    assert.equal(SHREYA_BRIDE_FALLBACK.content.venue?.name, 'Gokul Vatika');
+    assert.equal(SHREYA_BRIDE_FALLBACK.content.venue?.city, 'Sabla');
     assert.equal(SHREYA_BRIDE_FALLBACK.content.contacts.length, 0);
   });
 
