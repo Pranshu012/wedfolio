@@ -32,9 +32,9 @@ describe('Wedding Side Segregation (Pranshu Groom vs Shreya Bride Routes)', () =
     assert.deepEqual(
       SHREYA_BRIDE_FALLBACK.content.schedule.map((e) => [e.date, e.name, e.activities?.length]),
       [
-        ['2027-01-29', 'Haldi & Mehendi', 2],
+        ['2027-01-29', 'Haldi & Mehndi Sandhya', 2],
         ['2027-01-30', 'Dev Darshan, Mayra & Binola', 3],
-        ['2027-01-31', 'Lagan, Wedding & Reception', 2],
+        ['2027-01-31', 'Lagan, Shubh Vivah & Reception', 2],
       ]
     );
     for (const event of SHREYA_BRIDE_FALLBACK.content.schedule) {
