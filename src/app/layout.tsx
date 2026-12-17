@@ -2,26 +2,20 @@ import type { Metadata } from 'next';
 import { assetUrl } from '@/lib/utils';
 import './globals.css';
 
-const isBrideSide = process.env.NEXT_PUBLIC_WEDDING_SIDE === 'bride';
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.GITHUB_ACTIONS
-    ? isBrideSide
-      ? 'https://shreyajain0606.github.io'
-      : 'https://pranshu012.github.io'
-    : 'http://localhost:3000');
+  (process.env.GITHUB_ACTIONS ? 'https://pranshu012.github.io' : 'http://localhost:3000');
 
 const shareThumbnailPath = assetUrl('/share-thumbnail.jpg');
-const defaultCoupleNames = isBrideSide ? 'Shreya & Pranshu' : 'Pranshu & Shreya';
-const defaultVenueLocation = isBrideSide ? 'Sabla, Rajasthan' : 'Kalinjara, Rajasthan';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: `${defaultCoupleNames} | Wedding Invitation`,
-  description: `Join ${defaultCoupleNames} on 31 January 2027 in ${defaultVenueLocation}. View the wedding celebrations, story, gallery, and venue details.`,
+  title: 'Pranshu & Shreya | Wedding Invitation',
+  description:
+    'Join Pranshu & Shreya on 31 January 2027 in Kalinjara, Rajasthan. View the wedding celebrations, story, gallery, and venue details.',
   openGraph: {
-    title: `${defaultCoupleNames} — Wedding Invitation`,
-    description: `Join ${defaultCoupleNames} on 31 January 2027 • ${defaultVenueLocation}.`,
+    title: 'Pranshu & Shreya — Wedding Invitation',
+    description: 'Join Pranshu & Shreya on 31 January 2027 • Kalinjara, Rajasthan.',
     type: 'website',
     url: assetUrl('/'),
     images: [
@@ -29,15 +23,15 @@ export const metadata: Metadata = {
         url: shareThumbnailPath,
         width: 682,
         height: 682,
-        alt: `${defaultCoupleNames} Wedding Invitation`,
+        alt: 'Pranshu & Shreya Wedding Invitation',
         type: 'image/jpeg',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${defaultCoupleNames} — Wedding Invitation`,
-    description: `Join ${defaultCoupleNames} on 31 January 2027 • ${defaultVenueLocation}.`,
+    title: 'Pranshu & Shreya — Wedding Invitation',
+    description: 'Join Pranshu & Shreya on 31 January 2027 • Kalinjara, Rajasthan.',
     images: [shareThumbnailPath],
   },
 };

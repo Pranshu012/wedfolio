@@ -326,16 +326,6 @@ const FALLBACK_WEDDINGS_BY_SLUG: Record<string, PublicWeddingData> = {
 };
 
 /**
- * Resolves the active wedding slug for the current deployment/account
- * (`groom` -> Pranshu012, `bride` -> shreyajain0606).
- */
-export function getActiveSideSlug(
-  side = process.env.NEXT_PUBLIC_WEDDING_SIDE
-): 'shreya-pranshu' | 'shreya' {
-  return side === 'bride' ? 'shreya' : 'shreya-pranshu';
-}
-
-/**
  * Resolves local/static wedding snapshot data for a configured route slug.
  */
 export function getFallbackWeddingBySlug(slug: string): PublicWeddingData | null {
