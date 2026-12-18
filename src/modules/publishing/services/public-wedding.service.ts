@@ -114,6 +114,7 @@ const SHARED_GALLERY: PublicWeddingSnapshot['gallery'] = [
 
 const SHARED_INTERACTIVE: PublicWeddingSnapshot['interactive'] = {
   envelopeSealText: 'S & P',
+  invocationText: '|| श्री आदिनाथाय नमः ||',
   scratchDateText: 'Save The Date: 31 January 2027',
   backgroundMusicUrl: '/audio/mangal-rang.mp3',
   musicTitle: 'Mangal Rang',
@@ -316,7 +317,10 @@ export const SHREYA_BRIDE_FALLBACK: PublicWeddingData = {
       },
     ],
     gallery: SHARED_GALLERY,
-    interactive: SHARED_INTERACTIVE,
+    interactive: {
+      ...SHARED_INTERACTIVE,
+      invocationText: '|| श्री नेमिनाथाय नमः ||',
+    },
   },
 };
 

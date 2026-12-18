@@ -64,6 +64,7 @@ export const PublicGalleryItemSchema = z.object({
 
 export const PublicInteractiveConfigSchema = z.object({
   envelopeSealText: z.string().default('S & P'),
+  invocationText: z.string().optional(),
   scratchDateText: z.string().default('Save The Date: 12th December 2026'),
   backgroundMusicUrl: z.string().optional(),
   musicTitle: z.string().default('Royal Shehnai & Sitar Harmony'),

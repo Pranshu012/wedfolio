@@ -71,7 +71,7 @@ export function PalaceHeroSection({ content }: PalaceHeroSectionProps) {
             lang="sa"
             className="text-[#B58A3B] text-base sm:text-lg font-devanagari tracking-normal font-semibold"
           >
-            || श्री आदिनाथाय नमः ||
+            {content.interactive?.invocationText || '|| श्री आदिनाथाय नमः ||'}
           </span>
         </motion.div>
 

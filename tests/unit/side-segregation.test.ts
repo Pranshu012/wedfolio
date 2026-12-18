@@ -20,9 +20,11 @@ describe('Wedding Side Segregation (Pranshu Groom vs Shreya Bride Routes)', () =
     assert.equal(groomContent.slug, 'pranshu');
     assert.equal(groomContent.weddingTitle, 'The Royal Wedding of Pranshu & Shreya');
     assert.equal(groomContent.interactive?.envelopeSealText, 'P & S');
+    assert.equal(groomContent.interactive?.invocationText, '|| श्री आदिनाथाय नमः ||');
     assert.equal(brideContent.slug, 'shreya');
     assert.equal(brideContent.weddingTitle, 'The Royal Wedding of Shreya & Pranshu');
     assert.equal(brideContent.interactive?.envelopeSealText, 'S & P');
+    assert.equal(brideContent.interactive?.invocationText, '|| श्री नेमिनाथाय नमः ||');
   });
 
   it('keeps groom-side Kalinjara schedule/venue/contacts isolated from bride-side Sabla schedule/venue', () => {
