@@ -58,7 +58,7 @@ const SHARED_SHUBH_VIVAH_EVENT: PublicWeddingSnapshot['schedule'][number] = {
   name: 'Shubh Vivah',
   date: '2027-01-31',
   startTime: '6:15 PM – Shubh Lagna',
-  venueName: 'Gokul Vatika, Sabla',
+  venueName: 'Gokul Vatika, Sabla, Dungarpur',
   directionsUrl: 'https://maps.app.goo.gl/tNE9oLkLeHanGZeh7',
   description:
     'Two hearts, two families and one beautiful forever. Join us as we celebrate the beginning of our new journey together.',
@@ -141,7 +141,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         name: 'Haldi Ki Rasam',
         date: '2027-01-28',
         startTime: '11:30 AM – Haldi Ceremony',
-        venueName: 'Gomatesh Parisar, Kalinjara',
+        venueName: 'Gomatesh Parisar, Kalinjara, Banswara',
         directionsUrl: 'https://maps.app.goo.gl/KChaRi1Vi34A7NxdA',
         description:
           'A beautiful morning filled with haldi, laughter, family blessings and joyful moments as the wedding celebrations begin.',
@@ -151,7 +151,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         name: 'Mehndi, Music & Masti',
         date: '2027-01-29',
         startTime: '6:30 PM – Mehndi Rasam & Sangeet Sandhya',
-        venueName: 'Our Residence, Kalinjara',
+        venueName: 'Our Residence, Kalinjara, Banswara',
         directionsUrl: 'https://maps.app.goo.gl/KChaRi1Vi34A7NxdA',
         description:
           'An evening of beautiful mehndi, music, laughter and unforgettable family memories.',
@@ -162,7 +162,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         date: '2027-01-30',
         startTime: '6:30 PM – Mamaji Ka Mayra',
         activities: ['6:30 PM – Mamaji Ka Mayra', '7:15 PM – Binola'],
-        venueName: 'Our Residence, Kalinjara',
+        venueName: 'Our Residence, Kalinjara, Banswara',
         directionsUrl: 'https://maps.app.goo.gl/KChaRi1Vi34A7NxdA',
         description:
           "Celebrating the special bond of family, Mama's love and the beautiful traditions that bring everyone together.",
@@ -173,7 +173,7 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         name: 'Aashirwad & Reception',
         date: '2027-02-01',
         startTime: '4:30 PM onwards – Reception & Blessings',
-        venueName: 'Gomatesh Parisar, Kalinjara',
+        venueName: 'Gomatesh Parisar, Kalinjara, Banswara',
         directionsUrl: 'https://maps.app.goo.gl/KChaRi1Vi34A7NxdA',
         description:
           'An evening of love, blessings and celebrations with our favourite people as we begin our new chapter together.',
@@ -182,9 +182,9 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
     isVenueEnabled: true,
     venue: {
       name: 'Gomatesh Parisar',
-      address: 'Kalinjara, Rajasthan, India',
+      address: 'Kalinjara, Banswara, Rajasthan – 327606, India',
       city: 'Kalinjara',
-      state: 'Rajasthan',
+      state: 'Banswara, Rajasthan',
       googleMapsEmbedUrl:
         'https://www.google.com/maps?q=23.3507186,74.3088879&z=16&hl=en&output=embed',
       directionsUrl: 'https://maps.app.goo.gl/h376rwP5wXJUighd9',
@@ -251,7 +251,7 @@ export const SHREYA_BRIDE_FALLBACK: PublicWeddingData = {
           '9:00 AM – Haldi Ki Rasam (Gokul Vatika)',
           '6:00 PM – Mehndi Sandhya (Our Residence)',
         ],
-        venueName: 'Gokul Vatika & Our Residence, Sabla',
+        venueName: 'Gokul Vatika & Our Residence, Sabla, Dungarpur',
         directionsUrl: SABLA_DIRECTIONS_URL,
         description:
           'A radiant morning filled with sacred turmeric blessings and family warmth, flowing into an evening of intricate mehndi, music, and joyful celebration.',
@@ -266,7 +266,7 @@ export const SHREYA_BRIDE_FALLBACK: PublicWeddingData = {
           '1:00 PM – Mayra Ceremony',
           '6:00 PM – Binola Celebration',
         ],
-        venueName: 'Our Residence, Sabla',
+        venueName: 'Our Residence, Sabla, Dungarpur',
         directionsUrl: SABLA_DIRECTIONS_URL,
         description:
           "A sacred morning of prayers and Dev Darshan, followed by the heartfelt warmth of Mayra blessings and an enchanting evening of Binola festivities.",
@@ -280,7 +280,7 @@ export const SHREYA_BRIDE_FALLBACK: PublicWeddingData = {
           '9:00 AM – Lagan Ceremony',
           '6:00 PM – Wedding & Reception',
         ],
-        venueName: 'Gokul Vatika, Sabla',
+        venueName: 'Gokul Vatika, Sabla, Dungarpur',
         directionsUrl: SABLA_DIRECTIONS_URL,
         description:
           'From the auspicious morning Lagan to an unforgettable evening of sacred wedding vows, celebration, and cherished blessings.',
@@ -289,9 +289,9 @@ export const SHREYA_BRIDE_FALLBACK: PublicWeddingData = {
     isVenueEnabled: true,
     venue: {
       name: 'Gokul Vatika',
-      address: 'Sabla, Rajasthan, India',
+      address: 'Sabla, Dungarpur, Rajasthan – 314022, India',
       city: 'Sabla',
-      state: 'Rajasthan',
+      state: 'Dungarpur, Rajasthan',
       googleMapsEmbedUrl:
         'https://www.google.com/maps?q=23.8445655,74.1784703&z=16&hl=en&output=embed',
       directionsUrl: SABLA_DIRECTIONS_URL,

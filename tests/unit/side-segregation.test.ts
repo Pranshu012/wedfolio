@@ -49,6 +49,10 @@ describe('Wedding Side Segregation (Pranshu Groom vs Shreya Bride Routes)', () =
     assert.equal(SHREYA_BRIDE_FALLBACK.content.isVenueEnabled, true);
     assert.equal(SHREYA_BRIDE_FALLBACK.content.venue?.name, 'Gokul Vatika');
     assert.equal(SHREYA_BRIDE_FALLBACK.content.venue?.city, 'Sabla');
+    assert.equal(
+      SHREYA_BRIDE_FALLBACK.content.venue?.address,
+      'Sabla, Dungarpur, Rajasthan – 314022, India'
+    );
     assert.equal(SHREYA_BRIDE_FALLBACK.content.contacts.length, 2);
     assert.deepEqual(
       SHREYA_BRIDE_FALLBACK.content.contacts.map((c) => [c.name, c.relation, c.phone]),

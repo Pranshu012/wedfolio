@@ -47,7 +47,7 @@ describe('Public Wedding Snapshot Schema Validation', () => {
     const venue = PublicVenueSchema.parse(SHREYA_PRANSHU_FALLBACK.content.venue);
     assert.equal(venue.city, 'Kalinjara');
     assert.equal(venue.name, 'Gomatesh Parisar');
-    assert.equal(venue.address, 'Kalinjara, Rajasthan, India');
+    assert.equal(venue.address, 'Kalinjara, Banswara, Rajasthan – 327606, India');
     assert.equal(venue.directionsUrl, 'https://maps.app.goo.gl/h376rwP5wXJUighd9');
     assert.ok(venue.googleMapsEmbedUrl.includes('23.3507186'));
     assert.ok(venue.googleMapsEmbedUrl.includes('74.3088879'));

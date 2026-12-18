@@ -28,7 +28,7 @@ export async function buildWeddingMetadata(
     ? wedding.content.venue.state
       ? `${wedding.content.venue.city}, ${wedding.content.venue.state}`
       : wedding.content.venue.city
-    : 'Kalinjara, Rajasthan';
+    : 'Kalinjara, Banswara, Rajasthan';
   const shareImageUrl = assetUrl('/share-thumbnail.jpg');
 
   return {
