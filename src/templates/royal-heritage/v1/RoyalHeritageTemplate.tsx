@@ -80,7 +80,7 @@ export function RoyalHeritageTemplate({ content, theme, isEditor = false }: Wedd
             Thank you for being an indispensable part of our sacred celebration.
           </p>
           <div className="mt-8 text-[11px] font-serif text-[#D4AF37]/70 uppercase tracking-widest">
-            Crafted with Royal Elegance on Wedfolio
+            Crafted with Royal Elegance
           </div>
         </div>
       </footer>

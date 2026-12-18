@@ -14,7 +14,7 @@ export async function buildWeddingMetadata(
 
   if (!wedding) {
     return {
-      title: 'Wedding Not Found | Wedfolio',
+      title: 'Wedding Invitation Not Found',
       description: 'The requested wedding website could not be located.',
     };
   }

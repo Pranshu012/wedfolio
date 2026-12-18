@@ -82,10 +82,6 @@ export function PalaceFooterSection({ coupleNames }: PalaceFooterSectionProps) {
         <p className="font-cormorant italic text-base sm:text-lg text-[#E8D4A4]/90 max-w-sm leading-relaxed">
           A beautiful beginning, made brighter with you.
         </p>
-
-        <div className="font-montserrat text-[9.5px] text-[#C5A052]/80 uppercase tracking-[0.26em] mt-6">
-          {coupleNames} &bull; Wedfolio
-        </div>
       </motion.div>
     </footer>
   );

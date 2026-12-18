@@ -1,7 +1,12 @@
 import type { NextConfig } from 'next';
 
 const isGithubActions = Boolean(process.env.GITHUB_ACTIONS);
-const basePath = isGithubActions ? '/wedfolio' : '';
+const basePath =
+  process.env.NEXT_PUBLIC_BASE_PATH !== undefined
+    ? process.env.NEXT_PUBLIC_BASE_PATH
+    : isGithubActions
+      ? '/wedfolio'
+      : '';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
