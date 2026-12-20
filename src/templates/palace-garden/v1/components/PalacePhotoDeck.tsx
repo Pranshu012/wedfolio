@@ -14,6 +14,8 @@ import {
 } from 'motion/react';
 import { ChevronLeft, ChevronRight, ArrowRight, X, Expand } from 'lucide-react';
 import type { PublicGalleryItem } from '@/modules/publishing/domain/public-snapshot.schema';
+import { InstagramGlyph } from '@/components/interactive/share/InstagramGlyph';
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '@/lib/social';
 import { assetUrl } from '@/lib/utils';
 import { MOTION_EASINGS, getHeadingVariants } from '@/lib/design-system/motion';
 import { SectionDivider } from './SectionDivider';
@@ -466,6 +468,18 @@ export function PalacePhotoDeck({
               );
             })}
           </div>
+
+          {/* Curated Instagram Journey Link */}
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Follow us on Instagram ${INSTAGRAM_HANDLE}`}
+            className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FFFDF8]/90 hover:bg-[#FFF6E9] border border-[#C5A052]/65 hover:border-[#C5A052] text-[#721F37] font-montserrat text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] font-semibold shadow-xs transition-all duration-200"
+          >
+            <InstagramGlyph className="w-3.5 h-3.5 text-[#B58A3B]" />
+            <span>Follow Our Journey &bull; {INSTAGRAM_HANDLE}</span>
+          </a>
         </motion.div>
       </div>
 

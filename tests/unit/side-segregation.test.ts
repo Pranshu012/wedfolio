@@ -32,8 +32,14 @@ describe('Wedding Side Segregation (Pranshu Groom vs Shreya Bride Routes)', () =
     assert.equal(SHREYA_PRANSHU_FALLBACK.content.venue?.name, 'Gomatesh Parisar');
     assert.equal(SHREYA_PRANSHU_FALLBACK.content.isVenueEnabled, true);
     assert.equal(SHREYA_PRANSHU_FALLBACK.content.contacts.length, 3);
+    assert.ok(
+      SHREYA_PRANSHU_FALLBACK.content.ceremonialNote?.message.includes(
+        'Shri Sunil Kumar Ji Kantilal Ji Pancholi, Sabla'
+      )
+    );
 
     // Bride side clubs events into one card per day (29, 30, 31 Jan), Sabla venue, and two family contacts
+    assert.equal(SHREYA_BRIDE_FALLBACK.content.ceremonialNote, undefined);
     assert.equal(SHREYA_BRIDE_FALLBACK.content.schedule.length, 3);
     assert.deepEqual(
       SHREYA_BRIDE_FALLBACK.content.schedule.map((e) => [e.date, e.name, e.activities?.length]),

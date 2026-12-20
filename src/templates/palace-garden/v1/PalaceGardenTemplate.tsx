@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { WeddingTemplateProps } from '@/modules/templates/domain/template-contract';
 import { ParchmentBackground } from './components/ParchmentBackground';
 import { PalaceScrollProgress } from './components/PalaceScrollProgress';
@@ -15,9 +15,14 @@ import { PalaceContactSection } from './sections/PalaceContactSection';
 import { PalaceFooterSection } from './sections/PalaceFooterSection';
 import { isGroomSideSlug } from '@/modules/publishing/services/public-wedding.service';
 import { RoyalAudioPlayer } from '@/components/interactive/audio-player/RoyalAudioPlayer';
+import {
+  FloatingShareButton,
+  WeddingShareModal,
+} from '@/components/interactive/share/WeddingShareControl';
 import { VenueEditorModal } from '@/components/interactive/venue-editor/VenueEditorModal';
 
 export function PalaceGardenTemplate({ content, theme, isEditor = false }: WeddingTemplateProps) {
+  const [isShareOpen, setIsShareOpen] = useState(false);
   const isGroomFirst = isGroomSideSlug(content.slug);
   const coupleNames = isGroomFirst
     ? `${content.couple.groom.fullName} & ${content.couple.bride.fullName}`
@@ -50,7 +55,7 @@ export function PalaceGardenTemplate({ content, theme, isEditor = false }: Weddi
       <PalaceFamilySection family={content.family} groomFirst={isGroomFirst} />
 
       {/* 5. Wedding Celebrations / Event Timeline (Rich Deep Burgundy #54172C Centerpiece) */}
-      <PalaceItinerarySection schedule={content.schedule} />
+      <PalaceItinerarySection schedule={content.schedule} content={content} />
 
       {/* 6. Photo Gallery (Champagne Ivory #FFF6E9, Editorial Masonry) */}
       <PalaceGallerySection items={content.gallery} coupleNames={coupleNames} />
@@ -67,7 +72,23 @@ export function PalaceGardenTemplate({ content, theme, isEditor = false }: Weddi
       <PalaceContactSection contacts={content.contacts} />
 
       {/* 9. Deep Burgundy Palace Arch Footer */}
-      <PalaceFooterSection coupleNames={coupleNames} />
+      <PalaceFooterSection
+        coupleNames={coupleNames}
+        onOpenShare={() => setIsShareOpen(true)}
+      />
+
+      {/* Floating Share Action & Share Modal */}
+      <FloatingShareButton
+        onClick={() => setIsShareOpen(true)}
+        coupleNames={coupleNames}
+      />
+      {isShareOpen && (
+        <WeddingShareModal
+          content={content}
+          isOpen={isShareOpen}
+          onClose={() => setIsShareOpen(false)}
+        />
+      )}
 
       {/* 9. Floating Background Audio Player (Explicit Playback) */}
       <RoyalAudioPlayer

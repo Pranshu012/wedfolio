@@ -3,13 +3,18 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useSpring, useTransform, useReducedMotion, type Variants } from 'motion/react';
 import { Calendar, Clock, MapPin, Navigation } from 'lucide-react';
-import type { PublicEventScheduleItem } from '@/modules/publishing/domain/public-snapshot.schema';
+import type {
+  PublicEventScheduleItem,
+  PublicWeddingSnapshot,
+} from '@/modules/publishing/domain/public-snapshot.schema';
+import { DownloadItineraryButton } from '@/components/interactive/share/DownloadItineraryButton';
 import { formatEventDayHeader } from '@/lib/date-utils';
 import { BurgundyJacquardBackdrop, CornerFloralMotif } from '../components/RoyalArchMotifs';
 import { MOTION_EASINGS, MOTION_DURATIONS } from '@/lib/design-system/motion';
 
 interface PalaceItinerarySectionProps {
   schedule: PublicEventScheduleItem[];
+  content?: PublicWeddingSnapshot;
 }
 
 type EventKind = 'haldi' | 'mehndi' | 'mayra' | 'vivah' | 'reception';
@@ -137,7 +142,7 @@ function EventFunctionIllustration({ event }: { event: PublicEventScheduleItem }
   );
 }
 
-export function PalaceItinerarySection({ schedule }: PalaceItinerarySectionProps) {
+export function PalaceItinerarySection({ schedule, content }: PalaceItinerarySectionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -406,6 +411,62 @@ export function PalaceItinerarySection({ schedule }: PalaceItinerarySectionProps
             );
           })}
         </div>
+
+        {/* Groom-Side Ceremonial Note (e.g., Baraat Departure) */}
+        {content?.ceremonialNote && (
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, ease: MOTION_EASINGS.ceremonial }}
+            className="mt-10 sm:mt-12 max-w-2xl mx-auto"
+          >
+            <div className="relative rounded-xl bg-[#FFF6E9] border border-[#C5A052]/80 shadow-[0_14px_34px_rgba(18,3,9,0.28)] px-6 py-6 sm:px-9 sm:py-7 text-center overflow-hidden">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-2 border border-[#E8D4A4]/90 rounded-lg"
+              />
+              <CornerFloralMotif className="hidden sm:block absolute top-2.5 left-2.5 w-6 h-6 opacity-70" />
+              <CornerFloralMotif className="hidden sm:block absolute top-2.5 right-2.5 w-6 h-6 opacity-70" flip />
+
+              <div className="relative z-10 flex flex-col items-center">
+                <span className="font-cinzel text-[10px] sm:text-[11px] uppercase tracking-[0.26em] font-semibold text-[#A17C43]">
+                  {content.ceremonialNote.label}
+                  {content.ceremonialNote.title ? ` • ${content.ceremonialNote.title}` : ''}
+                </span>
+
+                <div
+                  aria-hidden="true"
+                  className="flex items-center justify-center gap-2.5 my-2.5 w-32"
+                >
+                  <span className="flex-1 h-px bg-gradient-to-r from-transparent to-[#C5A052]/70" />
+                  <span className="text-[9px] text-[#C5A052]">✦</span>
+                  <span className="flex-1 h-px bg-gradient-to-l from-transparent to-[#C5A052]/70" />
+                </div>
+
+                <p className="font-lora text-sm sm:text-[15.5px] text-[#54172C] leading-relaxed max-w-xl">
+                  {content.ceremonialNote.message}
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Royal Event Itinerary PDF Download Call-to-Action */}
+        {content && (
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.55, ease: MOTION_EASINGS.ceremonial }}
+            className="mt-10 sm:mt-12 flex flex-col items-center text-center"
+          >
+            <DownloadItineraryButton content={content} variant="gold-on-burgundy" />
+            <p className="font-lora italic text-xs sm:text-sm text-[#E8D4A4]/85 mt-3">
+              Save our bespoke royal wedding booklet with timings &amp; venue directions.
+            </p>
+          </motion.div>
+        )}
       </div>
     </section>
   );

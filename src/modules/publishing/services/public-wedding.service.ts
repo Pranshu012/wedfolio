@@ -193,6 +193,12 @@ export const SHREYA_PRANSHU_FALLBACK: PublicWeddingData = {
         lng: 74.3088879,
       },
     },
+    ceremonialNote: {
+      label: 'Ceremonial Note',
+      title: 'Baraat Departure',
+      message:
+        'The Baraat will depart on Sunday, 31st January 2027, at 8:30 AM, proceeding to the residence of Shri Sunil Kumar Ji Kantilal Ji Pancholi, Sabla.',
+    },
     contacts: [
       {
         id: 'groom',

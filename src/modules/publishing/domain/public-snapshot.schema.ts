@@ -91,6 +91,13 @@ export const PublicWeddingSnapshotSchema = z.object({
   schedule: z.array(PublicEventScheduleItemSchema).default([]),
   isVenueEnabled: z.boolean().default(false),
   venue: PublicVenueSchema.optional(),
+  ceremonialNote: z
+    .object({
+      label: z.string().default('Ceremonial Note'),
+      title: z.string().optional(),
+      message: z.string().min(1),
+    })
+    .optional(),
   contacts: z.array(PublicContactPersonSchema).default([]),
   gallery: z.array(PublicGalleryItemSchema).default([]),
   interactive: PublicInteractiveConfigSchema.default({

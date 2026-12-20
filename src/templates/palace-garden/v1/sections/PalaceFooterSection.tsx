@@ -2,12 +2,16 @@
 
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
+import { Share2 } from 'lucide-react';
 import { CoupleMonogram } from '@/components/shared/CoupleMonogram';
+import { InstagramGlyph } from '@/components/interactive/share/InstagramGlyph';
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '@/lib/social';
 import { BurgundyJacquardBackdrop, PalaceEdgeArches } from '../components/RoyalArchMotifs';
 import { MOTION_EASINGS } from '@/lib/design-system/motion';
 
 interface PalaceFooterSectionProps {
   coupleNames: string;
+  onOpenShare?: () => void;
 }
 
 /**
@@ -16,7 +20,7 @@ interface PalaceFooterSectionProps {
  * PS monogram crest framed in gold, "WITH LOVE" uppercase Cinzel label,
  * Champagne-Ivory couple names, delicate ornamental divider, and spacious balance.
  */
-export function PalaceFooterSection({ coupleNames }: PalaceFooterSectionProps) {
+export function PalaceFooterSection({ coupleNames, onOpenShare }: PalaceFooterSectionProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -82,6 +86,31 @@ export function PalaceFooterSection({ coupleNames }: PalaceFooterSectionProps) {
         <p className="font-cormorant italic text-base sm:text-lg text-[#E8D4A4]/90 max-w-sm leading-relaxed">
           A beautiful beginning, made brighter with you.
         </p>
+
+        {/* Subtle Social & Share Actions */}
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Follow ${coupleNames} on Instagram ${INSTAGRAM_HANDLE}`}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#C5A052]/55 bg-[#461124]/80 hover:bg-[#5E1A32] hover:border-[#C5A052] text-[#E8D4A4] font-montserrat text-[10px] sm:text-[10.5px] uppercase tracking-[0.16em] font-medium transition-all duration-200"
+          >
+            <InstagramGlyph className="w-3.5 h-3.5 text-[#C5A052]" />
+            <span>{INSTAGRAM_HANDLE}</span>
+          </a>
+
+          {onOpenShare && (
+            <button
+              type="button"
+              onClick={onOpenShare}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#C5A052]/55 bg-[#461124]/80 hover:bg-[#5E1A32] hover:border-[#C5A052] text-[#E8D4A4] font-montserrat text-[10px] sm:text-[10.5px] uppercase tracking-[0.16em] font-medium transition-all duration-200 cursor-pointer"
+            >
+              <Share2 className="w-3.5 h-3.5 text-[#C5A052]" aria-hidden="true" />
+              <span>Share Invite</span>
+            </button>
+          )}
+        </div>
       </motion.div>
     </footer>
   );
