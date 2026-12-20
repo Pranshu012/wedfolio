@@ -13,9 +13,12 @@ import {
   getCoupleDisplayNames,
 } from '@/lib/social';
 
-// A4 Print Canvas Dimensions (~200 DPI for ultra-crisp typography and gold filigree)
+// Logical A4 coordinate canvas (scaled cleanly on render for fast mobile Safari memory & speed)
 const PAGE_W = 1654;
 const PAGE_H = 2339;
+const RENDER_SCALE = 0.75; // 1240 x 1754 (~150 DPI A4, sharp & fast on mobile)
+const RENDER_W = Math.round(PAGE_W * RENDER_SCALE);
+const RENDER_H = Math.round(PAGE_H * RENDER_SCALE);
 const A4_W_MM = 210;
 const A4_H_MM = 297;
 
@@ -42,14 +45,87 @@ const PALETTE = {
   teal: '#125144',
 };
 
-function loadAssetImage(src: string): Promise<HTMLImageElement | null> {
+function loadAssetImage(src: string, timeoutMs = 2500): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
+    let settled = false;
+    const finish = (result: HTMLImageElement | null) => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      resolve(result);
+    };
+
+    const timer = window.setTimeout(() => finish(null), timeoutMs);
     const img = new window.Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => resolve(img);
-    img.onerror = () => resolve(null);
+    if (/^https?:\/\//i.test(src) && !src.startsWith(window.location.origin)) {
+      img.crossOrigin = 'anonymous';
+    }
+    img.onload = () => finish(img);
+    img.onerror = () => finish(null);
     img.src = src;
   });
+}
+
+async function waitFontsWithTimeout(timeoutMs = 350): Promise<void> {
+  if (typeof document === 'undefined' || !document.fonts?.ready) return;
+  await Promise.race([
+    document.fonts.ready.catch(() => undefined),
+    new Promise<void>((resolve) => window.setTimeout(resolve, timeoutMs)),
+  ]);
+}
+
+interface CachedPdfResources {
+  jsPDF: typeof import('jspdf').jsPDF;
+  parchment: HTMLImageElement | null;
+  monogramBurgundy: HTMLImageElement | null;
+  monogramGold: HTMLImageElement | null;
+}
+
+let cachedResourcesPromise: Promise<CachedPdfResources> | null = null;
+
+/**
+ * Preloads jsPDF + image assets cleanly so tapping Download finishes inside
+ * iOS Safari and Android Chrome's transient user-activation window.
+ */
+export function warmPdfResources(): Promise<CachedPdfResources> {
+  if (typeof window === 'undefined') {
+    return Promise.reject(new Error('warmPdfResources requires browser environment'));
+  }
+  if (!cachedResourcesPromise) {
+    cachedResourcesPromise = Promise.all([
+      import('jspdf').then((m) => m.jsPDF),
+      loadAssetImage(assetUrl('/themes/palace-garden/vintage-parchment-texture.webp')),
+      loadAssetImage(assetUrl('/brand/ps-monogram-burgundy.png')),
+      loadAssetImage(assetUrl('/brand/ps-monogram-gold.png')),
+    ])
+      .then(([jsPDF, parchment, monogramBurgundy, monogramGold]) => ({
+        jsPDF,
+        parchment,
+        monogramBurgundy,
+        monogramGold,
+      }))
+      .catch((err) => {
+        cachedResourcesPromise = null;
+        throw err;
+      });
+  }
+  return cachedResourcesPromise;
+}
+
+function isIOSOrEmbeddedWebView(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  const isIOS =
+    /iPad|iPhone|iPod/i.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isInAppWebView = /FBAN|FBAV|Instagram|WhatsApp|Line\/|MicroMessenger|\bwv\b/i.test(ua);
+  return isIOS || isInAppWebView;
+}
+
+export interface GeneratedPdfResult {
+  blobUrl: string;
+  filename: string;
+  method: 'download' | 'share' | 'open';
 }
 
 function toMmRect(rect: PdfLinkRect) {
@@ -867,42 +943,45 @@ function renderItineraryPage(
 }
 
 /**
- * Generates and downloads a bespoke two-page A4 Royal Wedding Booklet PDF
+ * Generates and delivers a bespoke two-page A4 Royal Wedding Booklet PDF
  * featuring PS Monogram, Couple Names, Wedding Date, Venue & Celebrations Itinerary.
  */
 export async function generateWeddingItineraryPdf(
   content: PublicWeddingSnapshot
-): Promise<void> {
+): Promise<GeneratedPdfResult> {
   if (typeof window === 'undefined' || typeof document === 'undefined') {
     throw new Error('PDF generation requires a browser environment');
   }
 
-  if (document.fonts && typeof document.fonts.ready !== 'undefined') {
-    await document.fonts.ready;
-  }
-
-  const [{ jsPDF }, parchment, monogramBurgundy, monogramGold] = await Promise.all([
-    import('jspdf'),
-    loadAssetImage(assetUrl('/themes/palace-garden/vintage-parchment-texture.webp')),
-    loadAssetImage(assetUrl('/brand/ps-monogram-burgundy.png')),
-    loadAssetImage(assetUrl('/brand/ps-monogram-gold.png')),
+  const [{ jsPDF, parchment, monogramBurgundy, monogramGold }] = await Promise.all([
+    warmPdfResources(),
+    waitFontsWithTimeout(350),
   ]);
 
-  const page1Canvas = document.createElement('canvas');
-  page1Canvas.width = PAGE_W;
-  page1Canvas.height = PAGE_H;
-  const page1Links = renderCoverPage(page1Canvas, content, {
+  // Reuse one scaled canvas across pages to keep mobile Safari memory fast & lean
+  const canvas = document.createElement('canvas');
+  canvas.width = RENDER_W;
+  canvas.height = RENDER_H;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    throw new Error('Unable to initialize 2D canvas for PDF rendering');
+  }
+
+  ctx.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
+  const page1Links = renderCoverPage(canvas, content, {
     parchment,
     monogramBurgundy,
   });
+  const page1Data = canvas.toDataURL('image/jpeg', 0.92);
 
-  const page2Canvas = document.createElement('canvas');
-  page2Canvas.width = PAGE_W;
-  page2Canvas.height = PAGE_H;
-  const page2Links = renderItineraryPage(page2Canvas, content, {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, RENDER_W, RENDER_H);
+  ctx.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
+  const page2Links = renderItineraryPage(canvas, content, {
     parchment,
     monogramGold,
   });
+  const page2Data = canvas.toDataURL('image/jpeg', 0.92);
 
   const doc = new jsPDF({
     orientation: 'portrait',
@@ -911,7 +990,6 @@ export async function generateWeddingItineraryPdf(
     compress: true,
   });
 
-  const page1Data = page1Canvas.toDataURL('image/jpeg', 0.94);
   doc.addImage(page1Data, 'JPEG', 0, 0, A4_W_MM, A4_H_MM, undefined, 'FAST');
   for (const rect of page1Links) {
     const mm = toMmRect(rect);
@@ -919,12 +997,57 @@ export async function generateWeddingItineraryPdf(
   }
 
   doc.addPage('a4', 'portrait');
-  const page2Data = page2Canvas.toDataURL('image/jpeg', 0.94);
   doc.addImage(page2Data, 'JPEG', 0, 0, A4_W_MM, A4_H_MM, undefined, 'FAST');
   for (const rect of page2Links) {
     const mm = toMmRect(rect);
     doc.link(mm.x, mm.y, mm.w, mm.h, { url: mm.url });
   }
 
-  doc.save(buildItineraryPdfFilename(content));
+  const filename = buildItineraryPdfFilename(content);
+  const pdfBlob = doc.output('blob');
+  const blobUrl = URL.createObjectURL(pdfBlob);
+
+  // Clean up Blob URL after 60s so manual fallback anchor remains clickable
+  window.setTimeout(() => {
+    URL.revokeObjectURL(blobUrl);
+  }, 60_000);
+
+  // iOS Safari and embedded social WebViews do not reliably honor <a download> on Blob URLs:
+  // prefer Web Share File API ("Save to Files" / WhatsApp), else open PDF in a viewer tab.
+  if (isIOSOrEmbeddedWebView()) {
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+        const pdfFile = new File([pdfBlob], filename, { type: 'application/pdf' });
+        const canShareFiles =
+          typeof navigator.canShare === 'function' && navigator.canShare({ files: [pdfFile] });
+        if (canShareFiles) {
+          await navigator.share({
+            files: [pdfFile],
+            title: filename.replace(/\.pdf$/i, ''),
+          });
+          return { blobUrl, filename, method: 'share' };
+        }
+      }
+    } catch (shareErr) {
+      // If user explicitly dismissed the native share sheet, return cleanly with fallback link ready
+      if (shareErr instanceof DOMException && shareErr.name === 'AbortError') {
+        return { blobUrl, filename, method: 'open' };
+      }
+    }
+
+    window.open(blobUrl, '_blank', 'noopener,noreferrer');
+    return { blobUrl, filename, method: 'open' };
+  }
+
+  // Standard Desktop & Android Chrome direct file download
+  const anchor = document.createElement('a');
+  anchor.href = blobUrl;
+  anchor.download = filename;
+  anchor.rel = 'noopener noreferrer';
+  anchor.style.display = 'none';
+  document.body.appendChild(anchor);
+  anchor.click();
+  document.body.removeChild(anchor);
+
+  return { blobUrl, filename, method: 'download' };
 }
