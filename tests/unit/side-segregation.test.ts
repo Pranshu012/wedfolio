@@ -34,7 +34,7 @@ describe('Wedding Side Segregation (Pranshu Groom vs Shreya Bride Routes)', () =
     assert.equal(SHREYA_PRANSHU_FALLBACK.content.contacts.length, 3);
     assert.ok(
       SHREYA_PRANSHU_FALLBACK.content.ceremonialNote?.message.includes(
-        'Shri Sunil Kumar Ji Kantilal Ji Pancholi, Sabla'
+        'Shri Sunil Kumar Ji Kantilal Ji Panchori, Sabla'
       )
     );
 
